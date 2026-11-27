@@ -1,21 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  LoaderCircle,
-  LockKeyhole,
-  Mail,
-  UserRound,
-} from "lucide-react";
-import { useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { passwordRecoveryRedirect, safeNextPath, type AuthMode } from "../lib/auth-mode";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
-import { OfficialLogo } from "./race/official-logo";
+import { AuthCard, type AuthFieldName, type AuthValues } from "./auth/auth-card";
+import { AuthStage } from "./auth/auth-stage";
+import "./auth/auth.css";
 
 function nextPath(): string {
   return safeNextPath(new URLSearchParams(window.location.search).get("proximo")) ?? "/painel";
@@ -31,8 +22,19 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+  const [shake, setShake] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  const setters: Record<AuthFieldName, (value: string) => void> = {
+    fullName: setFullName,
+    sportName: setSportName,
+    email: setEmail,
+    password: setPassword,
+    passwordConfirmation: setPasswordConfirmation,
+  };
+  const values: AuthValues = { fullName, sportName, email, password, passwordConfirmation };
 
   useEffect(() => {
     const client = supabase();
@@ -76,6 +78,14 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     };
   }, [initialMode, router]);
 
+  // Sacode os campos por um instante sempre que uma nova mensagem de erro aparece.
+  useEffect(() => {
+    if (!error) return;
+    setShake(true);
+    const timer = window.setTimeout(() => setShake(false), 480);
+    return () => window.clearTimeout(timer);
+  }, [error]);
+
   function changeMode(nextMode: AuthMode) {
     setMode(nextMode);
     setPassword("");
@@ -83,12 +93,14 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     setError("");
     setNotice("");
     setShowPassword(false);
+    setDone(false);
   }
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setNotice("");
+    setDone(false);
 
     const client = supabase();
     if (!client) {
@@ -122,7 +134,10 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
           redirectTo,
         });
         if (resetError) setError(resetError.message);
-        else setNotice("E-mail de recuperação enviado. Verifique sua caixa de entrada.");
+        else {
+          setDone(true);
+          setNotice("E-mail de recuperação enviado. Verifique sua caixa de entrada.");
+        }
         return;
       }
 
@@ -142,6 +157,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         if (signupError) setError(signupError.message);
         else if (data.session) router.replace(nextPath());
         else {
+          setDone(true);
           setNotice("Conta criada. Confirme seu e-mail antes de entrar.");
           setMode("signin");
         }
@@ -173,184 +189,36 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         : mode === "reset"
           ? "Enviar link"
           : "Salvar nova senha";
+  const description =
+    mode === "signin"
+      ? "Use sua conta para acompanhar sua participação no campeonato."
+      : mode === "signup"
+        ? "Crie sua conta para se inscrever no campeonato."
+        : mode === "reset"
+          ? "Enviaremos um link seguro para o e-mail cadastrado."
+          : "Defina uma nova senha com pelo menos oito caracteres.";
 
   return (
-    <main className="race-auth">
-      <section className="race-auth-visual">
-        <Link href="/" aria-label="Voltar para o portal UDK">
-          <OfficialLogo variant="negative" width={190} priority />
-        </Link>
-
-        <div className="race-auth-copy">
-          <h2>Área do piloto</h2>
-          <p>Inscrições, documentos e resultados da temporada UDK.</p>
-        </div>
-
-        <div className="race-auth-features">
-          <span>
-            <CheckCircle2 aria-hidden="true" /> Inscrição acompanhada
-          </span>
-          <span>
-            <CheckCircle2 aria-hidden="true" /> Documentos organizados
-          </span>
-          <span>
-            <CheckCircle2 aria-hidden="true" /> Resultados oficiais
-          </span>
-        </div>
-      </section>
-
-      <section className="race-auth-panel">
-        <form className="race-auth-form" onSubmit={submit}>
-          <h1>{title}</h1>
-          <p>
-            {mode === "signin"
-              ? "Use sua conta para acompanhar sua participação no campeonato."
-              : mode === "signup"
-                ? "Crie sua conta para se inscrever no campeonato."
-                : mode === "reset"
-                  ? "Enviaremos um link seguro para o e-mail cadastrado."
-                  : "Defina uma nova senha com pelo menos oito caracteres."}
-          </p>
-
-          {!configured ? (
-            <div className="race-alert race-alert-warning" role="status">
-              O acesso está temporariamente indisponível porque a conexão da plataforma não foi
-              configurada.
-            </div>
-          ) : null}
-          {error ? (
-            <div className="race-alert race-alert-error" role="alert">
-              {error}
-            </div>
-          ) : null}
-          {notice ? (
-            <div className="race-alert race-alert-success" role="status">
-              {notice}
-            </div>
-          ) : null}
-
-          <div className={`race-form-grid${mode === "signup" ? " is-two" : ""}`}>
-            {mode === "signup" ? (
-              <>
-                <label className="race-field">
-                  <span>Nome completo</span>
-                  <div className="race-field-control">
-                    <UserRound aria-hidden="true" />
-                    <input
-                      type="text"
-                      value={fullName}
-                      onChange={(event) => setFullName(event.target.value)}
-                      autoComplete="name"
-                      required
-                    />
-                  </div>
-                </label>
-                <label className="race-field">
-                  <span>Nome esportivo</span>
-                  <div className="race-field-control">
-                    <UserRound aria-hidden="true" />
-                    <input
-                      type="text"
-                      value={sportName}
-                      onChange={(event) => setSportName(event.target.value)}
-                      autoComplete="nickname"
-                    />
-                  </div>
-                </label>
-              </>
-            ) : null}
-
-            {mode !== "recovery" ? (
-              <label className="race-field">
-                <span>E-mail</span>
-                <div className="race-field-control">
-                  <Mail aria-hidden="true" />
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    autoComplete="email"
-                    required
-                  />
-                </div>
-              </label>
-            ) : null}
-
-            {mode !== "reset" ? (
-              <label className="race-field">
-                <span>{mode === "recovery" ? "Nova senha" : "Senha"}</span>
-                <div className="race-field-control">
-                  <LockKeyhole aria-hidden="true" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                    minLength={8}
-                    required
-                  />
-                  <button
-                    className="race-password-toggle"
-                    type="button"
-                    aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-                    onClick={() => setShowPassword((current) => !current)}
-                  >
-                    {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                  </button>
-                </div>
-              </label>
-            ) : null}
-
-            {mode === "recovery" ? (
-              <label className="race-field">
-                <span>Confirmar nova senha</span>
-                <div className="race-field-control">
-                  <LockKeyhole aria-hidden="true" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={passwordConfirmation}
-                    onChange={(event) => setPasswordConfirmation(event.target.value)}
-                    autoComplete="new-password"
-                    minLength={8}
-                    required
-                  />
-                </div>
-              </label>
-            ) : null}
-          </div>
-
-          <button
-            className="race-button race-button-primary race-auth-submit"
-            type="submit"
-            disabled={loading || !configured}
-          >
-            {loading ? (
-              <LoaderCircle className="spin" aria-hidden="true" />
-            ) : (
-              <ArrowRight aria-hidden="true" />
-            )}
-            {submitLabel}
-          </button>
-
-          <div className="race-auth-links">
-            {mode !== "signin" ? (
-              <button type="button" onClick={() => changeMode("signin")}>
-                Voltar para o login
-              </button>
-            ) : (
-              <>
-                <button type="button" onClick={() => changeMode("signup")}>
-                  Criar conta
-                </button>
-                <button type="button" onClick={() => changeMode("reset")}>
-                  Esqueci a senha
-                </button>
-              </>
-            )}
-            <Link href="/">Voltar ao portal</Link>
-          </div>
-        </form>
-      </section>
+    <main className="udk-auth">
+      <AuthStage />
+      <AuthCard
+        mode={mode}
+        title={title}
+        description={description}
+        submitLabel={submitLabel}
+        configured={configured}
+        loading={loading}
+        done={done}
+        error={error}
+        notice={notice}
+        shake={shake}
+        showPassword={showPassword}
+        values={values}
+        onFieldChange={(field, value) => setters[field](value)}
+        onTogglePassword={() => setShowPassword((current) => !current)}
+        onModeChange={changeMode}
+        onSubmit={submit}
+      />
     </main>
   );
 }

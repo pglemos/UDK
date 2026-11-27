@@ -36,7 +36,20 @@ function step(o: Spring, [k, d]: Params, dt: number) {
  * Escreve direto no DOM via refs para não re-renderizar a cada quadro.
  * Com prefers-reduced-motion, as molas assentam sem animação.
  */
-export function useSpringRig(refs: SpringRigRefs, reduced: boolean): SpringRigControls {
+export type SpringRigOptions = {
+  /** Multiplica a amplitude da inclinação (1 = credencial do cadastro). */
+  amplitude?: number;
+  /** Quando verdadeiro, a inclinação pelo ponteiro fica pausada (ex.: campo em foco). */
+  paused?: RefObject<boolean>;
+};
+
+export function useSpringRig(
+  refs: SpringRigRefs,
+  reduced: boolean,
+  options: SpringRigOptions = {},
+): SpringRigControls {
+  const amplitude = options.amplitude ?? 1;
+  const paused = options.paused;
   // Estado mutável estável (não lido durante o render): a física escreve aqui a cada quadro.
   const simRef = useRef({
     S: {
@@ -103,12 +116,13 @@ export function useSpringRig(refs: SpringRigRefs, reduced: boolean): SpringRigCo
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       const t = (now - t0) / 1000;
-      if (p.hover) {
-        S.ry.t = (p.px - 0.5) * 38;
-        S.rx.t = -(p.py - 0.5) * 30;
+      const follow = p.hover && !paused?.current;
+      if (follow) {
+        S.ry.t = (p.px - 0.5) * 38 * amplitude;
+        S.rx.t = -(p.py - 0.5) * 30 * amplitude;
       } else {
-        S.ry.t = Math.sin(t * 0.6) * 9;
-        S.rx.t = Math.cos(t * 0.8) * 5;
+        S.ry.t = Math.sin(t * 0.6) * 9 * amplitude;
+        S.rx.t = Math.cos(t * 0.8) * 5 * amplitude;
       }
       S.y.t = p.hover ? 0 : Math.sin(t * 1.1) * 8;
       step(S.rx, TILT_PARAMS, dt);

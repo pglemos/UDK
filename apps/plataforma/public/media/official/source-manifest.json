@@ -252,6 +252,25 @@
       "width": 2048,
       "height": 512,
       "transform": "WebP quality 90, no crop"
+    },
+    {
+      "path": "/media/official/auth/pista-noturna.mp4",
+      "source": "Filme oficial A-ENZO (UDK), corrida noturna",
+      "purpose": "Login and signup background loop (muted, no audio)",
+      "width": 720,
+      "height": 1280,
+      "durationSeconds": 14,
+      "crop": "720x1280 vertical cut from the official night race footage; UDK watermark kept at bottom",
+      "transform": "H.264 MP4, audio removed, faststart"
+    },
+    {
+      "path": "/media/official/auth/pista-noturna-poster.jpg",
+      "source": "Filme oficial A-ENZO (UDK), corrida noturna",
+      "purpose": "Poster frame for the login background video",
+      "width": 720,
+      "height": 1280,
+      "crop": "still frame from pista-noturna.mp4",
+      "transform": "JPEG poster, reduced-motion fallback"
     }
   ]
 }
