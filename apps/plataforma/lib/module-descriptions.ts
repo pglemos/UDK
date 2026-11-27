@@ -5,7 +5,7 @@ export const moduleDescriptions: Record<string, string> = {
   "pilotos": "Ficha de cada piloto: contato, foto, peso, saúde e homologação.",
   "inscricoes": "Pedidos de inscrição na temporada e nas etapas, com a categoria pedida.",
   "documentos": "Documentos enviados pelos pilotos para conferência da organização.",
-  "financeiro": "Pagamentos de inscrição: comprovantes enviados, análise e aprovação.",
+  "financeiro": "Pagamentos de inscrição: Pix e cartão pela InfinitePay, com comprovante.",
   "creditos": "Créditos que o piloto tem para usar em inscrições futuras.",
   "calendario": "Datas, formato e traçado de cada etapa da temporada.",
   "resultados": "Resultados oficiais de cada tomada e corrida.",
