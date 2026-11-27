@@ -97,7 +97,7 @@ export function RegistrationWizard() {
     }));
 
   async function pay() {
-    if (!session.token) return;
+    if (!session.token || feeCents <= 0) return;
     setPaying(true);
     setMessage(null);
     const outcome = await submitCheckout(form, session.token);
@@ -345,7 +345,7 @@ export function RegistrationWizard() {
                 </div>
                 <div className="tot">
                   <span>Total</span>
-                  <b>{formatBrl(feeCents)}</b>
+                  <b>{feeCents > 0 ? formatBrl(feeCents) : "—"}</b>
                 </div>
               </div>
               <p className="udk-reg-safe">Pagamento pela InfinitePay. Pix ou cartão. Confirmação automática.</p>
@@ -370,11 +370,11 @@ export function RegistrationWizard() {
               <button
                 className={`udk-reg-btn${paying ? " loading" : ""}`}
                 type="button"
-                disabled={paying}
+                disabled={paying || feeCents <= 0}
                 onPointerDown={rippleOnPress}
                 onClick={() => void pay()}
               >
-                {paying ? "Abrindo pagamento seguro…" : `Pagar ${formatBrl(feeCents)}`}
+                {paying ? "Abrindo pagamento seguro…" : feeCents > 0 ? `Pagar ${formatBrl(feeCents)}` : "Pagar"}
               </button>
             </>
           }
