@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
-  const fields = parseConfirmation(body, "invoice_slug");
+  const fields = parseConfirmation(body, ["invoice_slug", "slug"]);
   if (!fields) return json({ error: "Dados do pagamento incompletos." }, 400);
 
   const admin = adminClient();

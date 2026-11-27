@@ -1,7 +1,7 @@
 create extension if not exists pgtap;
 
 begin;
-select plan(18);
+select plan(20);
 
 -- Temporada 2027·1 e cópias de 2026.
 select is(
@@ -155,6 +155,35 @@ select is(
   public.confirm_registration_payment('no-such-order', 'tx-x', 'slug-x', 'pix', null, 40000, '{}'::jsonb),
   'unknown_order',
   'unknown order returns unknown_order'
+);
+
+-- Segundo pedido de outro piloto tentando reusar a transação já aprovada.
+insert into auth.users (id, email)
+values ('00000000-0000-0000-0000-0000000000a2', 'piloto.teste.2027.b@example.invalid');
+
+insert into public.drivers (id, profile_id, season_id, slug, full_name, sport_name, status, public_profile)
+select '00000000-0000-0000-0000-0000000000b3', '00000000-0000-0000-0000-0000000000a2', s.id, 'piloto-teste-2027-b', 'Piloto Teste B', 'Piloto Teste B', 'pending', false
+from public.seasons s
+where s.year = 2027 and s.semester = 1 and s.deleted_at is null;
+
+insert into public.registrations (driver_id, kind, status, amount_cents)
+values ('00000000-0000-0000-0000-0000000000b3', 'season', 'payment_pending', 40000);
+
+insert into public.payments (registration_id, amount_cents, method, status, order_nsu)
+select r.id, 40000, 'pix', 'pending', 'test-order-2027-2'
+from public.registrations r
+where r.driver_id = '00000000-0000-0000-0000-0000000000b3';
+
+select is(
+  public.confirm_registration_payment('test-order-2027-2', 'tx-1', 'slug-1', 'pix', null, 40000, '{}'::jsonb),
+  'duplicate_transaction',
+  'transaction reused by another order is rejected'
+);
+
+select is(
+  (select status from public.payments where order_nsu = 'test-order-2027-2'),
+  'pending',
+  'payment of the order that reused the transaction stays pending'
 );
 
 set local role authenticated;

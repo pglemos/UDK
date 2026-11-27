@@ -55,6 +55,7 @@ class FakeStore implements RegistrationStore {
     { id: "t-img", kind: "image_authorization", title: "Imagem", content: "Texto da imagem" },
   ];
   staff = false;
+  transactions = new Map<string, string>();
   categories = new Map([
     ["insanos", "cat-insanos"],
     ["rapidos", "cat-rapidos"],
@@ -191,12 +192,16 @@ class FakeStore implements RegistrationStore {
   }
   async confirmPayment(input: {
     orderNsu: string;
+    transactionNsu: string;
     receiptUrl: string | null;
-  }): Promise<"approved" | "already_approved" | "unknown_order"> {
+  }): Promise<"approved" | "already_approved" | "unknown_order" | "duplicate_transaction"> {
     this.rpcCalls += 1;
     const payment = this.payments.find((p) => p.orderNsu === input.orderNsu);
     if (!payment) return "unknown_order";
     if (payment.status === "approved") return "already_approved";
+    const owner = this.transactions.get(input.transactionNsu);
+    if (owner !== undefined && owner !== input.orderNsu) return "duplicate_transaction";
+    this.transactions.set(input.transactionNsu, input.orderNsu);
     payment.status = "approved";
     payment.receiptUrl = input.receiptUrl;
     const registration = this.registrations.find((r) => r.id === payment.registrationId);
@@ -411,6 +416,19 @@ describe("registration server logic", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("transaction reused by another order is not approved", async () => {
+    const { deps } = makeDeps(store);
+    await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    const firstOrder = onlyPayment(store).orderNsu;
+    expect(await confirmPayment(deps, { orderNsu: firstOrder, transactionNsu: "tx-1", slug: "udk" })).toBe("approved");
+
+    await startCheckout(deps, { id: "user-2", email: "outra@example.com" }, ADULT_BODY, SITE, meta);
+    const secondOrder = store.payments.find((p) => p.orderNsu !== firstOrder)?.orderNsu;
+    expect(secondOrder).toBeDefined();
+    expect(await confirmPayment(deps, { orderNsu: secondOrder!, transactionNsu: "tx-1", slug: "udk" })).toBe("not_paid");
+    expect(store.payments.find((p) => p.orderNsu === secondOrder)?.status).toBe("pending");
+  });
+
   it("confirm twice", async () => {
     const { deps } = makeDeps(store);
     await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
@@ -450,9 +468,34 @@ describe("trusted receipt url", () => {
   it("parseConfirmation stores only a trusted receipt", () => {
     const fields = parseConfirmation(
       { order_nsu: "o", transaction_nsu: "t", slug: "s", receipt_url: "https://evil.com/r" },
-      "slug",
+      ["slug"],
     );
     expect(fields?.receiptUrl).toBeNull();
+  });
+
+  it("parseConfirmation accepts invoice_slug", () => {
+    const fields = parseConfirmation(
+      { order_nsu: "o", transaction_nsu: "t", invoice_slug: "inv" },
+      ["invoice_slug", "slug"],
+    );
+    expect(fields).toMatchObject({ orderNsu: "o", transactionNsu: "t", slug: "inv" });
+  });
+
+  it("parseConfirmation accepts slug", () => {
+    const fields = parseConfirmation({ order_nsu: "o", transaction_nsu: "t", slug: "s" }, ["invoice_slug", "slug"]);
+    expect(fields).toMatchObject({ orderNsu: "o", transactionNsu: "t", slug: "s" });
+  });
+
+  it("parseConfirmation prefers invoice_slug when both are present", () => {
+    const fields = parseConfirmation(
+      { order_nsu: "o", transaction_nsu: "t", invoice_slug: "inv", slug: "s" },
+      ["invoice_slug", "slug"],
+    );
+    expect(fields?.slug).toBe("inv");
+  });
+
+  it("parseConfirmation rejects a body with neither slug key", () => {
+    expect(parseConfirmation({ order_nsu: "o", transaction_nsu: "t" }, ["invoice_slug", "slug"])).toBeNull();
   });
 });
 
@@ -482,6 +525,17 @@ describe("registration routes", () => {
     );
     expect(response.status).toBe(400);
     expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("webhook returns 400 when neither slug key is present", async () => {
+    const response = await webhookPost(
+      new Request("https://site.test/api/infinitepay/webhook", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ order_nsu: "abc", transaction_nsu: "tx-1" }),
+      }),
+    );
+    expect(response.status).toBe(400);
   });
 
   it("checkout requires session", async () => {

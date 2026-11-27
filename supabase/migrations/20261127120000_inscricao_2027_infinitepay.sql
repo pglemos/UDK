@@ -63,6 +63,11 @@ create unique index if not exists payments_registration_open_idx
   on public.payments (registration_id)
   where status in ('pending','approved') and deleted_at is null;
 
+-- Uma transação da InfinitePay aprova no máximo um pagamento: impede reuso entre pedidos.
+create unique index if not exists payments_transaction_nsu_idx
+  on public.payments (transaction_nsu)
+  where transaction_nsu is not null and deleted_at is null;
+
 -- 4. Temporada UDK 2027·1, com categorias e termos copiados de 2026.
 do $$
 declare
@@ -170,6 +175,17 @@ begin
 
   if v_payment.status = 'approved' then
     return 'already_approved';
+  end if;
+
+  -- A mesma transação não pode aprovar outro pedido.
+  if exists (
+    select 1
+    from public.payments
+    where transaction_nsu = p_transaction_nsu
+      and id <> v_payment.id
+      and deleted_at is null
+  ) then
+    return 'duplicate_transaction';
   end if;
 
   update public.payments

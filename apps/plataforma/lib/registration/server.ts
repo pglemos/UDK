@@ -193,7 +193,7 @@ export async function confirmPayment(
   });
   if (!isConfirmedPayment(result, payment.amountCents)) return "not_paid";
 
-  return deps.store.confirmPayment({
+  const status = await deps.store.confirmPayment({
     orderNsu: fields.orderNsu,
     transactionNsu: fields.transactionNsu,
     invoiceSlug: fields.slug,
@@ -202,16 +202,24 @@ export async function confirmPayment(
     paidAmountCents: result.paidAmount,
     payload: result,
   });
+  // A transação já aprovou outro pedido: este nunca é aprovado.
+  if (status === "duplicate_transaction") return "not_paid";
+  return status;
 }
 
-/** Lê só os campos que a confirmação usa; o resto do corpo é ignorado. */
-export function parseConfirmation(body: unknown, slugKey: "slug" | "invoice_slug"): ConfirmationFields | null {
+export type SlugKey = "slug" | "invoice_slug";
+
+/**
+ * Lê só os campos que a confirmação usa; o resto do corpo é ignorado.
+ * O código da fatura vem do primeiro campo presente em slugKeys (ordem de preferência).
+ */
+export function parseConfirmation(body: unknown, slugKeys: readonly SlugKey[]): ConfirmationFields | null {
   if (typeof body !== "object" || body === null) return null;
   const raw = body as Record<string, unknown>;
   const orderNsu = raw.order_nsu;
   const transactionNsu = raw.transaction_nsu;
-  const slug = raw[slugKey];
-  if (!isShortString(orderNsu) || !isShortString(transactionNsu) || !isShortString(slug)) return null;
+  const slug = slugKeys.map((key) => raw[key]).find(isShortString);
+  if (!isShortString(orderNsu) || !isShortString(transactionNsu) || !slug) return null;
   return {
     orderNsu,
     transactionNsu,

@@ -81,7 +81,7 @@ export interface RegistrationStore {
     receiptUrl: string | null;
     paidAmountCents: number;
     payload: unknown;
-  }): Promise<"approved" | "already_approved" | "unknown_order">;
+  }): Promise<"approved" | "already_approved" | "unknown_order" | "duplicate_transaction">;
   findCategorySlug(categoryId: string): Promise<string | null>;
 }
 
@@ -412,7 +412,12 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
           p_payload: input.payload,
         }),
       );
-      if (data !== "approved" && data !== "already_approved" && data !== "unknown_order") {
+      if (
+        data !== "approved" &&
+        data !== "already_approved" &&
+        data !== "unknown_order" &&
+        data !== "duplicate_transaction"
+      ) {
         throw new Error("Supabase: confirm_registration_payment devolveu um estado inesperado");
       }
       return data;
