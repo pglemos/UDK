@@ -126,6 +126,8 @@ export async function startCheckout(
   if (!categoryId) return { errors: { categorySlug: CHECKOUT_ERROR_CATEGORY } };
 
   const existing = await store.findDriverForSeason(user.id, season.id);
+  if (existing && (await hasApprovedPayment(store, existing.id))) return { alreadyPaid: true };
+
   const slug = existing ? existing.slug : await newDriverSlug(store, user.id, season.id, data.sportName);
   const driver = await store.saveDriver({
     ...(existing ? { id: existing.id } : {}),
@@ -157,11 +159,11 @@ export async function startCheckout(
   }
 
   const current = await store.findPendingOrApprovedPayment(registration.id);
-  if (current?.status === "approved") return { alreadyPaid: true };
-  if (current?.checkoutUrl) return { url: current.checkoutUrl };
-
   const payment =
     current ?? (await store.createPayment({ registrationId: registration.id, amountCents: season.feeCents }));
+  // createPayment pode devolver um pagamento que outro envio já criou (índice de pagamento aberto).
+  if (payment.status === "approved") return { alreadyPaid: true };
+  if (payment.checkoutUrl) return { url: payment.checkoutUrl };
 
   const site = origin.replace(/\/$/, "");
   const { url } = await createCheckoutLink(deps.infinitePay, {
@@ -210,13 +212,34 @@ export function parseConfirmation(body: unknown, slugKey: "slug" | "invoice_slug
   const transactionNsu = raw.transaction_nsu;
   const slug = raw[slugKey];
   if (!isShortString(orderNsu) || !isShortString(transactionNsu) || !isShortString(slug)) return null;
-  const receipt = raw.receipt_url;
   return {
     orderNsu,
     transactionNsu,
     slug,
-    receiptUrl: isShortString(receipt) ? receipt : null,
+    receiptUrl: trustedReceiptUrl(raw.receipt_url),
   };
+}
+
+/** Comprovante só é guardado se for HTTPS em infinitepay.io (ou subdomínio); qualquer outra coisa vira null. */
+export function trustedReceiptUrl(value: unknown): string | null {
+  if (typeof value !== "string" || value.length === 0 || value.length > 2048) return null;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:") return null;
+  const host = url.hostname.toLowerCase();
+  if (host !== "infinitepay.io" && !host.endsWith(".infinitepay.io")) return null;
+  return url.href;
+}
+
+async function hasApprovedPayment(store: RegistrationStore, driverId: string): Promise<boolean> {
+  const registration = await store.findSeasonRegistration(driverId);
+  if (!registration) return false;
+  const payment = await store.findPendingOrApprovedPayment(registration.id);
+  return payment?.status === "approved";
 }
 
 export function slugify(value: string): string {
@@ -282,6 +305,11 @@ function isShortString(value: unknown): value is string {
 // ---------------------------------------------------------------------------
 
 export const UNAVAILABLE_MESSAGE = "Inscrição indisponível no momento.";
+
+/** Texto seguro para log: nome e mensagem do erro, nunca corpo, cabeçalhos ou chave. */
+export function describeError(error: unknown): string {
+  return error instanceof Error ? `${error.name}: ${error.message}` : "erro desconhecido";
+}
 
 export function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });

@@ -1,6 +1,7 @@
 import { InfinitePayError } from "@udk/payments";
 import {
   adminClient,
+  describeError,
   clientIp,
   json,
   paymentConfig,
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
     if ("alreadyPaid" in result) return json({ alreadyPaid: true });
     return json({ url: result.url });
   } catch (error) {
+    console.error("[inscricao/checkout]", describeError(error));
     if (error instanceof InfinitePayError) {
       return json({ error: "Não foi possível gerar o pagamento agora. Tente de novo." }, 502);
     }

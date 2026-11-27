@@ -96,15 +96,18 @@ function str(value: unknown): string | null {
 }
 
 function toDriver(row: Row): DriverRow {
-  const guardian: GuardianData | null = row.guardian_full_name
-    ? {
-        fullName: String(row.guardian_full_name),
-        birthDate: String(row.guardian_birth_date),
-        cpf: String(row.guardian_cpf),
-        email: String(row.guardian_email),
-        phone: String(row.guardian_phone),
-      }
-    : null;
+  const g = {
+    fullName: str(row.guardian_full_name),
+    birthDate: str(row.guardian_birth_date),
+    cpf: str(row.guardian_cpf),
+    email: str(row.guardian_email),
+    phone: str(row.guardian_phone),
+  };
+  // Responsável só existe com as cinco colunas preenchidas.
+  const guardian: GuardianData | null =
+    g.fullName && g.birthDate && g.cpf && g.email && g.phone
+      ? { fullName: g.fullName, birthDate: g.birthDate, cpf: g.cpf, email: g.email, phone: g.phone }
+      : null;
   return {
     id: String(row.id),
     profileId: String(row.profile_id),
@@ -148,6 +151,21 @@ function toPayment(row: Row): PaymentRow {
 const UNIQUE_VIOLATION = "23505";
 
 export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
+  async function openPayment(registrationId: string): Promise<PaymentRow | null> {
+    const data = check(
+      await admin
+        .from("payments")
+        .select(PAYMENT_COLUMNS)
+        .eq("registration_id", registrationId)
+        .in("status", ["pending", "approved"])
+        .is("deleted_at", null)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+    );
+    return data ? toPayment(data as Row) : null;
+  }
+
   async function driverBy(match: Record<string, string>, newest: boolean): Promise<DriverRow | null> {
     let query = admin.from("drivers").select(DRIVER_COLUMNS).is("deleted_at", null);
     for (const [column, value] of Object.entries(match)) query = query.eq(column, value);
@@ -337,38 +355,30 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
     },
 
     async findPendingOrApprovedPayment(registrationId) {
-      const data = check(
-        await admin
-          .from("payments")
-          .select(PAYMENT_COLUMNS)
-          .eq("registration_id", registrationId)
-          .in("status", ["pending", "approved"])
-          .is("deleted_at", null)
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle(),
-      );
-      return data ? toPayment(data as Row) : null;
+      return openPayment(registrationId);
     },
 
     async createPayment(input) {
       // O id também é o order_nsu: a InfinitePay recebe esse identificador no link.
       const id = crypto.randomUUID();
-      const data = check(
-        await admin
-          .from("payments")
-          .insert({
-            id,
-            registration_id: input.registrationId,
-            amount_cents: input.amountCents,
-            status: "pending",
-            provider: "infinitepay",
-            order_nsu: id,
-          })
-          .select(PAYMENT_COLUMNS)
-          .single(),
-      );
-      return toPayment(data as Row);
+      const result = await admin
+        .from("payments")
+        .insert({
+          id,
+          registration_id: input.registrationId,
+          amount_cents: input.amountCents,
+          status: "pending",
+          provider: "infinitepay",
+          order_nsu: id,
+        })
+        .select(PAYMENT_COLUMNS)
+        .single();
+      if (result.error?.code === UNIQUE_VIOLATION) {
+        // Já existe pagamento aberto para a inscrição (envio repetido): devolve esse.
+        const existing = await openPayment(input.registrationId);
+        if (existing) return existing;
+      }
+      return toPayment(check(result) as Row);
     },
 
     async savePaymentLink(paymentId, checkoutUrl) {

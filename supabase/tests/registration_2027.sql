@@ -1,7 +1,7 @@
 create extension if not exists pgtap;
 
 begin;
-select plan(17);
+select plan(18);
 
 -- Temporada 2027·1 e cópias de 2026.
 select is(
@@ -105,6 +105,21 @@ where r.kind = 'season' and r.status = 'payment_pending'
     join public.seasons s on s.id = d.season_id
     where d.profile_id = '00000000-0000-0000-0000-0000000000a1' and s.year = 2027
   );
+
+select throws_ok(
+  $$ insert into public.payments (registration_id, amount_cents, method, status, order_nsu)
+     select r.id, 40000, 'pix', 'pending', 'test-order-2027-dup'
+     from public.registrations r
+     where r.kind = 'season' and r.status = 'payment_pending'
+       and r.driver_id in (
+         select d.id from public.drivers d
+         join public.seasons s on s.id = d.season_id
+         where d.profile_id = '00000000-0000-0000-0000-0000000000a1' and s.year = 2027
+       ) $$,
+  '23505',
+  null,
+  'second open payment for same registration fails'
+);
 
 select is(
   public.confirm_registration_payment('test-order-2027-1', 'tx-1', 'slug-1', 'pix', 'https://example.invalid/r/1', 40000, '{"ok":true}'::jsonb),

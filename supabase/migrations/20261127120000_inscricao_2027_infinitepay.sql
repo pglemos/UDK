@@ -58,6 +58,11 @@ create unique index if not exists registrations_driver_season_ativo_idx
   on public.registrations (driver_id)
   where kind = 'season' and status <> 'cancelled' and deleted_at is null;
 
+-- Um pagamento aberto (pendente ou aprovado) por inscrição: envios repetidos não criam dois pagamentos.
+create unique index if not exists payments_registration_open_idx
+  on public.payments (registration_id)
+  where status in ('pending','approved') and deleted_at is null;
+
 -- 4. Temporada UDK 2027·1, com categorias e termos copiados de 2026.
 do $$
 declare

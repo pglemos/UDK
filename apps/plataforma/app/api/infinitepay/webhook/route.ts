@@ -1,5 +1,6 @@
 import {
   adminClient,
+  describeError,
   confirmPayment,
   json,
   paymentConfig,
@@ -32,7 +33,8 @@ export async function POST(request: Request) {
     );
     if (status === "unknown_order") return json({ error: "Pedido não encontrado." }, 400);
     return json({ status });
-  } catch {
+  } catch (error) {
+    console.error("[inscricao/webhook]", describeError(error));
     return json({ error: "Falha ao conferir o pagamento." }, 500);
   }
 }

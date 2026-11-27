@@ -1,6 +1,7 @@
 import { InfinitePayError } from "@udk/payments";
 import {
   adminClient,
+  describeError,
   confirmPayment,
   json,
   paymentConfig,
@@ -28,6 +29,7 @@ export async function POST(request: Request) {
     );
     return json({ status });
   } catch (error) {
+    console.error("[inscricao/confirmar]", describeError(error));
     if (error instanceof InfinitePayError) {
       return json({ error: "Não foi possível conferir o pagamento agora. Tente de novo." }, 502);
     }

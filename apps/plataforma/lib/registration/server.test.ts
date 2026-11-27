@@ -7,7 +7,14 @@ import type {
   SeasonRow,
   TermRow,
 } from "./store";
-import { confirmPayment, getRegistrationState, startCheckout, type RegistrationDeps } from "./server";
+import {
+  confirmPayment,
+  getRegistrationState,
+  parseConfirmation,
+  startCheckout,
+  trustedReceiptUrl,
+  type RegistrationDeps,
+} from "./server";
 import { POST as checkoutPost } from "../../app/api/inscricao/checkout/route";
 import { POST as webhookPost } from "../../app/api/infinitepay/webhook/route";
 
@@ -144,13 +151,23 @@ class FakeStore implements RegistrationStore {
     if (patch.status !== undefined) row.status = patch.status;
     if (patch.requestedCategoryId !== undefined) row.requestedCategoryId = patch.requestedCategoryId;
   }
-  async findPendingOrApprovedPayment(registrationId: string) {
+  /** Quando true, a leitura prévia não enxerga um pagamento aberto (outro envio ainda não tinha gravado). */
+  hideOpenPayments = false;
+
+  private openPaymentFor(registrationId: string) {
     const rows = this.payments.filter(
       (p) => p.registrationId === registrationId && (p.status === "pending" || p.status === "approved"),
     );
     return rows[rows.length - 1] ?? null;
   }
+  async findPendingOrApprovedPayment(registrationId: string) {
+    if (this.hideOpenPayments) return null;
+    return this.openPaymentFor(registrationId);
+  }
   async createPayment(input: { registrationId: string; amountCents: number }) {
+    // Espelha o índice payments_registration_open_idx: com pagamento aberto, devolve o existente.
+    const open = this.openPaymentFor(input.registrationId);
+    if (open) return open;
     const id = `pay-${++this.seq}`;
     const row: PaymentRow = {
       id,
@@ -297,6 +314,43 @@ describe("registration server logic", () => {
     expect(store.payments).toHaveLength(1);
   });
 
+  it("duplicate submit reuses the open payment that already has a link", async () => {
+    const { deps, calls } = makeDeps(store);
+    const first = await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    // A segunda requisição não enxerga o pagamento aberto na leitura prévia (corrida).
+    store.hideOpenPayments = true;
+    const second = await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    expect(second).toEqual(first);
+    expect(callsTo(calls, "/links")).toHaveLength(1);
+    expect(store.payments).toHaveLength(1);
+  });
+
+  it("resubmit after payment writes nothing and skips InfinitePay", async () => {
+    const { deps, fetchMock } = makeDeps(store);
+    await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    await confirmPayment(deps, { orderNsu: onlyPayment(store).orderNsu, transactionNsu: "tx-1", slug: "udk" });
+    const snapshot = () =>
+      JSON.stringify({
+        drivers: store.drivers,
+        registrations: store.registrations,
+        payments: store.payments,
+        acceptances: store.acceptances,
+      });
+    const before = snapshot();
+    fetchMock.mockClear();
+
+    const result = await startCheckout(
+      deps,
+      USER,
+      { ...ADULT_BODY, fullName: "Outro Nome Completo", whatsapp: "(21) 90000-1111", categorySlug: "rapidos" },
+      SITE,
+      meta,
+    );
+    expect(result).toEqual({ alreadyPaid: true });
+    expect(snapshot()).toBe(before);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("returns alreadyPaid when the payment is approved", async () => {
     const { deps, calls } = makeDeps(store);
     await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
@@ -373,6 +427,34 @@ describe("registration server logic", () => {
   });
 });
 
+describe("trusted receipt url", () => {
+  it.each([
+    "https://pay.infinitepay.io/receipt/abc",
+    "https://comprovante.infinitepay.io/x",
+  ])("keeps infinitepay https url %s", (value) => {
+    expect(trustedReceiptUrl(value)).toBe(value);
+  });
+
+  it.each([
+    "http://infinitepay.io/receipt/abc",
+    "https://evil.com/receipt",
+    "https://infinitepay.io.evil.com/receipt",
+    "not a url",
+    "",
+    42,
+  ])("drops untrusted value %j", (value) => {
+    expect(trustedReceiptUrl(value)).toBeNull();
+  });
+
+  it("parseConfirmation stores only a trusted receipt", () => {
+    const fields = parseConfirmation(
+      { order_nsu: "o", transaction_nsu: "t", slug: "s", receipt_url: "https://evil.com/r" },
+      "slug",
+    );
+    expect(fields?.receiptUrl).toBeNull();
+  });
+});
+
 describe("registration routes", () => {
   const originalEnv = { url: process.env.NEXT_PUBLIC_SUPABASE_URL, key: process.env.SUPABASE_SERVICE_ROLE_KEY };
 
@@ -402,6 +484,8 @@ describe("registration routes", () => {
   });
 
   it("checkout requires session", async () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
     const response = await checkoutPost(
       new Request("https://site.test/api/inscricao/checkout", {
         method: "POST",
@@ -411,5 +495,6 @@ describe("registration routes", () => {
     );
     expect(response.status).toBe(401);
     expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
