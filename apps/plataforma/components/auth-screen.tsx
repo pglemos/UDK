@@ -6,7 +6,14 @@ import { passwordRecoveryRedirect, safeNextPath, type AuthMode } from "../lib/au
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { AuthCard, type AuthFieldName, type AuthValues } from "./auth/auth-card";
 import { AuthStage } from "./auth/auth-stage";
-import "./auth/auth.css";
+import "./auth/auth-stage.css";
+import "./auth/auth-card.css";
+import "./auth/auth-fields.css";
+
+/** Qual campo o erro do Supabase aponta: senha, ou e-mail por padrão. */
+function signupErrorFields(message: string): AuthFieldName[] {
+  return /senha|password/i.test(message) ? ["password"] : ["email"];
+}
 
 function nextPath(): string {
   return safeNextPath(new URLSearchParams(window.location.search).get("proximo")) ?? "/painel";
@@ -23,7 +30,8 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
-  const [shake, setShake] = useState(false);
+  const [shakeFields, setShakeFields] = useState<AuthFieldName[]>([]);
+  const [shakeTick, setShakeTick] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -78,13 +86,18 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     };
   }, [initialMode, router]);
 
-  // Sacode os campos por um instante sempre que uma nova mensagem de erro aparece.
+  // Treme só os campos que falharam, por um instante.
   useEffect(() => {
-    if (!error) return;
-    setShake(true);
-    const timer = window.setTimeout(() => setShake(false), 480);
+    if (!shakeTick) return;
+    const timer = window.setTimeout(() => setShakeFields([]), 480);
     return () => window.clearTimeout(timer);
-  }, [error]);
+  }, [shakeTick]);
+
+  function fail(message: string, fields: AuthFieldName[]) {
+    setError(message);
+    setShakeFields(fields);
+    setShakeTick((tick) => tick + 1);
+  }
 
   function changeMode(nextMode: AuthMode) {
     setMode(nextMode);
@@ -94,6 +107,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     setNotice("");
     setShowPassword(false);
     setDone(false);
+    setShakeFields([]);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -113,13 +127,13 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     try {
       if (mode === "recovery") {
         if (password !== passwordConfirmation) {
-          setError("As senhas não coincidem.");
+          fail("As senhas não coincidem.", ["passwordConfirmation"]);
           return;
         }
 
         const { error: updateError } = await client.auth.updateUser({ password });
         if (updateError) {
-          setError(updateError.message);
+          fail(updateError.message, ["password"]);
           return;
         }
 
@@ -133,7 +147,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         const { error: resetError } = await client.auth.resetPasswordForEmail(email, {
           redirectTo,
         });
-        if (resetError) setError(resetError.message);
+        if (resetError) fail(resetError.message, ["email"]);
         else {
           setDone(true);
           setNotice("E-mail de recuperação enviado. Verifique sua caixa de entrada.");
@@ -154,7 +168,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
           },
         });
 
-        if (signupError) setError(signupError.message);
+        if (signupError) fail(signupError.message, signupErrorFields(signupError.message));
         else if (data.session) router.replace(nextPath());
         else {
           setDone(true);
@@ -165,7 +179,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
       }
 
       const { error: signinError } = await client.auth.signInWithPassword({ email, password });
-      if (signinError) setError("E-mail ou senha inválidos.");
+      if (signinError) fail("E-mail ou senha inválidos.", ["email", "password"]);
       else router.replace(nextPath());
     } finally {
       setLoading(false);
@@ -211,7 +225,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         done={done}
         error={error}
         notice={notice}
-        shake={shake}
+        shakeFields={shakeFields}
         showPassword={showPassword}
         values={values}
         onFieldChange={(field, value) => setters[field](value)}

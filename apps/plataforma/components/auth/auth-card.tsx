@@ -6,7 +6,7 @@ import type { AuthMode } from "../../lib/auth-mode";
 import { useSpringRig } from "../registration/use-spring-tilt";
 import { AuthField, StrengthMeter } from "./auth-fields";
 import { AuthSubmit } from "./auth-submit";
-import { useReducedMotion } from "./use-reduced-motion";
+import { useMediaQuery, useReducedMotion } from "./use-reduced-motion";
 
 export type AuthFieldName = "fullName" | "sportName" | "email" | "password" | "passwordConfirmation";
 export type AuthValues = Record<AuthFieldName, string>;
@@ -21,7 +21,7 @@ type AuthCardProps = {
   done: boolean;
   error: string;
   notice: string;
-  shake: boolean;
+  shakeFields: AuthFieldName[];
   showPassword: boolean;
   values: AuthValues;
   onFieldChange: (field: AuthFieldName, value: string) => void;
@@ -65,7 +65,7 @@ export function AuthCard({
   done,
   error,
   notice,
-  shake,
+  shakeFields,
   showPassword,
   values,
   onFieldChange,
@@ -74,17 +74,19 @@ export function AuthCard({
   onSubmit,
 }: AuthCardProps) {
   const reduced = useReducedMotion();
+  // Celular e toque: sem inclinação nem balanço, o cartão fica reto no fluxo.
+  const tiltOff = useMediaQuery("(max-width: 959px), (hover: none)");
   const stageRef = useRef<HTMLElement>(null);
   const rigRef = useRef<HTMLDivElement>(null);
   const specRef = useRef<HTMLDivElement>(null);
   const foilRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
   const focusRef = useRef(false);
-  useSpringRig(
-    { stageRef, rigRef, specRef, foilRef, shadowRef },
-    reduced,
-    { amplitude: 0.3, paused: focusRef },
-  );
+  useSpringRig({ stageRef, rigRef, specRef, foilRef, shadowRef }, reduced || tiltOff, {
+    amplitude: 0.3,
+    paused: focusRef,
+    entry: { offset: 100, rx: 6, ry: -4 },
+  });
 
   const [capsLock, setCapsLock] = useState(false);
   const trackCapsLock = (event: KeyboardEvent<HTMLInputElement>) =>
@@ -162,7 +164,7 @@ export function AuthCard({
               </Alert>
             ) : null}
 
-            <div className={`udk-auth-fields${showsSignupFields ? " is-two" : ""}${shake ? " is-shake" : ""}`}>
+            <div className="udk-auth-fields">
               {showsSignupFields ? (
                 <>
                   <AuthField
@@ -173,6 +175,7 @@ export function AuthCard({
                     autoComplete="name"
                     required
                     valid={values.fullName.trim().split(/\s+/).length >= 2}
+                    shake={shakeFields.includes("fullName")}
                   />
                   <AuthField
                     label="Nome esportivo"
@@ -180,6 +183,7 @@ export function AuthCard({
                     value={values.sportName}
                     onChange={(value) => onFieldChange("sportName", value)}
                     autoComplete="nickname"
+                    shake={shakeFields.includes("sportName")}
                   />
                 </>
               ) : null}
@@ -194,6 +198,7 @@ export function AuthCard({
                   autoComplete="email"
                   required
                   valid={EMAIL_PATTERN.test(values.email)}
+                  shake={shakeFields.includes("email")}
                 />
               ) : null}
 
@@ -209,6 +214,7 @@ export function AuthCard({
                     required
                     minLength={8}
                     valid={passwordValid}
+                    shake={shakeFields.includes("password")}
                     onKeyState={trackCapsLock}
                     trailing={
                       <button
@@ -241,6 +247,7 @@ export function AuthCard({
                   required
                   minLength={8}
                   valid={confirmationValid}
+                  shake={shakeFields.includes("passwordConfirmation")}
                   onKeyState={trackCapsLock}
                 />
               ) : null}

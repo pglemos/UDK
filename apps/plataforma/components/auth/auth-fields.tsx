@@ -14,6 +14,7 @@ type AuthFieldProps = {
   required?: boolean;
   minLength?: number;
   valid?: boolean;
+  shake?: boolean;
   onKeyState?: (event: KeyboardEvent<HTMLInputElement>) => void;
   trailing?: ReactNode;
 };
@@ -29,12 +30,13 @@ export function AuthField({
   required,
   minLength,
   valid,
+  shake,
   onKeyState,
   trailing,
 }: AuthFieldProps) {
   const id = useId();
   return (
-    <div className={`udk-auth-field${valid ? " is-valid" : ""}`}>
+    <div className={`udk-auth-field${valid ? " is-valid" : ""}${shake ? " is-shake" : ""}`}>
       <label className="udk-auth-field-label" htmlFor={id}>
         {label}
       </label>

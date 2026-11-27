@@ -41,6 +41,8 @@ export type SpringRigOptions = {
   amplitude?: number;
   /** Quando verdadeiro, a inclinação pelo ponteiro fica pausada (ex.: campo em foco). */
   paused?: RefObject<boolean>;
+  /** Estado inicial da entrada: deslocamento vertical (px) e inclinações (graus). Padrão: credencial. */
+  entry?: { offset: number; rx: number; ry: number };
 };
 
 export function useSpringRig(
@@ -50,12 +52,13 @@ export function useSpringRig(
 ): SpringRigControls {
   const amplitude = options.amplitude ?? 1;
   const paused = options.paused;
+  const entry = options.entry;
   // Estado mutável estável (não lido durante o render): a física escreve aqui a cada quadro.
   const simRef = useRef({
     S: {
-      rx: { v: 0, x: 70, t: 0 },
-      ry: { v: 0, x: -25, t: 0 },
-      y: { v: 0, x: -420, t: 0 },
+      rx: { v: 0, x: entry?.rx ?? 70, t: 0 },
+      ry: { v: 0, x: entry?.ry ?? -25, t: 0 },
+      y: { v: 0, x: entry?.offset ?? -420, t: 0 },
       s: { v: 0, x: 0.9, t: 1 },
       spin: { v: 0, x: 0, t: 0 },
     } satisfies Record<string, Spring>,

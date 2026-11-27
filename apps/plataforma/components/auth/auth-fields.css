@@ -1,0 +1,182 @@
+/* Campos, medidor de força e aviso de Caps Lock. Seletores sob .udk-auth. */
+
+/* Campos */
+
+.udk-auth-fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.udk-auth-field {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Só o campo que falhou treme. */
+.udk-auth-field.is-shake {
+  animation: udk-auth-shake 0.45s var(--ua-ease);
+}
+
+.udk-auth-field-label {
+  color: var(--ua-muted);
+  font: 600 13px/1.3 Archivo, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.udk-auth-field-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-radius: 12px;
+  background: #0b161d;
+  border: 1px solid var(--ua-line);
+  transition: border-color 0.2s, box-shadow 0.25s;
+}
+
+/* Sublinhado que varre ao focar */
+.udk-auth-field-control::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ua-cyan), var(--ua-cyan-hi));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ua-ease);
+}
+
+.udk-auth-field-control:focus-within {
+  border-color: rgba(105, 233, 255, 0.6);
+  box-shadow: 0 0 0 4px rgba(40, 204, 229, 0.16);
+}
+
+.udk-auth-field-control:focus-within::after {
+  transform: scaleX(1);
+}
+
+.udk-auth-field-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 100%;
+  color: var(--ua-muted);
+}
+
+.udk-auth-field-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.udk-auth-field-control input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px 0 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--ua-white);
+  font: 500 16px/1 Archivo, Arial, sans-serif;
+}
+
+.udk-auth-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  color: var(--ua-cyan-hi);
+  animation: udk-auth-pop 0.4s var(--ua-spring);
+}
+
+.udk-auth-eye {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: 2px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ua-muted);
+  cursor: pointer;
+}
+
+.udk-auth-eye:hover {
+  color: var(--ua-white);
+}
+
+.udk-auth-eye svg {
+  width: 18px;
+  height: 18px;
+  animation: udk-auth-pop 0.3s var(--ua-spring);
+}
+
+/* Medidor de força */
+
+.udk-auth-meter {
+  display: grid;
+  gap: 6px;
+  margin-top: -2px;
+}
+
+.udk-auth-meter-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.udk-auth-meter-bars span {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(170, 189, 199, 0.18);
+  transition: background 0.35s;
+}
+
+.udk-auth-meter[data-level="1"] .is-on { background: #ff8a93; }
+.udk-auth-meter[data-level="2"] .is-on { background: #ffd27a; }
+.udk-auth-meter[data-level="3"] .is-on { background: var(--ua-cyan); }
+.udk-auth-meter[data-level="4"] .is-on { background: #7ef0b4; }
+
+.udk-auth-meter-label {
+  color: var(--ua-muted);
+  font: 600 12px/1.3 Archivo, Arial, sans-serif;
+}
+
+.udk-auth-caps {
+  margin: 0;
+  color: var(--ua-warning);
+  font: 600 12px/1.3 Archivo, Arial, sans-serif;
+}
+
+.udk-auth-password {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ---------- Animações ---------- */
+
+@keyframes udk-auth-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes udk-auth-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}

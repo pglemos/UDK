@@ -1,183 +1,4 @@
-/* Login e cadastro. Todos os seletores ficam sob .udk-auth. */
-
-.udk-auth {
-  --ua-cyan: #28cce5;
-  --ua-cyan-hi: #69e9ff;
-  --ua-deep: #006577;
-  --ua-black: #081116;
-  --ua-soft: #101e26;
-  --ua-surface: #152731;
-  --ua-raised: #203640;
-  --ua-white: #f7fafb;
-  --ua-muted: #aabdc7;
-  --ua-line: rgba(170, 189, 199, 0.18);
-  --ua-error: #ffc2c7;
-  --ua-warning: #ffe3a8;
-  --ua-success: #bff5d8;
-  --ua-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ua-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  isolation: isolate;
-  background: var(--ua-black);
-  color: var(--ua-white);
-  font-family: Archivo, Arial, sans-serif;
-}
-
-/* ---------- Painel de vídeo ---------- */
-
-.udk-auth-bg {
-  grid-area: 1 / 1;
-  position: relative;
-  overflow: hidden;
-  min-height: 100%;
-  background: var(--ua-black);
-}
-
-.udk-auth-video {
-  position: absolute;
-  inset: -3%;
-  width: 106%;
-  height: 106%;
-  object-fit: cover;
-  transform: translate3d(var(--par-x, 0px), var(--par-y, 0px), 0) scale(1.06);
-  transition: transform 0.9s var(--ua-ease);
-}
-
-.udk-auth-shade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, rgba(8, 17, 22, 0.96) 0%, rgba(8, 17, 22, 0.5) 45%, rgba(8, 17, 22, 0.1) 100%),
-    linear-gradient(90deg, rgba(8, 17, 22, 0.5), transparent 65%);
-}
-
-.udk-auth-light {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: -40%;
-  width: 36%;
-  background: linear-gradient(100deg, transparent, rgba(105, 233, 255, 0.2), transparent);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: udk-auth-light 9s ease-in-out infinite;
-}
-
-.udk-auth-hero {
-  grid-area: 1 / 1;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  padding: 36px 48px 48px;
-  min-height: 100%;
-}
-
-.udk-auth-topbar {
-  display: flex;
-}
-
-.udk-auth-back-link,
-.udk-auth-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 2px;
-  background: none;
-  border: 0;
-  color: var(--ua-muted);
-  font: 600 14px/1 Archivo, Arial, sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.udk-auth-back-link svg {
-  width: 16px;
-  height: 16px;
-}
-
-.udk-auth-back-link::after,
-.udk-auth-link::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 9px;
-  height: 1px;
-  background: var(--ua-cyan-hi);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ua-ease);
-}
-
-.udk-auth-back-link:hover,
-.udk-auth-link:hover {
-  color: var(--ua-white);
-}
-
-.udk-auth-back-link:hover::after,
-.udk-auth-link:hover::after {
-  transform: scaleX(1);
-}
-
-.udk-auth-copy {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-  max-width: 520px;
-}
-
-.udk-auth-brand {
-  display: inline-flex;
-  margin-bottom: 18px;
-}
-
-.udk-auth-copy h2 {
-  margin: 0;
-  font: 850 clamp(3rem, 5.4vw, 5.2rem) / 1 Archivo, Arial, sans-serif;
-  letter-spacing: -0.03em;
-  color: var(--ua-white);
-}
-
-.udk-auth-copy p {
-  margin: 0;
-  max-width: 40ch;
-  color: var(--ua-muted);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.udk-auth-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(105, 233, 255, 0.32);
-  background: rgba(8, 17, 22, 0.6);
-  font: 600 12px/1 Archivo, Arial, sans-serif;
-  letter-spacing: 0.02em;
-  color: var(--ua-white);
-}
-
-.udk-auth-live i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ua-cyan-hi);
-}
+/* Cartão 3D do acesso e botão principal. Seletores sob .udk-auth. */
 
 /* ---------- Painel do formulário ---------- */
 
@@ -225,7 +46,7 @@
 .udk-auth-rig {
   position: relative;
   z-index: 2;
-  width: min(440px, 100%);
+  width: min(420px, 100%);
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -256,8 +77,14 @@
 .udk-auth-foil {
   position: absolute;
   inset: 0;
+  z-index: 0;
   border-radius: inherit;
   pointer-events: none;
+}
+
+/* Brilho sutil: a cor vem do hook de inclinação; aqui só a intensidade. */
+.udk-auth-spec {
+  opacity: 0.18;
 }
 
 .udk-auth-foil {
@@ -392,177 +219,6 @@
   color: var(--ua-success);
   background: rgba(23, 99, 66, 0.28);
   border-color: rgba(126, 240, 180, 0.4);
-}
-
-/* Campos */
-
-.udk-auth-fields {
-  display: grid;
-  gap: 16px;
-}
-
-.udk-auth-fields.is-two {
-  grid-template-columns: 1fr 1fr;
-}
-
-.udk-auth-fields.is-two > .udk-auth-field:first-child {
-  grid-column: 1 / -1;
-}
-
-.udk-auth-fields.is-shake {
-  animation: udk-auth-shake 0.45s var(--ua-ease);
-}
-
-.udk-auth-field {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-
-.udk-auth-field-label {
-  color: var(--ua-muted);
-  font: 600 13px/1.3 Archivo, Arial, sans-serif;
-  cursor: pointer;
-}
-
-.udk-auth-field-control {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 52px;
-  border-radius: 12px;
-  background: #0b161d;
-  border: 1px solid var(--ua-line);
-  transition: border-color 0.2s, box-shadow 0.25s;
-}
-
-/* Sublinhado que varre ao focar */
-.udk-auth-field-control::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--ua-cyan), var(--ua-cyan-hi));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--ua-ease);
-}
-
-.udk-auth-field-control:focus-within {
-  border-color: rgba(105, 233, 255, 0.6);
-  box-shadow: 0 0 0 4px rgba(40, 204, 229, 0.16);
-}
-
-.udk-auth-field-control:focus-within::after {
-  transform: scaleX(1);
-}
-
-.udk-auth-field-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 46px;
-  height: 100%;
-  color: var(--ua-muted);
-}
-
-.udk-auth-field-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.udk-auth-field-control input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0 12px 0 0;
-  background: transparent;
-  border: 0;
-  outline: none;
-  color: var(--ua-white);
-  font: 500 16px/1 Archivo, Arial, sans-serif;
-}
-
-.udk-auth-check {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-right: 12px;
-  color: var(--ua-cyan-hi);
-  animation: udk-auth-pop 0.4s var(--ua-spring);
-}
-
-.udk-auth-eye {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin-right: 2px;
-  background: none;
-  border: 0;
-  border-radius: 10px;
-  color: var(--ua-muted);
-  cursor: pointer;
-}
-
-.udk-auth-eye:hover {
-  color: var(--ua-white);
-}
-
-.udk-auth-eye svg {
-  width: 18px;
-  height: 18px;
-  animation: udk-auth-pop 0.3s var(--ua-spring);
-}
-
-/* Medidor de força */
-
-.udk-auth-meter {
-  display: grid;
-  gap: 6px;
-  margin-top: -2px;
-}
-
-.udk-auth-meter-bars {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-
-.udk-auth-meter-bars span {
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(170, 189, 199, 0.18);
-  transition: background 0.35s;
-}
-
-.udk-auth-meter[data-level="1"] .is-on { background: #ff8a93; }
-.udk-auth-meter[data-level="2"] .is-on { background: #ffd27a; }
-.udk-auth-meter[data-level="3"] .is-on { background: var(--ua-cyan); }
-.udk-auth-meter[data-level="4"] .is-on { background: #7ef0b4; }
-
-.udk-auth-meter-label {
-  color: var(--ua-muted);
-  font: 600 12px/1.3 Archivo, Arial, sans-serif;
-}
-
-.udk-auth-caps {
-  margin: 0;
-  color: var(--ua-warning);
-  font: 600 12px/1.3 Archivo, Arial, sans-serif;
-}
-
-.udk-auth-password {
-  display: grid;
-  gap: 8px;
-}
-
-.udk-auth-fields.is-two .udk-auth-password {
-  grid-column: 1 / -1;
 }
 
 /* Botão principal */
@@ -709,19 +365,6 @@
   to { opacity: 1; transform: none; }
 }
 
-@keyframes udk-auth-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-7px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(2px); }
-}
-
-@keyframes udk-auth-pop {
-  from { opacity: 0; transform: scale(0.4); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 @keyframes udk-auth-sweep {
   from { transform: translateX(-100%); }
   to { transform: translateX(100%); }
@@ -740,86 +383,50 @@
   100% { opacity: 0; transform: var(--ua-go) rotate(200deg) scale(0.3); }
 }
 
-/* ---------- Celular e tablet (abaixo de 960px) ---------- */
+
+/* ---------- Celular e tablet (abaixo de 960px): cartão no fluxo, sem inclinação ---------- */
 
 @media (max-width: 959px) {
-  .udk-auth {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-
-  .udk-auth-bg {
-    position: fixed;
-    inset: 0;
-    grid-area: auto;
-    z-index: 0;
-    min-height: 0;
-  }
-
-  .udk-auth-shade {
-    background:
-      linear-gradient(0deg, rgba(8, 17, 22, 0.98) 0%, rgba(8, 17, 22, 0.72) 55%, rgba(8, 17, 22, 0.55) 100%);
-  }
-
-  .udk-auth-hero {
-    grid-row: 1;
-    grid-column: 1;
-    gap: 28px;
-    padding: 16px 16px 24px;
-    min-height: 0;
-  }
-
-  .udk-auth-copy {
-    gap: 10px;
-  }
-
-  .udk-auth-brand {
-    margin-bottom: 8px;
-  }
-
-  .udk-auth-copy h2 {
-    font-size: clamp(2.6rem, 12vw, 3.6rem);
-  }
-
-  .udk-auth-copy p {
-    font-size: 0.98rem;
-  }
-
   .udk-auth-panel {
-    grid-row: 2;
-    grid-column: 1;
-    align-items: end;
-    padding: 0 12px 12px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: block;
+    padding: 4px 12px 20px;
+    overflow: visible;
+    perspective: none;
     background: none;
   }
 
   .udk-auth-floor,
-  .udk-auth-shadow {
+  .udk-auth-shadow,
+  .udk-auth-rig::before {
     display: none;
   }
 
   .udk-auth-rig {
     width: 100%;
     max-width: 480px;
-    justify-self: center;
+    margin: 0 auto;
+    transform-style: flat;
   }
 
   .udk-auth-card {
-    padding: 22px 20px 20px;
+    padding: 20px 18px 18px;
     border-radius: 22px;
-    background: rgba(16, 30, 38, 0.78);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    background: rgba(16, 30, 38, 0.7);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 
-  .udk-auth-fields.is-two {
-    grid-template-columns: 1fr;
+  .udk-auth-switch {
+    margin-bottom: 20px;
   }
 }
 
 @media (max-width: 380px) {
   .udk-auth-card {
-    padding: 18px 16px 18px;
+    padding: 18px 16px 16px;
   }
 }
 
