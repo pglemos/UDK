@@ -112,6 +112,18 @@ export async function submitCheckout(
   };
 }
 
+type TermLike = { id: string; kind: string };
+
+/** Regulamento primeiro; os demais termos mantêm a ordem recebida. */
+export function orderedTerms<T extends TermLike>(terms: T[]): T[] {
+  return [...terms].sort((a, b) => Number(b.kind === "regulation") - Number(a.kind === "regulation"));
+}
+
+/** Passo de termos pronto: existe regulamento e todo termo devolvido pelo servidor foi aceito. */
+export function termsReady(terms: TermLike[], acceptedTermIds: string[]): boolean {
+  return terms.some((t) => t.kind === "regulation") && terms.every((t) => acceptedTermIds.includes(t.id));
+}
+
 /** Converte centavos em texto pt-BR sem casas decimais quando o valor é inteiro (R$ 400). */
 export function formatBrl(cents: number): string {
   const reais = cents / 100;

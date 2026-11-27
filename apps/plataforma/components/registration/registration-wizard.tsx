@@ -19,7 +19,9 @@ import {
   formFrom,
   formatBrl,
   initialStep,
+  orderedTerms,
   submitCheckout,
+  termsReady,
   type Form,
   type Slug,
   type TextKey,
@@ -28,6 +30,12 @@ import "./registration.css";
 
 type Step = "entrada" | "fechado" | "dados" | "categoria" | "termos" | "pagamento" | "confirmado";
 const FLOW: Step[] = ["dados", "categoria", "termos", "pagamento", "confirmado"];
+
+const REGULATION_LABEL = "Li e aceito o regulamento esportivo UDK do 1º semestre de 2027.";
+const TERM_LABELS: Record<string, string> = {
+  regulation: REGULATION_LABEL,
+  image_authorization: "Autorizo o uso da minha imagem conforme o termo.",
+};
 
 export function RegistrationWizard() {
   const { session, reload } = useRegistrationSession();
@@ -75,8 +83,7 @@ export function RegistrationWizard() {
   const feeCents = state?.season?.feeCents ?? 0;
   const terms = state?.terms ?? [];
   const regulation = terms.find((t) => t.kind === "regulation");
-  const imageTerm = terms.find((t) => t.kind === "image_authorization");
-  const termsReady = Boolean(regulation && imageTerm) && terms.every((t) => form.acceptedTermIds.includes(t.id));
+  const readyTerms = termsReady(terms, form.acceptedTermIds);
   const shownError = (key: string) => (touched[key] ? errors[key] : undefined);
 
   const setText = (key: TextKey, value: string) => setForm((f) => ({ ...f, [key]: value }));
@@ -293,18 +300,16 @@ export function RegistrationWizard() {
                   </div>
                 ))}
               </div>
-              <TermCheck
-                term={regulation}
-                checked={regulation ? form.acceptedTermIds.includes(regulation.id) : false}
-                onToggle={toggleTerm}
-                label="Li e aceito o regulamento esportivo UDK do 1º semestre de 2027."
-              />
-              <TermCheck
-                term={imageTerm}
-                checked={imageTerm ? form.acceptedTermIds.includes(imageTerm.id) : false}
-                onToggle={toggleTerm}
-                label="Autorizo o uso da minha imagem conforme o termo."
-              />
+              {!regulation && <TermCheck term={undefined} checked={false} onToggle={toggleTerm} label={REGULATION_LABEL} />}
+              {orderedTerms(terms).map((term) => (
+                <TermCheck
+                  key={term.id}
+                  term={term}
+                  checked={form.acceptedTermIds.includes(term.id)}
+                  onToggle={toggleTerm}
+                  label={TERM_LABELS[term.kind] ?? `Li e aceito: ${term.title}.`}
+                />
+              ))}
             </>
           }
           foot={
@@ -315,7 +320,7 @@ export function RegistrationWizard() {
               <button
                 className="udk-reg-btn"
                 type="button"
-                disabled={!termsReady}
+                disabled={!readyTerms}
                 onPointerDown={rippleOnPress}
                 onClick={() => go("pagamento")}
               >

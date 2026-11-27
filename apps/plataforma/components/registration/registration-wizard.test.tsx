@@ -3,7 +3,45 @@ import { describe, expect, it, vi } from "vitest";
 import type { RegistrationState } from "../../lib/registration/server";
 import { ClosedNotice } from "./registration-layout";
 import { DATA_FIELD_LABELS, DataStep, GUARDIAN_FIELD_LABELS } from "./data-step";
-import { EMPTY_FORM, categoryFromSearch, dataErrors, formatBrl, initialStep, submitCheckout } from "./wizard-logic";
+import {
+  EMPTY_FORM,
+  categoryFromSearch,
+  dataErrors,
+  formatBrl,
+  initialStep,
+  orderedTerms,
+  submitCheckout,
+  termsReady,
+} from "./wizard-logic";
+
+const regulationTerm = { id: "t-reg", kind: "regulation" };
+const imageTerm = { id: "t-img", kind: "image_authorization" };
+
+describe("termsReady", () => {
+  it("is ready with only the regulation term once it is accepted", () => {
+    expect(termsReady([regulationTerm], [])).toBe(false);
+    expect(termsReady([regulationTerm], ["t-reg"])).toBe(true);
+  });
+
+  it("requires both regulation and image authorization when both are returned", () => {
+    const terms = [regulationTerm, imageTerm];
+    expect(termsReady(terms, ["t-reg"])).toBe(false);
+    expect(termsReady(terms, ["t-img"])).toBe(false);
+    expect(termsReady(terms, ["t-reg", "t-img"])).toBe(true);
+  });
+
+  it("is not ready without a regulation term", () => {
+    expect(termsReady([imageTerm], ["t-img"])).toBe(false);
+    expect(termsReady([], [])).toBe(false);
+  });
+});
+
+describe("orderedTerms", () => {
+  it("puts the regulation first and keeps the image term only when it exists", () => {
+    expect(orderedTerms([imageTerm, regulationTerm]).map((t) => t.kind)).toEqual(["regulation", "image_authorization"]);
+    expect(orderedTerms([regulationTerm]).map((t) => t.kind)).toEqual(["regulation"]);
+  });
+});
 
 const baseState: RegistrationState = {
   season: { id: "s1", name: "2027.1", open: true, feeCents: 40000 },

@@ -36,7 +36,7 @@ const MSG = {
   birthDate: "Data de nascimento inválida.",
   guardian: "Preencha os dados do responsável.",
   category: "Escolha a categoria.",
-  terms: "Aceite o regulamento e a autorização de imagem.",
+  terms: "Aceite o regulamento para continuar.",
 } as const;
 
 const CATEGORY_SLUGS = ["insanos", "rapidos"] as const;

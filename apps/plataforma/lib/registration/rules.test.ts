@@ -139,7 +139,7 @@ describe("validateRegistration", () => {
   it("requires every required term to be accepted", () => {
     const result = validateRegistration({ ...adultInput, acceptedTermIds: ["regulamento-2027"] }, today, terms);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.errors.terms).toBe("Aceite o regulamento e a autorização de imagem.");
+    if (!result.ok) expect(result.errors.terms).toBe("Aceite o regulamento para continuar.");
   });
 
   it("requires a full name with at least two words", () => {

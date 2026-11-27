@@ -79,6 +79,7 @@ Passos:
    - **Menor de idade** (menos de 18 anos na data da inscrição, calculado pela data de nascimento): pode se inscrever. Preenche os mesmos dados e, no mesmo passo, os **dados do responsável legal**: nome completo, data de nascimento, CPF, e-mail e telefone — todos obrigatórios. O responsável não precisa ter conta no site. (Decidido pelo usuário em 2026-11-27.)
 3. **Categoria** — Ultras Insanos ou Ultras Rápidos, com o aviso de que a organização confirma conforme o regulamento.
 4. **Termos** — aceite obrigatório do regulamento 2027.1 e da autorização de imagem (registrado em `term_acceptances` com data, IP e navegador). **Texto: o mesmo do regulamento e da autorização de imagem atuais (2026, 2º semestre), publicados como versão da temporada 2027 · 1º semestre** (decidido pelo usuário em 2026-11-27).
+   Atualização 2026-11-27: por decisão do usuário, a 2027·1 abre só com o regulamento; autorização de imagem fica de fora até existir texto.
 5. **Pagamento** — resumo (campeonato, categoria, total R$ 400), botão "Pagar R$ 400". Vai para a InfinitePay (Pix ou cartão) e volta sozinho.
 6. **Confirmado** — "Você está no grid.", credencial com carimbo "INSCRIÇÃO PAGA", botões "Baixar credencial" e "Ir para o painel".
 
