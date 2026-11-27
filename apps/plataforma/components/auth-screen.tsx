@@ -13,9 +13,13 @@ import {
   UserRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { passwordRecoveryRedirect, type AuthMode } from "../lib/auth-mode";
+import { passwordRecoveryRedirect, safeNextPath, type AuthMode } from "../lib/auth-mode";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { OfficialLogo } from "./race/official-logo";
+
+function nextPath(): string {
+  return safeNextPath(new URLSearchParams(window.location.search).get("proximo")) ?? "/painel";
+}
 
 export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
   const router = useRouter();
@@ -53,7 +57,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
       if (!data.session && recoveryRequested && initialMode === "recovery" && !hash.includes("access_token")) {
         setNotice("Abra esta página pelo link do e-mail (convite ou nova senha) para criar sua senha.");
       }
-      if (data.session) router.replace("/painel");
+      if (data.session) router.replace(nextPath());
     });
 
     const { data: subscription } = client.auth.onAuthStateChange((event) => {
@@ -131,12 +135,12 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
               full_name: fullName,
               sport_name: sportName || fullName,
             },
-            emailRedirectTo: `${window.location.origin}/painel`,
+            emailRedirectTo: `${window.location.origin}${nextPath()}`,
           },
         });
 
         if (signupError) setError(signupError.message);
-        else if (data.session) router.replace("/painel");
+        else if (data.session) router.replace(nextPath());
         else {
           setNotice("Conta criada. Confirme seu e-mail antes de entrar.");
           setMode("signin");
@@ -146,7 +150,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
 
       const { error: signinError } = await client.auth.signInWithPassword({ email, password });
       if (signinError) setError("E-mail ou senha inválidos.");
-      else router.replace("/painel");
+      else router.replace(nextPath());
     } finally {
       setLoading(false);
     }
