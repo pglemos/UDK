@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { RaceShell } from "../../../components/race/race-shell";
-import { RegistrationReturn } from "../../../components/registration/registration-wizard";
+import { RegistrationReturn } from "../../../components/registration/return-view";
 
 export const metadata: Metadata = {
   title: "Confirmação da inscrição",

@@ -1,6 +1,42 @@
+import { validateRegistration } from "../../lib/registration/rules";
 import type { RegistrationState } from "../../lib/registration/server";
 
+export type Slug = "insanos" | "rapidos";
+export type CategoryLabel = "Ultras Insanos" | "Ultras Rápidos";
 export type InitialStep = "entrada" | "fechado" | "dados" | "confirmado";
+
+export const CATEGORIES: { slug: Slug; label: CategoryLabel; description: string }[] = [
+  { slug: "insanos", label: "Ultras Insanos", description: "Para pilotos que estão começando no campeonato." },
+  { slug: "rapidos", label: "Ultras Rápidos", description: "Para pilotos com experiência e desempenho consolidado." },
+];
+
+export type TextKey = "fullName" | "sportName" | "cpf" | "whatsapp" | "birthDate" | "emergencyName" | "emergencyPhone";
+
+export type Form = {
+  fullName: string;
+  sportName: string;
+  cpf: string;
+  whatsapp: string;
+  birthDate: string;
+  emergencyName: string;
+  emergencyPhone: string;
+  guardian: { fullName: string; birthDate: string; cpf: string; email: string; phone: string };
+  categorySlug: Slug | "";
+  acceptedTermIds: string[];
+};
+
+export const EMPTY_FORM: Form = {
+  fullName: "",
+  sportName: "",
+  cpf: "",
+  whatsapp: "",
+  birthDate: "",
+  emergencyName: "",
+  emergencyPhone: "",
+  guardian: { fullName: "", birthDate: "", cpf: "", email: "", phone: "" },
+  categorySlug: "",
+  acceptedTermIds: [],
+};
 
 /** Passo inicial do wizard. Pagamento aprovado abre direto em Confirmado; sem sessão, a escolha de categoria. */
 export function initialStep(state: RegistrationState | null, hasSession: boolean): InitialStep {
@@ -8,6 +44,43 @@ export function initialStep(state: RegistrationState | null, hasSession: boolean
   if (state?.registration?.paymentStatus === "approved") return "confirmado";
   if (!state?.season?.open) return "fechado";
   return "dados";
+}
+
+export function asSlug(value: unknown): Slug | "" {
+  return value === "insanos" || value === "rapidos" ? value : "";
+}
+
+/** Lê `?categoria=insanos|rapidos` da URL de entrada. Qualquer outro valor é ignorado. */
+export function categoryFromSearch(search: string): Slug | null {
+  const value = new URLSearchParams(search).get("categoria");
+  return value === "insanos" || value === "rapidos" ? value : null;
+}
+
+export function categoryName(slug: Slug | ""): CategoryLabel | null {
+  return CATEGORIES.find((c) => c.slug === slug)?.label ?? null;
+}
+
+export function formFrom(state: RegistrationState): Form {
+  const p = state.prefill;
+  return {
+    ...EMPTY_FORM,
+    fullName: p.fullName ?? "",
+    sportName: p.sportName ?? "",
+    cpf: p.cpf ?? "",
+    whatsapp: p.whatsapp ?? "",
+    birthDate: p.birthDate ?? "",
+    emergencyName: p.emergencyName ?? "",
+    emergencyPhone: p.emergencyPhone ?? "",
+    guardian: { ...EMPTY_FORM.guardian, ...p.guardian },
+    categorySlug: asSlug(state.registration?.categorySlug ?? p.categorySlug),
+  };
+}
+
+/** Erros dos dados pessoais (sem categoria e termos, que são passos seguintes). */
+export function dataErrors(form: Form, today: Date): Partial<Record<string, string>> {
+  const result = validateRegistration(form, today, []);
+  if (result.ok) return {};
+  return Object.fromEntries(Object.entries(result.errors).filter(([key]) => key !== "categorySlug" && key !== "terms"));
 }
 
 export type CheckoutOutcome =

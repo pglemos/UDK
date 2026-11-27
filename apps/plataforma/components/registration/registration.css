@@ -16,7 +16,6 @@
   color: var(--white);
   font-family: var(--font-archivo), Archivo, system-ui, sans-serif;
   background: var(--black);
-  min-height: calc(100vh - 80px);
 }
 .udk-reg *,
 .udk-reg *::before,
@@ -28,18 +27,39 @@
   font: inherit;
 }
 
+/* Desktop: a área do wizard ocupa exatamente a altura visível sob o cabeçalho do site. */
 .udk-reg-layout {
   display: grid;
   grid-template-columns: minmax(320px, 440px) 1fr;
-  min-height: inherit;
+  height: calc(100dvh - var(--cinema-header, 88px));
+  min-height: 560px;
 }
 @media (max-width: 860px) {
   .udk-reg-layout {
     grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
   }
   .udk-reg-stage {
     order: -1;
     min-height: 430px;
+  }
+  .udk-reg-form {
+    overflow: visible;
+  }
+  .udk-reg-panes {
+    min-height: 0;
+  }
+  .udk-reg-pane {
+    position: relative;
+    inset: auto;
+    display: none;
+  }
+  .udk-reg-pane.on {
+    display: flex;
+  }
+  .udk-reg-pane-body {
+    overflow: visible;
   }
 }
 
@@ -52,6 +72,8 @@
   flex-direction: column;
   background: var(--soft);
   border-right: 1px solid var(--line);
+  min-height: 0;
+  overflow: hidden;
 }
 .udk-reg-bar {
   display: flex;
@@ -87,7 +109,7 @@
   position: relative;
   flex: 1;
   margin-top: 18px;
-  min-height: 520px;
+  min-height: 0;
 }
 .udk-reg-pane {
   position: absolute;
@@ -99,8 +121,32 @@
   transform: translateX(40px);
   filter: blur(6px);
   transition: opacity 0.5s var(--out), transform 0.6s var(--out), filter 0.5s var(--out);
+}
+/* Corpo do passo rola sozinho; o rodapé com os botões fica sempre visível. */
+.udk-reg-pane-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding-bottom: 4px;
+  padding-bottom: 12px;
+}
+.udk-reg-pane .udk-reg-foot {
+  flex: none;
+  padding: 16px 0 24px;
+  background: var(--soft);
+}
+.udk-reg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.udk-reg h2.udk-reg-title:focus {
+  outline: none;
+}
+.udk-reg-odo-digits {
+  display: flex;
 }
 .udk-reg-pane.on {
   opacity: 1;
@@ -542,7 +588,7 @@
 .udk-reg-stage {
   position: relative;
   overflow: hidden;
-  min-height: 100vh;
+  min-height: 0;
   display: grid;
   place-items: center;
   perspective: 1300px;

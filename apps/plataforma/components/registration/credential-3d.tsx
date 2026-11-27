@@ -11,8 +11,8 @@ type Props = {
   category: CredentialCategory;
   paid: boolean;
   sweep: boolean;
-  /** Texto do carimbo. Vem do valor da temporada, nunca fixo aqui. */
-  stampLabel?: string;
+  /** Taxa formatada (ex.: "R$ 400") vinda do estado da temporada. Sem valor, o carimbo não mostra taxa. */
+  stampFee?: string | undefined;
 };
 
 type Stamp = "off" | "slam" | "on";
@@ -39,7 +39,7 @@ function usePrefersReducedMotion(): boolean {
  * Celebra (giro, carimbo, anel, partículas) quando `paid` passa de falso para verdadeiro;
  * abrir a página já paga mostra o carimbo aplicado, sem repetir a animação.
  */
-export function Credential3D({ name, category, paid, sweep, stampLabel = "2027.1" }: Props) {
+export function Credential3D({ name, category, paid, sweep, stampFee }: Props) {
   const reduced = usePrefersReducedMotion();
   const stageRef = useRef<HTMLElement>(null);
   const rigRef = useRef<HTMLDivElement>(null);
@@ -198,6 +198,7 @@ export function Credential3D({ name, category, paid, sweep, stampLabel = "2027.1
 
   const stripeScale = paid ? 1 : category ? 0.65 : name.trim() ? 0.4 : 0.15;
   const stampClass = stamp === "slam" ? "udk-reg-stamp slam" : stamp === "on" ? "udk-reg-stamp on" : "udk-reg-stamp";
+  const stampText = stampFee ? `${stampFee} · 2027.1` : "2027.1";
   const digits = year.split("");
 
   return (
@@ -217,7 +218,9 @@ export function Credential3D({ name, category, paid, sweep, stampLabel = "2027.1
               <OfficialLogo variant="negative" width={150} />
               <div className="udk-reg-season">CREDENCIAL DE PILOTO · 1º SEMESTRE</div>
             </div>
-            <div className="udk-reg-layer udk-reg-odo" aria-label={`Ano ${year}`}>
+            <div className="udk-reg-layer udk-reg-odo">
+              <span className="udk-reg-sr">Ano {year}</span>
+              <div className="udk-reg-odo-digits" aria-hidden="true">
               {digits.map((d, i) => (
                 <div
                   key={i}
@@ -229,6 +232,7 @@ export function Credential3D({ name, category, paid, sweep, stampLabel = "2027.1
                   ))}
                 </div>
               ))}
+              </div>
             </div>
             <div className="udk-reg-layer udk-reg-name">
               {upper ? (
@@ -263,17 +267,19 @@ export function Credential3D({ name, category, paid, sweep, stampLabel = "2027.1
                 <i>✓</i>Regulamento
               </span>
             </div>
-            <div className={stampClass}>
-              INSCRIÇÃO
-              <br />
-              PAGA
-              <small>{stampLabel}</small>
-            </div>
+            {paid && (
+              <div className={stampClass}>
+                INSCRIÇÃO
+                <br />
+                PAGA
+                <small>{stampText}</small>
+              </div>
+            )}
             <div className="udk-reg-scan" />
             <div ref={foilRef} className="udk-reg-foil" />
             <div ref={specRef} className="udk-reg-spec" />
           </div>
-          <div className="udk-reg-face udk-reg-back">
+          <div className="udk-reg-face udk-reg-back" aria-hidden={!paid || undefined}>
             <div className="udk-reg-q" />
             <p>Apresente na secretaria do kartódromo</p>
           </div>

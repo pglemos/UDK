@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { RegistrationState } from "../../lib/registration/server";
-import { ClosedNotice, RegistrationWizard } from "./registration-wizard";
-import { formatBrl, initialStep, submitCheckout } from "./wizard-logic";
+import { ClosedNotice } from "./registration-layout";
+import { DATA_FIELD_LABELS, DataStep, GUARDIAN_FIELD_LABELS } from "./data-step";
+import { EMPTY_FORM, categoryFromSearch, dataErrors, formatBrl, initialStep, submitCheckout } from "./wizard-logic";
 
 const baseState: RegistrationState = {
   season: { id: "s1", name: "2027.1", open: true, feeCents: 40000 },
@@ -30,6 +31,18 @@ describe("initialStep", () => {
 
   it("starts the data step for an open season with a session", () => {
     expect(initialStep(baseState, true)).toBe("dados");
+  });
+});
+
+describe("categoryFromSearch", () => {
+  it("reads insanos and rapidos from the query string", () => {
+    expect(categoryFromSearch("?categoria=insanos")).toBe("insanos");
+    expect(categoryFromSearch("?categoria=rapidos")).toBe("rapidos");
+  });
+
+  it("ignores missing or unknown categories", () => {
+    expect(categoryFromSearch("")).toBeNull();
+    expect(categoryFromSearch("?categoria=outra")).toBeNull();
   });
 });
 
@@ -65,10 +78,40 @@ describe("registration screens", () => {
     expect(html).toContain("As inscrições do 1º semestre de 2027 ainda não abriram.");
   });
 
-  it("never asks for a kart number", () => {
-    const html = renderToStaticMarkup(<RegistrationWizard />).toLowerCase();
+  it("data step has the personal fields and never asks for a kart number", () => {
+    const html = renderToStaticMarkup(
+      <DataStep
+        form={EMPTY_FORM}
+        minor={false}
+        shownError={() => undefined}
+        onText={() => undefined}
+        onGuardian={() => undefined}
+        onTouch={() => undefined}
+      />,
+    ).toLowerCase();
+    for (const label of DATA_FIELD_LABELS) expect(html).toContain(label.toLowerCase());
     expect(html).not.toContain("número do kart");
     expect(html).not.toContain("numero do kart");
+    expect(html).not.toContain("responsável legal");
+  });
+
+  it("shows the guardian block for minors", () => {
+    const html = renderToStaticMarkup(
+      <DataStep
+        form={{ ...EMPTY_FORM, birthDate: "2015-01-01" }}
+        minor
+        shownError={() => undefined}
+        onText={() => undefined}
+        onGuardian={() => undefined}
+        onTouch={() => undefined}
+      />,
+    );
+    expect(html).toContain("Responsável legal");
+    for (const label of GUARDIAN_FIELD_LABELS) expect(html).toContain(label);
+  });
+
+  it("keeps the data step valid only with every personal field filled", () => {
+    expect(Object.keys(dataErrors(EMPTY_FORM, new Date("2026-11-27T12:00:00-03:00"))).length).toBeGreaterThan(0);
   });
 
   it("formats the fee in pt-BR without decimals for whole reais", () => {
