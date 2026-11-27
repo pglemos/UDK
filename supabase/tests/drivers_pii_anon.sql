@@ -32,6 +32,7 @@ select lives_ok('select count(*) from public.public_portal_standings', 'anon can
 select throws_ok(
   'select cpf from public.drivers limit 1',
   '42501',
+  null,
   'anon select cpf from drivers fails'
 );
 
