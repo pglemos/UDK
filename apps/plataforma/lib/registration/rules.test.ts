@@ -118,6 +118,18 @@ describe("validateRegistration", () => {
     if (!result.ok) expect(result.errors.guardian).toBe("Preencha os dados do responsável.");
   });
 
+  it.each([
+    ["one-word guardian name", { fullName: "Maria" }],
+    ["invalid guardian phone", { phone: "9999" }],
+    ["invalid guardian email", { email: "maria-sem-arroba" }],
+    ["guardian who is a minor", { birthDate: "2015-01-01" }],
+  ])("rejects a guardian with %s", (_label, override) => {
+    const input = { ...minorInput, guardian: { ...minorInput.guardian!, ...override } };
+    const result = validateRegistration(input, today, terms);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.guardian).toBe("Preencha os dados do responsável.");
+  });
+
   it("drops the guardian when the pilot is an adult", () => {
     const result = validateRegistration({ ...adultInput, guardian: minorInput.guardian }, today, terms);
     expect(result.ok).toBe(true);
@@ -152,5 +164,6 @@ describe("validateRegistration", () => {
   it("rejects non-object input without throwing", () => {
     const result = validateRegistration(null, today, terms);
     expect(result.ok).toBe(false);
+    if (!result.ok) expect(Object.keys(result.errors).length).toBeGreaterThan(0);
   });
 });

@@ -135,7 +135,7 @@ function validGuardian(
     email: text(g.email),
     phone: text(g.phone),
   };
-  if (!guardian.fullName || !guardian.birthDate || !guardian.cpf || !guardian.email || !guardian.phone) {
+  if (!hasFullName(guardian.fullName) || !guardian.birthDate || !guardian.cpf || !guardian.email || !guardian.phone) {
     return null;
   }
   if (!isValidCpf(guardian.cpf)) return null;
