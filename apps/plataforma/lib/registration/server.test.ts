@@ -140,6 +140,7 @@ class FakeStore implements RegistrationStore {
       protocol: `PROTO${this.seq}`,
       status: "draft",
       requestedCategoryId: input.categoryId,
+      approvedCategoryId: null,
       driverId: input.driverId,
     };
     this.registrations.push(row);

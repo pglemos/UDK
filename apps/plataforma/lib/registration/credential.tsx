@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { json, type RegistrationUser } from "./server";
 import type { RegistrationStore } from "./store";
+import { wordmarkDataUrl } from "./wordmark";
 
 /**
  * Credencial PNG da inscrição 2027·1 paga. A rota monta as dependências reais; os testes
@@ -33,9 +32,8 @@ export async function handleCredential(request: Request, deps: CredentialDeps): 
     return json({ error: CREDENTIAL_NOT_PAID_MESSAGE }, 404);
   }
 
-  const slug = registration.requestedCategoryId
-    ? await deps.store.findCategorySlug(registration.requestedCategoryId)
-    : null;
+  const categoryId = registration.approvedCategoryId ?? registration.requestedCategoryId;
+  const slug = categoryId ? await deps.store.findCategorySlug(categoryId) : null;
   const category = slug ? (CATEGORY_LABELS[slug] ?? null) : null;
 
   return new ImageResponse(
@@ -51,17 +49,6 @@ export async function handleCredential(request: Request, deps: CredentialDeps): 
       headers: { "Cache-Control": "no-store" },
     },
   );
-}
-
-let cachedWordmark: string | null = null;
-
-/** Lê a marca oficial uma vez e devolve como data URL para o Satori embutir na imagem. */
-function wordmarkDataUrl(): string {
-  if (!cachedWordmark) {
-    const svg = readFileSync(path.join(process.cwd(), "public", "brand", "udk-wordmark-white.svg"));
-    cachedWordmark = `data:image/svg+xml;base64,${svg.toString("base64")}`;
-  }
-  return cachedWordmark;
 }
 
 /** R$ 400 para valor inteiro, sem casas decimais; mesmo formato do wizard. */

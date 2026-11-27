@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { handleCredential } from "../../../../lib/registration/credential";
+import { wordmarkDataUrl } from "../../../../lib/registration/wordmark";
 import type { RegistrationStore } from "../../../../lib/registration/store";
 import { json } from "../../../../lib/registration/server";
 import { GET } from "./route";
@@ -30,9 +31,10 @@ function fakeStore(overrides: Partial<RegistrationStore> = {}): RegistrationStor
       protocol: "UDK-2027-0001",
       status: "approved",
       requestedCategoryId: "cat-insanos",
+      approvedCategoryId: null,
       driverId: "driver-1",
     }),
-    findCategorySlug: async () => "insanos",
+    findCategorySlug: async (categoryId) => (categoryId === "cat-rapidos" ? "rapidos" : "insanos"),
     findPendingOrApprovedPayment: async () => ({
       id: "pay-1",
       registrationId: "reg-1",
@@ -110,6 +112,35 @@ describe("GET /api/inscricao/credencial", () => {
 
     const bytes = new Uint8Array(await response.arrayBuffer());
     expect(pngSize(bytes)).toEqual({ width: 1080, height: 1350 });
+  });
+
+  it("looks up the approved category before the requested one", async () => {
+    const findCategorySlug = vi.fn(async (categoryId: string) => (categoryId === "cat-rapidos" ? "rapidos" : "insanos"));
+    const response = await handleCredential(new Request("http://localhost/api/inscricao/credencial"), {
+      store: fakeStore({
+        findSeasonRegistration: async () => ({
+          id: "reg-1",
+          protocol: "UDK-2027-0001",
+          status: "approved",
+          requestedCategoryId: "cat-insanos",
+          approvedCategoryId: "cat-rapidos",
+          driverId: "driver-1",
+        }),
+        findCategorySlug,
+      }),
+      authenticate: authenticated,
+    });
+    expect(response.status).toBe(200);
+    expect(findCategorySlug).toHaveBeenCalledWith("cat-rapidos");
+    expect(findCategorySlug).not.toHaveBeenCalledWith("cat-insanos");
+  });
+
+  it("embeds the official wordmark as an inline data URL", () => {
+    const url = wordmarkDataUrl();
+    expect(url.startsWith("data:image/svg+xml,")).toBe(true);
+    const svg = decodeURIComponent(url.slice("data:image/svg+xml,".length));
+    expect(svg).toContain('viewBox="0 0 2000 402"');
+    expect(svg).toContain('fill="#ffffff"');
   });
 
   it("returns 503 when Supabase is not configured", async () => {

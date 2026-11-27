@@ -24,7 +24,14 @@ export type DriverRow = {
   guardian: GuardianData | null;
   categoryId: string | null;
 };
-export type RegistrationRow = { id: string; protocol: string; status: string; requestedCategoryId: string | null; driverId: string };
+export type RegistrationRow = {
+  id: string;
+  protocol: string;
+  status: string;
+  requestedCategoryId: string | null;
+  approvedCategoryId: string | null;
+  driverId: string;
+};
 export type PaymentRow = {
   id: string;
   registrationId: string;
@@ -88,7 +95,7 @@ function check<T>(result: { data: T; error: { message: string } | null }): T {
 const DRIVER_COLUMNS =
   "id,profile_id,season_id,slug,full_name,sport_name,cpf,whatsapp,birth_date,email,emergency_contact_name,emergency_contact_phone,guardian_full_name,guardian_birth_date,guardian_cpf,guardian_email,guardian_phone,category_id";
 
-const REGISTRATION_COLUMNS = "id,protocol,status,requested_category_id,driver_id";
+const REGISTRATION_COLUMNS = "id,protocol,status,requested_category_id,approved_category_id,driver_id";
 const PAYMENT_COLUMNS = "id,registration_id,status,order_nsu,checkout_url,receipt_url,amount_cents";
 
 function str(value: unknown): string | null {
@@ -132,6 +139,7 @@ function toRegistration(row: Row): RegistrationRow {
     protocol: String(row.protocol),
     status: String(row.status),
     requestedCategoryId: str(row.requested_category_id),
+    approvedCategoryId: str(row.approved_category_id),
     driverId: String(row.driver_id),
   };
 }
