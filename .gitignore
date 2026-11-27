@@ -47,3 +47,5 @@ exports/
 /*.png
 .impeccable/mocks/
 .impeccable/review/
+
+.superpowers/
