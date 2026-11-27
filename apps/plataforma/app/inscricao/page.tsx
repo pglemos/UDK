@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
-import { RegistrationEntry } from "../../components/registration-entry";
 import { RaceShell } from "../../components/race/race-shell";
-import { PageHero } from "../../components/race/ui";
+import { RegistrationWizard } from "../../components/registration/registration-wizard";
 
 export const metadata: Metadata = {
   title: "Inscrição",
   description:
-    "Inicie sua inscrição na temporada UDK 2026 e acompanhe cada etapa pela plataforma oficial.",
+    "Inicie sua inscrição na temporada UDK 2027 e acompanhe cada etapa pela plataforma oficial.",
   alternates: { canonical: "/inscricao" },
 };
 
 export default function RegistrationPage() {
   return (
     <RaceShell showFooterCallout={false}>
-      <main id="conteudo" tabIndex={-1} className="tg-registration-page">
-        <PageHero
-          index="07"
-          eyebrow="Seu lugar no grid"
-          title="Inscrição"
-          description="Escolha sua categoria e comece sua inscrição na temporada 2026."
-        />
-        <section className="tg-registration-shell">
-          <div className="race-container">
-            <RegistrationEntry />
-          </div>
-        </section>
+      <main id="conteudo" tabIndex={-1} className="udk-reg-page">
+        <RegistrationWizard />
       </main>
     </RaceShell>
   );
