@@ -133,7 +133,11 @@ begin
     values (
       v_s27,
       v_kind,
-      replace(v_src.title, '2026 — 2º semestre', '2027 — 1º semestre'),
+      case v_kind
+        when 'regulation' then 'Regulamento Oficial Campeonato Ultras do Kart — 1º semestre 2027'
+        when 'image_authorization' then 'Autorização de uso de imagem — 1º semestre 2027'
+        else v_src.title
+      end,
       1,
       v_src.content,
       v_src.required,

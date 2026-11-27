@@ -43,9 +43,10 @@ select ok(
       and t.kind = 'regulation'
       and t.status = 'published'
       and t.version = 1
+      and t.title = 'Regulamento Oficial Campeonato Ultras do Kart — 1º semestre 2027'
       and t.deleted_at is null
   ),
-  'regulation copied to season 2027 semester 1 as published'
+  'regulation copied to season 2027 semester 1 as published with 2027 title'
 );
 
 -- Piloto com cadastro em 2026 também se inscreve em 2027.
