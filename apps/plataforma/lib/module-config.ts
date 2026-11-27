@@ -367,6 +367,16 @@ export const moduleConfigs: ModuleConfig[] = [
         placeholder: "(21) 99999-9999",
       },
       {
+        key: "guardian_full_name",
+        label: "Responsável — nome completo",
+        kind: "text",
+        placeholder: "Nome e sobrenome",
+      },
+      { key: "guardian_birth_date", label: "Responsável — nascimento", kind: "date" },
+      { key: "guardian_cpf", label: "Responsável — CPF", kind: "text", placeholder: "000.000.000-00" },
+      { key: "guardian_email", label: "Responsável — e-mail", kind: "text", placeholder: "responsavel@email.com" },
+      { key: "guardian_phone", label: "Responsável — telefone", kind: "text", placeholder: "(21) 99999-9999" },
+      {
         key: "medical_restrictions",
         label: "Restrições médicas",
         kind: "textarea",
@@ -523,7 +533,7 @@ export const moduleConfigs: ModuleConfig[] = [
   {
     key: "financeiro",
     label: "Financeiro",
-    description: "Pagamentos de inscrição: comprovantes enviados, análise e aprovação.",
+    description: "Pagamentos de inscrição: Pix e cartão pela InfinitePay, com comprovante.",
     table: "payments",
     singular: "pagamento",
     titleColumn: "status",
@@ -532,6 +542,20 @@ export const moduleConfigs: ModuleConfig[] = [
     fields: [
       relation("registration_id", "Inscrição", "registrations", "protocol"),
       { key: "amount_cents", label: "Valor", kind: "currency", required: true },
+      {
+        key: "capture_method",
+        label: "Forma de pagamento",
+        kind: "select",
+        readOnly: true,
+        options: [
+          { label: "Pix", value: "pix" },
+          { label: "Cartão", value: "credit_card" },
+        ],
+      },
+      { key: "paid_amount_cents", label: "Valor pago", kind: "currency", readOnly: true },
+      { key: "paid_at", label: "Pago em", kind: "datetime", readOnly: true },
+      { key: "receipt_url", label: "Comprovante InfinitePay", kind: "text", readOnly: true },
+      { key: "order_nsu", label: "Pedido (order_nsu)", kind: "text", readOnly: true },
       {
         key: "status",
         label: "Situação",

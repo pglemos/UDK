@@ -14,5 +14,17 @@ export function passwordRecoveryRedirect(origin: string): string {
 }
 
 export function registrationDestination(hasSession: boolean): string {
-  return hasSession ? "/painel/pilotos/inscricoes" : "/login?cadastro=1";
+  return hasSession ? "/inscricao" : "/login?cadastro=1&proximo=/inscricao";
+}
+
+const MAX_NEXT_PATH_LENGTH = 200;
+
+// Accepts only same-origin relative paths. Backslashes and control characters
+// are rejected because browsers normalize them into "//host" style redirects.
+export function safeNextPath(value: string | null): string | null {
+  if (!value || value.length > MAX_NEXT_PATH_LENGTH) return null;
+  if (!value.startsWith("/") || value.startsWith("//")) return null;
+  if (value.includes("\\") || value.includes("://")) return null;
+  if (/[\u0000-\u001f\u007f]/.test(value)) return null;
+  return value;
 }

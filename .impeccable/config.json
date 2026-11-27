@@ -47,6 +47,24 @@
         ],
         "createdAt": "2026-10-06T23:03:15.040Z",
         "reason": "Agente: ajuste local dos nomes na Home mobile .udk-leader-list strong; captura home-mobile e medida 15.2px em .impeccable/review/triage-css-20261006 preservam leitura e coluna de pontos no viewport 390px."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/credencial-v2.html"
+        ],
+        "createdAt": "2026-11-27T21:12:49.504Z",
+        "reason": "Claude triage: prototype reference copy; dot shown only while awaiting real InfinitePay confirmation"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/credencial-v2.html"
+        ],
+        "createdAt": "2026-11-27T21:12:49.515Z",
+        "reason": "Claude triage: prototype reference copy; sweep is a loading indicator only during payment confirmation"
       }
     ]
   }
