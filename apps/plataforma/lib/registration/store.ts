@@ -6,6 +6,17 @@ import type { GuardianData, ValidRegistration } from "./rules";
  * seja testada com um armazenamento em memória. Toda consulta ignora linhas apagadas.
  */
 
+/** Papéis que entram na inscrição com a temporada ainda fechada. `tester` só serve para isso. */
+const EARLY_ACCESS_ROLES = new Set(["admin", "organization", "tester"]);
+
+export function canEnterBeforeOpening(roles: { role?: unknown; expires_at?: unknown }[], now: number): boolean {
+  return roles.some(
+    (row) =>
+      EARLY_ACCESS_ROLES.has(String(row.role)) &&
+      (!row.expires_at || new Date(String(row.expires_at)).getTime() > now),
+  );
+}
+
 export type SeasonRow = { id: string; name: string; status: string; feeCents: number };
 export type TermRow = { id: string; kind: "regulation" | "image_authorization"; title: string; content: string };
 export type DriverRow = {
@@ -230,12 +241,7 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
       const data = check(
         await admin.from("user_roles").select("role,expires_at").eq("user_id", userId).is("deleted_at", null),
       );
-      const now = Date.now();
-      return (data as Row[]).some(
-        (row) =>
-          (row.role === "admin" || row.role === "organization") &&
-          (!row.expires_at || new Date(String(row.expires_at)).getTime() > now),
-      );
+      return canEnterBeforeOpening(data as Row[], Date.now());
     },
 
     async findCategoryIdBySlug(seasonId, slug) {
