@@ -8,6 +8,8 @@ import {
   categoryFromSearch,
   dataErrors,
   formatBrl,
+  formatBrDateTime,
+  promoLastMinute,
   initialStep,
   orderedTerms,
   submitCheckout,
@@ -44,7 +46,7 @@ describe("orderedTerms", () => {
 });
 
 const baseState: RegistrationState = {
-  season: { id: "s1", name: "2027.1", open: true, feeCents: 40000 },
+  season: { id: "s1", name: "2027.1", open: true, feeCents: 40000, opensAt: null, nextFee: null },
   terms: [],
   prefill: {},
   registration: null,
@@ -54,7 +56,7 @@ describe("initialStep", () => {
   it("opens directly on Confirmado when the payment is already approved", () => {
     const state = {
       ...baseState,
-      registration: { protocol: "UDK-1", status: "paid", categorySlug: "insanos", paymentStatus: "approved", checkoutUrl: null, receiptUrl: null },
+      registration: { protocol: "UDK-1", status: "paid", categorySlug: "insanos", paymentStatus: "approved", checkoutUrl: null, receiptUrl: null, paidAmountCents: 40000 },
     };
     expect(initialStep(state, true)).toBe("confirmado");
   });
@@ -116,6 +118,11 @@ describe("registration screens", () => {
     expect(html).toContain("As inscrições do 1º semestre de 2027 ainda não abriram.");
   });
 
+  it("shows when registrations open in Brasília time", () => {
+    const html = renderToStaticMarkup(<ClosedNotice opensAt="2026-12-10T03:00:00.000Z" />);
+    expect(html).toContain("Inscrições abrem 10/12 às 00h00");
+  });
+
   it("data step has the personal fields and never asks for a kart number", () => {
     const html = renderToStaticMarkup(
       <DataStep
@@ -154,5 +161,10 @@ describe("registration screens", () => {
 
   it("formats the fee in pt-BR without decimals for whole reais", () => {
     expect(formatBrl(40000)).toBe("R$ 400");
+  });
+
+  it("shows the promo deadline as the last minute of 20/12", () => {
+    expect(promoLastMinute("2026-12-21T03:00:00.000Z")).toBe("20/12 às 23h59");
+    expect(formatBrDateTime("2026-12-21T03:00:00.000Z")).toBe("21/12 às 00h00");
   });
 });

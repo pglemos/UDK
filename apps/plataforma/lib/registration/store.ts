@@ -17,7 +17,16 @@ export function canEnterBeforeOpening(roles: { role?: unknown; expires_at?: unkn
   );
 }
 
-export type SeasonRow = { id: string; name: string; status: string; feeCents: number };
+export type SeasonRow = {
+  id: string;
+  name: string;
+  status: string;
+  /** Taxa cheia (registration_fee_cents). A taxa do momento sai de pricing.ts. */
+  feeCents: number;
+  earlyFeeCents: number | null;
+  earlyFeeUntil: string | null;
+  opensAt: string | null;
+};
 export type TermRow = { id: string; kind: "regulation" | "image_authorization"; title: string; content: string };
 export type DriverRow = {
   id: string;
@@ -81,6 +90,8 @@ export interface RegistrationStore {
   createSeasonRegistration(input: { driverId: string; categoryId: string; amountCents: number }): Promise<RegistrationRow>;
   updateRegistration(id: string, patch: { status?: string; requestedCategoryId?: string }): Promise<void>;
   findPendingOrApprovedPayment(registrationId: string): Promise<PaymentRow | null>;
+  /** Cancela um pagamento ainda pendente (link com preço que não vale mais). */
+  cancelPendingPayment(paymentId: string): Promise<void>;
   createPayment(input: { registrationId: string; amountCents: number }): Promise<PaymentRow>;
   savePaymentLink(paymentId: string, checkoutUrl: string): Promise<void>;
   findPaymentByOrderNsu(orderNsu: string): Promise<PaymentRow | null>;
@@ -92,7 +103,7 @@ export interface RegistrationStore {
     receiptUrl: string | null;
     paidAmountCents: number;
     payload: unknown;
-  }): Promise<"approved" | "already_approved" | "unknown_order" | "duplicate_transaction">;
+  }): Promise<"approved" | "already_approved" | "unknown_order" | "duplicate_transaction" | "cancelled">;
   findCategorySlug(categoryId: string): Promise<string | null>;
 }
 
@@ -200,7 +211,7 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
       const data = check(
         await admin
           .from("seasons")
-          .select("id,name,status,registration_fee_cents,championships!inner(slug)")
+          .select("id,name,status,registration_fee_cents,early_fee_cents,early_fee_until,registration_opens_at,championships!inner(slug)")
           .eq("championships.slug", "udk")
           .eq("year", 2027)
           .eq("semester", 1)
@@ -214,6 +225,9 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
         name: String(row.name),
         status: String(row.status),
         feeCents: Number(row.registration_fee_cents),
+        earlyFeeCents: row.early_fee_cents === null || row.early_fee_cents === undefined ? null : Number(row.early_fee_cents),
+        earlyFeeUntil: row.early_fee_until ? String(row.early_fee_until) : null,
+        opensAt: row.registration_opens_at ? String(row.registration_opens_at) : null,
       };
     },
 
@@ -395,6 +409,10 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
       return toPayment(check(result) as Row);
     },
 
+    async cancelPendingPayment(paymentId) {
+      check(await admin.from("payments").update({ status: "cancelled" }).eq("id", paymentId).eq("status", "pending"));
+    },
+
     async savePaymentLink(paymentId, checkoutUrl) {
       check(await admin.from("payments").update({ checkout_url: checkoutUrl }).eq("id", paymentId));
     },
@@ -422,7 +440,8 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
         data !== "approved" &&
         data !== "already_approved" &&
         data !== "unknown_order" &&
-        data !== "duplicate_transaction"
+        data !== "duplicate_transaction" &&
+        data !== "cancelled"
       ) {
         throw new Error("Supabase: confirm_registration_payment devolveu um estado inesperado");
       }

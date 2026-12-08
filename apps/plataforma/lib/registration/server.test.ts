@@ -49,7 +49,15 @@ const MINOR_BODY = {
 const USER = { id: "user-1", email: "pedro@example.com" };
 
 class FakeStore implements RegistrationStore {
-  season: SeasonRow | null = { id: "s27", name: "UDK 2027 · 1º semestre", status: "registration", feeCents: FEE };
+  season: SeasonRow | null = {
+    id: "s27",
+    name: "UDK 2027 · 1º semestre",
+    status: "registration",
+    feeCents: FEE,
+    earlyFeeCents: null,
+    earlyFeeUntil: null,
+    opensAt: null,
+  };
   terms: TermRow[] = [
     { id: "t-reg", kind: "regulation", title: "Regulamento", content: "Texto do regulamento" },
     { id: "t-img", kind: "image_authorization", title: "Imagem", content: "Texto da imagem" },
@@ -183,6 +191,10 @@ class FakeStore implements RegistrationStore {
     this.payments.push(row);
     return row;
   }
+  async cancelPendingPayment(paymentId: string) {
+    const row = this.payments.find((p) => p.id === paymentId);
+    if (row && row.status === "pending") row.status = "cancelled";
+  }
   async savePaymentLink(paymentId: string, checkoutUrl: string) {
     const row = this.payments.find((p) => p.id === paymentId);
     if (row) row.checkoutUrl = checkoutUrl;
@@ -194,7 +206,7 @@ class FakeStore implements RegistrationStore {
     orderNsu: string;
     transactionNsu: string;
     receiptUrl: string | null;
-  }): Promise<"approved" | "already_approved" | "unknown_order" | "duplicate_transaction"> {
+  }): Promise<"approved" | "already_approved" | "unknown_order" | "duplicate_transaction" | "cancelled"> {
     this.rpcCalls += 1;
     const payment = this.payments.find((p) => p.orderNsu === input.orderNsu);
     if (!payment) return "unknown_order";
@@ -443,6 +455,93 @@ describe("registration server logic", () => {
     const result = await confirmPayment(deps, { orderNsu: onlyPayment(store).orderNsu, transactionNsu: "tx-1", slug: "udk" });
     expect(result).toBe("not_paid");
     expect(store.rpcCalls).toBe(0);
+  });
+});
+
+describe("calendário e taxa 2027·1", () => {
+  // Abre 10/12 00:00; R$ 400 até 20/12 23:59:59; depois R$ 450 (horário de Brasília).
+  const CALENDAR = {
+    status: "registration",
+    feeCents: 45000,
+    earlyFeeCents: 40000,
+    earlyFeeUntil: "2026-12-21T00:00:00-03:00",
+    opensAt: "2026-12-10T00:00:00-03:00",
+  };
+  let store: FakeStore;
+
+  function depsAt(iso: string, amount: number) {
+    const made = makeDeps(store, { paid: { amount, paid_amount: amount } });
+    made.deps.now = () => new Date(iso);
+    return made;
+  }
+
+  beforeEach(() => {
+    store = new FakeStore();
+    store.season = { ...store.season!, ...CALENDAR };
+  });
+
+  it("fica fechada antes de 10/12 e avisa a abertura", async () => {
+    const { deps, fetchMock } = depsAt("2026-12-09T23:59:00-03:00", 40000);
+    expect(await startCheckout(deps, USER, ADULT_BODY, SITE, meta)).toEqual({ closed: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+    const state = await getRegistrationState(deps, USER);
+    expect(state.season?.open).toBe(false);
+    expect(state.season?.opensAt).toBe("2026-12-10T03:00:00.000Z");
+  });
+
+  it("cobra R$ 400 no período promocional e avisa os R$ 450", async () => {
+    const { deps, calls } = depsAt("2026-12-20T23:59:00-03:00", 40000);
+    const state = await getRegistrationState(deps, USER);
+    expect(state.season).toMatchObject({ open: true, feeCents: 40000, nextFee: { cents: 45000 } });
+    await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    const items = firstCall(callsTo(calls, "/links")).body.items as { price: number }[];
+    expect(items[0]?.price).toBe(40000);
+    expect(onlyPayment(store).amountCents).toBe(40000);
+  });
+
+  it("cobra R$ 450 a partir de 21/12 00:00", async () => {
+    const { deps, calls } = depsAt("2026-12-21T00:00:00-03:00", 45000);
+    expect((await getRegistrationState(deps, USER)).season).toMatchObject({ feeCents: 45000, nextFee: null });
+    await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    const items = firstCall(callsTo(calls, "/links")).body.items as { price: number }[];
+    expect(items[0]?.price).toBe(45000);
+  });
+
+  it("link de R$ 400 não pago é trocado por um de R$ 450 depois do prazo", async () => {
+    await startCheckout(depsAt("2026-12-20T22:00:00-03:00", 40000).deps, USER, ADULT_BODY, SITE, meta);
+    const later = depsAt("2026-12-22T10:00:00-03:00", 45000);
+    expect((await getRegistrationState(later.deps, USER)).registration?.checkoutUrl).toBeNull();
+    await startCheckout(later.deps, USER, ADULT_BODY, SITE, meta);
+    expect(store.payments.map((p) => [p.status, p.amountCents])).toEqual([
+      ["cancelled", 40000],
+      ["pending", 45000],
+    ]);
+  });
+
+  it("link cancelado nunca aprova a inscrição", async () => {
+    await startCheckout(depsAt("2026-12-20T22:00:00-03:00", 40000).deps, USER, ADULT_BODY, SITE, meta);
+    await startCheckout(depsAt("2026-12-22T10:00:00-03:00", 45000).deps, USER, ADULT_BODY, SITE, meta);
+    const old = store.payments[0]!;
+    const { deps } = depsAt("2026-12-22T10:05:00-03:00", 40000);
+    expect(await confirmPayment(deps, { orderNsu: old.orderNsu, transactionNsu: "tx-old", slug: "s" })).toBe("not_paid");
+    expect(old.status).toBe("cancelled");
+    expect(store.rpcCalls).toBe(0);
+  });
+
+  it("link de R$ 400 pago logo depois da virada continua valendo", async () => {
+    await startCheckout(depsAt("2026-12-20T23:58:00-03:00", 40000).deps, USER, ADULT_BODY, SITE, meta);
+    const { deps } = depsAt("2026-12-21T00:03:00-03:00", 40000);
+    const payment = onlyPayment(store);
+    expect(await confirmPayment(deps, { orderNsu: payment.orderNsu, transactionNsu: "tx-1", slug: "s" })).toBe("approved");
+    expect((await getRegistrationState(deps, USER)).registration?.paidAmountCents).toBe(40000);
+  });
+
+  it("taxa virou com a tela aberta: pede confirmação do novo valor", async () => {
+    const { deps, fetchMock } = depsAt("2026-12-21T00:00:30-03:00", 45000);
+    const result = await startCheckout(deps, USER, { ...ADULT_BODY, expectedFeeCents: 40000 }, SITE, meta);
+    expect(result).toEqual({ errors: { fee: "A taxa agora é R$ 450. Confira o valor e pague de novo." } });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(store.payments).toHaveLength(0);
   });
 });
 

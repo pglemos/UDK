@@ -130,6 +130,28 @@ export function formatBrl(cents: number): string {
   return `R$ ${reais.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}`;
 }
 
+/** Data e hora de Brasília no formato curto do site: "20/12 às 23h59". */
+export function formatBrDateTime(iso: string): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date(iso))
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.day}/${parts.month} às ${parts.hour}h${parts.minute}`;
+}
+
+/** Último minuto do lote promocional, a partir do instante em que a taxa seguinte passa a valer. */
+export function promoLastMinute(nextFeeFrom: string): string {
+  return formatBrDateTime(new Date(Date.parse(nextFeeFrom) - 60_000).toISOString());
+}
+
 function isStringRecord(value: unknown): value is Record<string, string> {
   return typeof value === "object" && value !== null && Object.values(value).every((v) => typeof v === "string");
 }

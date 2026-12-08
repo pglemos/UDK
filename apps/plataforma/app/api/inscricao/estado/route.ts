@@ -18,7 +18,7 @@ export async function GET(request: Request) {
 
   try {
     const state = await getRegistrationState(
-      { store: createSupabaseStore(admin) },
+      { store: createSupabaseStore(admin), now: () => new Date() },
       { id: user.id, email: user.email ?? null },
     );
     return json(state);

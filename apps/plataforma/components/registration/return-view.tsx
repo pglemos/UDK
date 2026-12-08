@@ -47,7 +47,7 @@ export function RegistrationReturn() {
   const state = session.state;
   const name = state?.prefill.sportName?.trim() ?? "";
   const category = categoryName(asSlug(state?.registration?.categorySlug ?? state?.prefill.categorySlug));
-  const feeCents = state?.season?.feeCents ?? 0;
+  const feeCents = state?.registration?.paidAmountCents ?? state?.season?.feeCents ?? 0;
 
   return (
     <Layout

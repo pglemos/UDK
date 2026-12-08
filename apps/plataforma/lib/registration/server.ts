@@ -7,6 +7,7 @@ import {
   type InfinitePayConfig,
 } from "@udk/payments";
 import { validateRegistration, type RegistrationInput, type ValidRegistration } from "./rules";
+import { currentFeeCents, isRegistrationOpen, pendingOpening, upcomingFee } from "./pricing";
 import { createSupabaseStore, type DriverRow, type RegistrationStore } from "./store";
 
 /**
@@ -24,7 +25,17 @@ export type RegistrationDeps = {
 export type RegistrationUser = { id: string; email: string | null };
 
 export type RegistrationState = {
-  season: { id: string; name: string; open: boolean; feeCents: number } | null;
+  season: {
+    id: string;
+    name: string;
+    open: boolean;
+    /** Taxa cobrada agora. */
+    feeCents: number;
+    /** ISO da abertura, enquanto ainda não abriu. */
+    opensAt: string | null;
+    /** Taxa seguinte e quando passa a valer, durante o lote promocional. */
+    nextFee: { cents: number; from: string } | null;
+  } | null;
   terms: { id: string; kind: "regulation" | "image_authorization"; title: string; content: string }[];
   prefill: Partial<RegistrationInput>;
   registration: {
@@ -34,6 +45,8 @@ export type RegistrationState = {
     paymentStatus: string | null;
     checkoutUrl: string | null;
     receiptUrl: string | null;
+    /** Valor do pagamento aprovado (o que foi pago de fato). */
+    paidAmountCents: number | null;
   } | null;
 };
 
@@ -56,11 +69,16 @@ const DESCRIPTION = "Inscrição Ultras do Kart 2027 · 1º semestre";
 const CHECKOUT_ERROR_CATEGORY = "Escolha a categoria.";
 const MAX_FIELD_LENGTH = 200;
 
+export function feeChangedMessage(cents: number): string {
+  return `A taxa agora é R$ ${(cents / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}. Confira o valor e pague de novo.`;
+}
+
 export async function getRegistrationState(
-  deps: Pick<RegistrationDeps, "store">,
+  deps: Pick<RegistrationDeps, "store" | "now">,
   user: RegistrationUser,
 ): Promise<RegistrationState> {
   const { store } = deps;
+  const now = deps.now();
   const season = await store.findSeason2027();
   if (!season) return { season: null, terms: [], prefill: {}, registration: null };
 
@@ -71,6 +89,7 @@ export async function getRegistrationState(
   ]);
   const driver = ownDriver ?? (await store.findLatestDriverForProfile(user.id));
 
+  const feeCents = season ? currentFeeCents(season, now) : 0;
   let registration: RegistrationState["registration"] = null;
   if (ownDriver) {
     const row = await store.findSeasonRegistration(ownDriver.id);
@@ -81,8 +100,10 @@ export async function getRegistrationState(
         status: row.status,
         categorySlug: row.requestedCategoryId ? await store.findCategorySlug(row.requestedCategoryId) : null,
         paymentStatus: payment?.status ?? null,
-        checkoutUrl: payment?.status === "pending" ? payment.checkoutUrl : null,
+        // Link com preço vencido não é oferecido: o próximo envio gera outro no valor atual.
+        checkoutUrl: payment?.status === "pending" && payment.amountCents === feeCents ? payment.checkoutUrl : null,
         receiptUrl: payment?.receiptUrl ?? null,
+        paidAmountCents: payment?.status === "approved" ? payment.amountCents : null,
       };
     }
   }
@@ -91,8 +112,10 @@ export async function getRegistrationState(
     season: {
       id: season.id,
       name: season.name,
-      open: season.status === "registration" || staff,
-      feeCents: season.feeCents,
+      open: isRegistrationOpen(season, now) || staff,
+      feeCents,
+      opensAt: pendingOpening(season, now),
+      nextFee: upcomingFee(season, now),
     },
     terms: terms.map((term) => ({ id: term.id, kind: term.kind, title: term.title, content: term.content })),
     prefill: driver ? prefillFrom(driver) : {},
@@ -110,8 +133,16 @@ export async function startCheckout(
   const { store } = deps;
   const season = await store.findSeason2027();
   if (!season) return { closed: true };
+  const now = deps.now();
   const staff = await store.isStaff(user.id);
-  if (season.status !== "registration" && !staff) return { closed: true };
+  if (!isRegistrationOpen(season, now) && !staff) return { closed: true };
+  const feeCents = currentFeeCents(season, now);
+
+  // A tela mostrou um valor; se a taxa virou nesse meio-tempo, o piloto confirma o novo valor antes.
+  const expected = (body as { expectedFeeCents?: unknown } | null)?.expectedFeeCents;
+  if (typeof expected === "number" && expected !== feeCents) {
+    return { errors: { fee: feeChangedMessage(feeCents) } };
+  }
 
   const terms = await store.findTerms(season.id);
   const validation = validateRegistration(
@@ -152,15 +183,20 @@ export async function startCheckout(
     registration = await store.createSeasonRegistration({
       driverId: driver.id,
       categoryId,
-      amountCents: season.feeCents,
+      amountCents: feeCents,
     });
   } else if (registration.requestedCategoryId !== categoryId) {
     await store.updateRegistration(registration.id, { requestedCategoryId: categoryId });
   }
 
-  const current = await store.findPendingOrApprovedPayment(registration.id);
+  let current = await store.findPendingOrApprovedPayment(registration.id);
+  if (current?.status === "pending" && current.amountCents !== feeCents) {
+    // Link gerado com outra taxa (lote promocional vencido ou teste): cancela e gera um novo.
+    await store.cancelPendingPayment(current.id);
+    current = null;
+  }
   const payment =
-    current ?? (await store.createPayment({ registrationId: registration.id, amountCents: season.feeCents }));
+    current ?? (await store.createPayment({ registrationId: registration.id, amountCents: feeCents }));
   // createPayment pode devolver um pagamento que outro envio já criou (índice de pagamento aberto).
   if (payment.status === "approved") return { alreadyPaid: true };
   if (payment.checkoutUrl) return { url: payment.checkoutUrl };
@@ -168,7 +204,7 @@ export async function startCheckout(
   const site = origin.replace(/\/$/, "");
   const { url } = await createCheckoutLink(deps.infinitePay, {
     orderNsu: payment.orderNsu,
-    priceCents: season.feeCents,
+    priceCents: payment.amountCents,
     description: DESCRIPTION,
     customer: customerFor(data, user),
     redirectUrl: `${site}/inscricao/retorno`,
@@ -185,6 +221,8 @@ export async function confirmPayment(
 ): Promise<ConfirmationStatus> {
   const payment = await deps.store.findPaymentByOrderNsu(fields.orderNsu);
   if (!payment) return "unknown_order";
+  // Link cancelado (preço vencido) nunca aprova inscrição.
+  if (payment.status === "cancelled") return "not_paid";
 
   const result = await checkPayment(deps.infinitePay, {
     orderNsu: fields.orderNsu,
@@ -203,7 +241,7 @@ export async function confirmPayment(
     payload: result,
   });
   // A transação já aprovou outro pedido: este nunca é aprovado.
-  if (status === "duplicate_transaction") return "not_paid";
+  if (status === "duplicate_transaction" || status === "cancelled") return "not_paid";
   return status;
 }
 

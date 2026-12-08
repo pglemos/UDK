@@ -9,7 +9,7 @@ const user = { id: "user-1", email: "piloto@example.com" };
 
 function fakeStore(overrides: Partial<RegistrationStore> = {}): RegistrationStore {
   const base: Partial<RegistrationStore> = {
-    findSeason2027: async () => ({ id: "season-1", name: "2027 · 1º semestre", status: "registration", feeCents: 40000 }),
+    findSeason2027: async () => ({ id: "season-1", name: "2027 · 1º semestre", status: "registration", feeCents: 40000, earlyFeeCents: null, earlyFeeUntil: null, opensAt: null }),
     findDriverForSeason: async () => ({
       id: "driver-1",
       profileId: "user-1",

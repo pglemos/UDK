@@ -1,13 +1,37 @@
 create extension if not exists pgtap;
 
 begin;
-select plan(20);
+select plan(24);
 
 -- Temporada 2027·1 e cópias de 2026.
 select is(
   (select registration_fee_cents from public.seasons where year = 2027 and semester = 1 and deleted_at is null),
-  40000,
-  'season 2027 semester 1 has registration fee 40000 cents'
+  45000,
+  'season 2027 semester 1 full fee is 45000 cents'
+);
+
+select is(
+  (select early_fee_cents || '@' || to_char(early_fee_until at time zone 'America/Sao_Paulo', 'YYYY-MM-DD HH24:MI')
+   from public.seasons where year = 2027 and semester = 1 and deleted_at is null),
+  '40000@2026-12-21 00:00',
+  'early fee 40000 until 21/12 00:00 Brasilia (exclusive)'
+);
+
+select is(
+  (select to_char(registration_opens_at at time zone 'America/Sao_Paulo', 'YYYY-MM-DD HH24:MI')
+   from public.seasons where year = 2027 and semester = 1 and deleted_at is null),
+  '2026-12-10 00:00',
+  'registration opens 10/12 00:00 Brasilia'
+);
+
+select is(
+  (select count(*)::int from public.payments p
+   join public.registrations r on r.id = p.registration_id
+   join public.drivers d on d.id = r.driver_id
+   join public.seasons s on s.id = d.season_id
+   where s.year = 2027 and p.status = 'pending' and p.amount_cents < 40000),
+  0,
+  'no pending test link below 40000 survives'
 );
 
 select is(
@@ -18,8 +42,8 @@ select is(
 
 select is(
   (select status from public.seasons where year = 2027 and semester = 1 and deleted_at is null),
-  'draft',
-  'season 2027 semester 1 starts as draft'
+  'registration',
+  'season 2027 semester 1 is in registration (opening gated by registration_opens_at)'
 );
 
 select results_eq(
@@ -205,6 +229,14 @@ select throws_ok(
   '23505',
   null,
   'one active season registration per driver'
+);
+
+-- Pagamento cancelado nunca aprova.
+update public.payments set status = 'cancelled' where order_nsu = 'test-order-2027-2';
+select is(
+  public.confirm_registration_payment('test-order-2027-2', 'tx-cancel', 'slug-c', 'pix', null, 40000, '{}'::jsonb),
+  'cancelled',
+  'cancelled payment is never approved'
 );
 
 select * from finish();

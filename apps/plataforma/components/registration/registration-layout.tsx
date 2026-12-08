@@ -1,4 +1,5 @@
 import type { ReactNode, RefObject } from "react";
+import { formatBrDateTime } from "./wizard-logic";
 
 /** Moldura do wizard: coluna do formulário à esquerda e palco 3D à direita (empilhados no celular). */
 export function Layout({
@@ -22,13 +23,17 @@ export function Layout({
   );
 }
 
-export function ClosedNotice() {
+export function ClosedNotice({ opensAt }: { opensAt?: string | null }) {
   return (
     <div className="udk-reg-standalone">
       <h2 className="udk-reg-title" tabIndex={-1}>
-        Inscrições fechadas
+        {opensAt ? `Inscrições abrem ${formatBrDateTime(opensAt)}` : "Inscrições fechadas"}
       </h2>
-      <p className="udk-reg-sub">As inscrições do 1º semestre de 2027 ainda não abriram.</p>
+      <p className="udk-reg-sub">
+        {opensAt
+          ? "Volte nesse horário para garantir a vaga no 1º semestre de 2027."
+          : "As inscrições do 1º semestre de 2027 ainda não abriram."}
+      </p>
     </div>
   );
 }

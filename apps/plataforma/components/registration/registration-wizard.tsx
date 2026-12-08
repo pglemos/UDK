@@ -25,6 +25,7 @@ import {
   type Form,
   type Slug,
   type TextKey,
+  promoLastMinute,
 } from "./wizard-logic";
 import "./registration.css";
 
@@ -81,6 +82,9 @@ export function RegistrationWizard() {
   const minor = isMinor(form.birthDate, today);
   const paid = state?.registration?.paymentStatus === "approved";
   const feeCents = state?.season?.feeCents ?? 0;
+  const nextFee = state?.season?.nextFee ?? null;
+  // Credencial paga mostra o que foi pago; antes disso, a taxa do momento.
+  const stampCents = (paid ? state?.registration?.paidAmountCents : null) ?? feeCents;
   const terms = state?.terms ?? [];
   const regulation = terms.find((t) => t.kind === "regulation");
   const readyTerms = termsReady(terms, form.acceptedTermIds);
@@ -107,7 +111,7 @@ export function RegistrationWizard() {
     if (!session.token || feeCents <= 0) return;
     setPaying(true);
     setMessage(null);
-    const outcome = await submitCheckout(form, session.token);
+    const outcome = await submitCheckout({ ...form, expectedFeeCents: feeCents }, session.token);
     if ("url" in outcome) {
       window.location.assign(outcome.url);
       return;
@@ -118,6 +122,10 @@ export function RegistrationWizard() {
       go("confirmado");
     } else if ("closed" in outcome) {
       go("fechado");
+    } else if ("errors" in outcome && outcome.errors.fee) {
+      // A taxa virou com a tela aberta: recarrega o valor e fica no pagamento.
+      await reload();
+      setMessage(outcome.errors.fee);
     } else if ("errors" in outcome) {
       const keys = Object.keys(outcome.errors);
       setTouched(Object.fromEntries(keys.map((k) => [k, true])));
@@ -143,7 +151,7 @@ export function RegistrationWizard() {
       category={cardCategory}
       paid={paid}
       sweep={false}
-      stampFee={feeCents > 0 ? formatBrl(feeCents) : undefined}
+      stampFee={stampCents > 0 ? formatBrl(stampCents) : undefined}
     />
   );
 
@@ -200,7 +208,7 @@ export function RegistrationWizard() {
   if (step === "fechado") {
     return (
       <Layout credential={credential} formRef={formRef}>
-        <ClosedNotice />
+        <ClosedNotice opensAt={state?.season?.opensAt ?? null} />
       </Layout>
     );
   }
@@ -353,6 +361,11 @@ export function RegistrationWizard() {
                   <b>{feeCents > 0 ? formatBrl(feeCents) : "—"}</b>
                 </div>
               </div>
+              {nextFee && (
+                <p className="udk-reg-safe">
+                  Valor promocional até {promoLastMinute(nextFee.from)}. Depois, {formatBrl(nextFee.cents)}.
+                </p>
+              )}
               <p className="udk-reg-safe">Pagamento pela InfinitePay. Pix ou cartão. Confirmação automática.</p>
               {message && (
                 <p className="udk-reg-error" role="alert">
