@@ -55,6 +55,7 @@ class FakeStore implements RegistrationStore {
     status: "registration",
     feeCents: FEE,
     earlyFeeCents: null,
+    earlyFeeFrom: null,
     earlyFeeUntil: null,
     opensAt: null,
     limit: null,
@@ -470,6 +471,7 @@ describe("calendário e taxa 2027·1", () => {
     status: "registration",
     feeCents: 45000,
     earlyFeeCents: 40000,
+    earlyFeeFrom: null,
     earlyFeeUntil: "2026-12-21T00:00:00-03:00",
     opensAt: "2026-12-10T00:00:00-03:00",
   };
@@ -540,6 +542,16 @@ describe("calendário e taxa 2027·1", () => {
     const payment = onlyPayment(store);
     expect(await confirmPayment(deps, { orderNsu: payment.orderNsu, transactionNsu: "tx-1", slug: "s" })).toBe("approved");
     expect((await getRegistrationState(deps, USER)).registration?.paidAmountCents).toBe(40000);
+  });
+
+  it("link de R$ 450 de antes do desconto vira link de R$ 400 em 10/12", async () => {
+    store.season = { ...store.season!, opensAt: "2026-12-08T15:00:00-03:00", earlyFeeFrom: "2026-12-10T00:00:00-03:00" };
+    await startCheckout(depsAt("2026-12-09T20:00:00-03:00", 45000).deps, USER, ADULT_BODY, SITE, meta);
+    await startCheckout(depsAt("2026-12-10T08:00:00-03:00", 40000).deps, USER, ADULT_BODY, SITE, meta);
+    expect(store.payments.map((p) => [p.status, p.amountCents])).toEqual([
+      ["cancelled", 45000],
+      ["pending", 40000],
+    ]);
   });
 
   it("taxa virou com a tela aberta: pede confirmação do novo valor", async () => {

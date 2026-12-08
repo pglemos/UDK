@@ -24,6 +24,7 @@ export type SeasonRow = {
   /** Taxa cheia (registration_fee_cents). A taxa do momento sai de pricing.ts. */
   feeCents: number;
   earlyFeeCents: number | null;
+  earlyFeeFrom: string | null;
   earlyFeeUntil: string | null;
   opensAt: string | null;
   /** Máximo de inscrições pagas; null = sem limite. */
@@ -215,7 +216,7 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
       const data = check(
         await admin
           .from("seasons")
-          .select("id,name,status,registration_fee_cents,early_fee_cents,early_fee_until,registration_opens_at,registration_limit,championships!inner(slug)")
+          .select("id,name,status,registration_fee_cents,early_fee_cents,early_fee_from,early_fee_until,registration_opens_at,registration_limit,championships!inner(slug)")
           .eq("championships.slug", "udk")
           .eq("year", 2027)
           .eq("semester", 1)
@@ -230,6 +231,7 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
         status: String(row.status),
         feeCents: Number(row.registration_fee_cents),
         earlyFeeCents: row.early_fee_cents === null || row.early_fee_cents === undefined ? null : Number(row.early_fee_cents),
+        earlyFeeFrom: row.early_fee_from ? String(row.early_fee_from) : null,
         earlyFeeUntil: row.early_fee_until ? String(row.early_fee_until) : null,
         opensAt: row.registration_opens_at ? String(row.registration_opens_at) : null,
         limit: row.registration_limit === null || row.registration_limit === undefined ? null : Number(row.registration_limit),

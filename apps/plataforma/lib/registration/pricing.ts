@@ -1,7 +1,7 @@
 /**
  * Abertura e preço da inscrição pelo relógio, sem ninguém mexer no banco na hora.
  * - Abre quando status = 'registration' e já passou registration_opens_at (se houver).
- * - Cobra early_fee_cents antes de early_fee_until (limite exclusivo); depois, registration_fee_cents.
+ * - Cobra early_fee_cents de early_fee_from (se houver) até early_fee_until (exclusivo); fora disso, registration_fee_cents.
  */
 
 export type SeasonPricing = {
@@ -9,6 +9,8 @@ export type SeasonPricing = {
   /** Taxa cheia, cobrada depois do lote promocional. */
   feeCents: number;
   earlyFeeCents: number | null;
+  /** ISO. A taxa promocional começa neste instante; null = desde a abertura. */
+  earlyFeeFrom: string | null;
   /** ISO. A taxa promocional vale até este instante (exclusivo). */
   earlyFeeUntil: string | null;
   /** ISO. Antes deste instante a inscrição fica fechada, mesmo com status 'registration'. */
@@ -22,8 +24,14 @@ function time(iso: string | null): number | null {
 }
 
 function earlyActive(season: SeasonPricing, now: Date): boolean {
+  const from = time(season.earlyFeeFrom);
   const until = time(season.earlyFeeUntil);
-  return season.earlyFeeCents !== null && until !== null && now.getTime() < until;
+  return (
+    season.earlyFeeCents !== null &&
+    until !== null &&
+    now.getTime() < until &&
+    (from === null || now.getTime() >= from)
+  );
 }
 
 export function currentFeeCents(season: SeasonPricing, now: Date): number {

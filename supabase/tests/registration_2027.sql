@@ -18,10 +18,10 @@ select is(
 );
 
 select is(
-  (select to_char(registration_opens_at at time zone 'America/Sao_Paulo', 'YYYY-MM-DD HH24:MI')
+  (select to_char(early_fee_from at time zone 'America/Sao_Paulo', 'YYYY-MM-DD HH24:MI')
    from public.seasons where year = 2027 and semester = 1 and deleted_at is null),
   '2026-12-10 00:00',
-  'registration opens 10/12 00:00 Brasilia'
+  'early fee starts 10/12 00:00 Brasilia'
 );
 
 select is(
