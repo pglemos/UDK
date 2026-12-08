@@ -57,12 +57,15 @@ class FakeStore implements RegistrationStore {
     earlyFeeCents: null,
     earlyFeeUntil: null,
     opensAt: null,
+    limit: null,
   };
   terms: TermRow[] = [
     { id: "t-reg", kind: "regulation", title: "Regulamento", content: "Texto do regulamento" },
     { id: "t-img", kind: "image_authorization", title: "Imagem", content: "Texto da imagem" },
   ];
   staff = false;
+  /** Inscrições pagas de outros pilotos (fora deste armazenamento). */
+  paidElsewhere = 0;
   transactions = new Map<string, string>();
   categories = new Map([
     ["insanos", "cat-insanos"],
@@ -80,6 +83,9 @@ class FakeStore implements RegistrationStore {
   }
   async findTerms() {
     return this.terms;
+  }
+  async countPaidRegistrations() {
+    return this.paidElsewhere + this.payments.filter((p) => p.status === "approved").length;
   }
   async isStaff() {
     return this.staff;
@@ -542,6 +548,55 @@ describe("calendário e taxa 2027·1", () => {
     expect(result).toEqual({ errors: { fee: "A taxa agora é R$ 450. Confira o valor e pague de novo." } });
     expect(fetchMock).not.toHaveBeenCalled();
     expect(store.payments).toHaveLength(0);
+  });
+});
+
+describe("limite de vagas", () => {
+  let store: FakeStore;
+  beforeEach(() => {
+    store = new FakeStore();
+    store.season = { ...store.season!, limit: 60 };
+  });
+
+  it("aceita a 60ª inscrição", async () => {
+    store.paidElsewhere = 59;
+    const { deps } = makeDeps(store);
+    expect((await getRegistrationState(deps, USER)).season).toMatchObject({ open: true, full: false });
+    expect(await startCheckout(deps, USER, ADULT_BODY, SITE, meta)).toEqual({ url: "https://pay.test/abc" });
+  });
+
+  it("com 60 pagas fecha e não gera link", async () => {
+    store.paidElsewhere = 60;
+    const { deps, fetchMock } = makeDeps(store);
+    expect((await getRegistrationState(deps, USER)).season).toMatchObject({ open: false, full: true });
+    expect(await startCheckout(deps, USER, ADULT_BODY, SITE, meta)).toEqual({ closed: true, full: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(store.payments).toHaveLength(0);
+  });
+
+  it("quem já pagou continua vendo a inscrição com o grid lotado", async () => {
+    const { deps } = makeDeps(store);
+    await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    const payment = onlyPayment(store);
+    await confirmPayment(deps, { orderNsu: payment.orderNsu, transactionNsu: "tx-1", slug: "s" });
+    store.paidElsewhere = 60;
+    expect(await startCheckout(deps, USER, ADULT_BODY, SITE, meta)).toEqual({ alreadyPaid: true });
+    expect((await getRegistrationState(deps, USER)).registration?.paymentStatus).toBe("approved");
+  });
+
+  it("link aberto pago depois de lotar é aprovado (dinheiro já entrou)", async () => {
+    const { deps } = makeDeps(store);
+    await startCheckout(deps, USER, ADULT_BODY, SITE, meta);
+    store.paidElsewhere = 60;
+    const payment = onlyPayment(store);
+    expect(await confirmPayment(deps, { orderNsu: payment.orderNsu, transactionNsu: "tx-2", slug: "s" })).toBe("approved");
+  });
+
+  it("organização entra mesmo com o grid lotado", async () => {
+    store.paidElsewhere = 60;
+    store.staff = true;
+    const { deps } = makeDeps(store);
+    expect(await startCheckout(deps, USER, ADULT_BODY, SITE, meta)).toEqual({ url: "https://pay.test/abc" });
   });
 });
 

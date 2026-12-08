@@ -26,6 +26,8 @@ export type SeasonRow = {
   earlyFeeCents: number | null;
   earlyFeeUntil: string | null;
   opensAt: string | null;
+  /** Máximo de inscrições pagas; null = sem limite. */
+  limit: number | null;
 };
 export type TermRow = { id: string; kind: "regulation" | "image_authorization"; title: string; content: string };
 export type DriverRow = {
@@ -66,6 +68,8 @@ export interface RegistrationStore {
   findSeason2027(): Promise<SeasonRow | null>;
   findTerms(seasonId: string): Promise<TermRow[]>;
   isStaff(userId: string): Promise<boolean>;
+  /** Inscrições com pagamento aprovado na temporada. */
+  countPaidRegistrations(seasonId: string): Promise<number>;
   findCategoryIdBySlug(seasonId: string, slug: string): Promise<string | null>;
   findLatestDriverForProfile(profileId: string): Promise<DriverRow | null>;
   findDriverForSeason(profileId: string, seasonId: string): Promise<DriverRow | null>;
@@ -211,7 +215,7 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
       const data = check(
         await admin
           .from("seasons")
-          .select("id,name,status,registration_fee_cents,early_fee_cents,early_fee_until,registration_opens_at,championships!inner(slug)")
+          .select("id,name,status,registration_fee_cents,early_fee_cents,early_fee_until,registration_opens_at,registration_limit,championships!inner(slug)")
           .eq("championships.slug", "udk")
           .eq("year", 2027)
           .eq("semester", 1)
@@ -228,6 +232,7 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
         earlyFeeCents: row.early_fee_cents === null || row.early_fee_cents === undefined ? null : Number(row.early_fee_cents),
         earlyFeeUntil: row.early_fee_until ? String(row.early_fee_until) : null,
         opensAt: row.registration_opens_at ? String(row.registration_opens_at) : null,
+        limit: row.registration_limit === null || row.registration_limit === undefined ? null : Number(row.registration_limit),
       };
     },
 
@@ -249,6 +254,11 @@ export function createSupabaseStore(admin: SupabaseClient): RegistrationStore {
         title: String(row.title),
         content: String(row.content),
       }));
+    },
+
+    async countPaidRegistrations(seasonId) {
+      const data = check(await admin.rpc("season_paid_registrations", { p_season_id: seasonId }));
+      return Number(data ?? 0);
     },
 
     async isStaff(userId) {

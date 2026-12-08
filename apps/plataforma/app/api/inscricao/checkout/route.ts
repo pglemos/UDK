@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       siteOrigin(request),
       { ip: clientIp(request), userAgent: request.headers.get("user-agent") },
     );
-    if ("closed" in result) return json({ closed: true }, 409);
+    if ("closed" in result) return json({ closed: true, full: result.full === true }, 409);
     if ("errors" in result) return json({ errors: result.errors }, 422);
     if ("alreadyPaid" in result) return json({ alreadyPaid: true });
     return json({ url: result.url });

@@ -46,7 +46,7 @@ describe("orderedTerms", () => {
 });
 
 const baseState: RegistrationState = {
-  season: { id: "s1", name: "2027.1", open: true, feeCents: 40000, opensAt: null, nextFee: null },
+  season: { id: "s1", name: "2027.1", open: true, full: false, feeCents: 40000, opensAt: null, nextFee: null },
   terms: [],
   prefill: {},
   registration: null,
@@ -116,6 +116,11 @@ describe("registration screens", () => {
   it("shows the closed season message", () => {
     const html = renderToStaticMarkup(<ClosedNotice />);
     expect(html).toContain("As inscrições do 1º semestre de 2027 ainda não abriram.");
+  });
+
+  it("shows the full grid message", () => {
+    const html = renderToStaticMarkup(<ClosedNotice full />);
+    expect(html).toContain("Grid completo");
   });
 
   it("shows when registrations open in Brasília time", () => {

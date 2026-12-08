@@ -29,6 +29,8 @@ export type RegistrationState = {
     id: string;
     name: string;
     open: boolean;
+    /** Grid lotado: todas as vagas pagas. */
+    full: boolean;
     /** Taxa cobrada agora. */
     feeCents: number;
     /** ISO da abertura, enquanto ainda não abriu. */
@@ -54,7 +56,7 @@ export type CheckoutResult =
   | { url: string }
   | { alreadyPaid: true }
   | { errors: Partial<Record<string, string>> }
-  | { closed: true };
+  | { closed: true; full?: boolean };
 
 export type ConfirmationFields = {
   orderNsu: string;
@@ -82,10 +84,11 @@ export async function getRegistrationState(
   const season = await store.findSeason2027();
   if (!season) return { season: null, terms: [], prefill: {}, registration: null };
 
-  const [staff, terms, ownDriver] = await Promise.all([
+  const [staff, terms, ownDriver, full] = await Promise.all([
     store.isStaff(user.id),
     store.findTerms(season.id),
     store.findDriverForSeason(user.id, season.id),
+    gridFull(store, season),
   ]);
   const driver = ownDriver ?? (await store.findLatestDriverForProfile(user.id));
 
@@ -112,7 +115,8 @@ export async function getRegistrationState(
     season: {
       id: season.id,
       name: season.name,
-      open: isRegistrationOpen(season, now) || staff,
+      open: (isRegistrationOpen(season, now) && !full) || staff,
+      full,
       feeCents,
       opensAt: pendingOpening(season, now),
       nextFee: upcomingFee(season, now),
@@ -158,6 +162,8 @@ export async function startCheckout(
 
   const existing = await store.findDriverForSeason(user.id, season.id);
   if (existing && (await hasApprovedPayment(store, existing.id))) return { alreadyPaid: true };
+  // Grid lotado: nenhum link novo. Quem já pagou cai no alreadyPaid acima.
+  if (!staff && (await gridFull(store, season))) return { closed: true, full: true };
 
   const slug = existing ? existing.slug : await newDriverSlug(store, user.id, season.id, data.sportName);
   const driver = await store.saveDriver({
@@ -279,6 +285,11 @@ export function trustedReceiptUrl(value: unknown): string | null {
   const host = url.hostname.toLowerCase();
   if (host !== "infinitepay.io" && !host.endsWith(".infinitepay.io")) return null;
   return url.href;
+}
+
+async function gridFull(store: RegistrationStore, season: { id: string; limit: number | null }): Promise<boolean> {
+  if (season.limit === null) return false;
+  return (await store.countPaidRegistrations(season.id)) >= season.limit;
 }
 
 async function hasApprovedPayment(store: RegistrationStore, driverId: string): Promise<boolean> {

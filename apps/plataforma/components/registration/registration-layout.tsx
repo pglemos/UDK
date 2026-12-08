@@ -23,7 +23,19 @@ export function Layout({
   );
 }
 
-export function ClosedNotice({ opensAt }: { opensAt?: string | null }) {
+export function ClosedNotice({ opensAt, full = false }: { opensAt?: string | null; full?: boolean }) {
+  if (full) {
+    return (
+      <div className="udk-reg-standalone">
+        <h2 className="udk-reg-title" tabIndex={-1}>
+          Grid completo
+        </h2>
+        <p className="udk-reg-sub">
+          Todas as vagas do 1º semestre de 2027 foram preenchidas. Fale com a organização para entrar na lista de espera.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="udk-reg-standalone">
       <h2 className="udk-reg-title" tabIndex={-1}>

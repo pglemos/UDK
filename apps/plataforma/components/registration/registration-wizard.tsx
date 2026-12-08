@@ -121,6 +121,8 @@ export function RegistrationWizard() {
       await reload();
       go("confirmado");
     } else if ("closed" in outcome) {
+      // Recarrega para a tela saber se fechou por data ou por grid lotado.
+      await reload();
       go("fechado");
     } else if ("errors" in outcome && outcome.errors.fee) {
       // A taxa virou com a tela aberta: recarrega o valor e fica no pagamento.
@@ -208,7 +210,7 @@ export function RegistrationWizard() {
   if (step === "fechado") {
     return (
       <Layout credential={credential} formRef={formRef}>
-        <ClosedNotice opensAt={state?.season?.opensAt ?? null} />
+        <ClosedNotice opensAt={state?.season?.opensAt ?? null} full={state?.season?.full === true} />
       </Layout>
     );
   }
