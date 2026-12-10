@@ -28,6 +28,8 @@ type AuthCardProps = {
   onTogglePassword: () => void;
   onModeChange: (mode: AuthMode) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  /** Presente quando há um e-mail esperando confirmação. */
+  onResend?: (() => void) | undefined;
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -72,6 +74,7 @@ export function AuthCard({
   onTogglePassword,
   onModeChange,
   onSubmit,
+  onResend,
 }: AuthCardProps) {
   const reduced = useReducedMotion();
   // Celular e toque: sem inclinação nem balanço, o cartão fica reto no fluxo.
@@ -163,6 +166,11 @@ export function AuthCard({
                 {notice}
               </Alert>
             ) : null}
+            {onResend ? (
+              <button type="button" className="udk-auth-link udk-auth-resend" onClick={onResend}>
+                Reenviar e-mail de confirmação
+              </button>
+            ) : null}
 
             <div className="udk-auth-fields">
               {showsSignupFields ? (
@@ -212,7 +220,7 @@ export function AuthCard({
                     onChange={(value) => onFieldChange("password", value)}
                     autoComplete={mode === "signin" ? "current-password" : "new-password"}
                     required
-                    minLength={8}
+                    {...(showsStrength ? { minLength: 8 } : {})}
                     valid={passwordValid}
                     shake={shakeFields.includes("password")}
                     onKeyState={trackCapsLock}

@@ -448,3 +448,13 @@
     display: none;
   }
 }
+
+.udk-auth .udk-auth-resend {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--ua-cyan-hi);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

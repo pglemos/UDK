@@ -2,6 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
+import {
+  authErrorMessage,
+  confirmationSentMessage,
+  EXISTING_ACCOUNT_MESSAGE,
+  isEmailNotConfirmed,
+} from "../lib/auth-messages";
 import { passwordRecoveryRedirect, safeNextPath, type AuthMode } from "../lib/auth-mode";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { AuthCard, type AuthFieldName, type AuthValues } from "./auth/auth-card";
@@ -15,8 +21,13 @@ function signupErrorFields(message: string): AuthFieldName[] {
   return /senha|password/i.test(message) ? ["password"] : ["email"];
 }
 
-function nextPath(): string {
-  return safeNextPath(new URLSearchParams(window.location.search).get("proximo")) ?? "/painel";
+function nextPath(fallback = "/painel"): string {
+  return safeNextPath(new URLSearchParams(window.location.search).get("proximo")) ?? fallback;
+}
+
+/** Conta nova sem destino definido vai para a inscrição. O link do e-mail volta para lá. */
+function confirmationRedirect(): string {
+  return `${window.location.origin}${nextPath("/inscricao")}`;
 }
 
 export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
@@ -34,6 +45,8 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
   const [shakeTick, setShakeTick] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  /** E-mail esperando confirmação: mostra o botão de reenviar. */
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState("");
 
   const setters: Record<AuthFieldName, (value: string) => void> = {
     fullName: setFullName,
@@ -108,6 +121,21 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     setShowPassword(false);
     setDone(false);
     setShakeFields([]);
+    setUnconfirmedEmail("");
+  }
+
+  async function resendConfirmation() {
+    const client = supabase();
+    if (!client || !unconfirmedEmail) return;
+    setError("");
+    setNotice("");
+    const { error: resendError } = await client.auth.resend({
+      type: "signup",
+      email: unconfirmedEmail,
+      options: { emailRedirectTo: confirmationRedirect() },
+    });
+    if (resendError) setError(authErrorMessage(resendError));
+    else setNotice(confirmationSentMessage(unconfirmedEmail));
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -133,7 +161,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
 
         const { error: updateError } = await client.auth.updateUser({ password });
         if (updateError) {
-          fail(updateError.message, ["password"]);
+          fail(authErrorMessage(updateError), ["password"]);
           return;
         }
 
@@ -147,10 +175,10 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         const { error: resetError } = await client.auth.resetPasswordForEmail(email, {
           redirectTo,
         });
-        if (resetError) fail(resetError.message, ["email"]);
+        if (resetError) fail(authErrorMessage(resetError), ["email"]);
         else {
           setDone(true);
-          setNotice("E-mail de recuperação enviado. Verifique sua caixa de entrada.");
+          setNotice("Se esse e-mail tiver conta, o link chega em instantes. Olhe também a caixa de Spam.");
         }
         return;
       }
@@ -164,23 +192,30 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
               full_name: fullName,
               sport_name: sportName || fullName,
             },
-            emailRedirectTo: `${window.location.origin}${nextPath()}`,
+            emailRedirectTo: confirmationRedirect(),
           },
         });
 
-        if (signupError) fail(signupError.message, signupErrorFields(signupError.message));
-        else if (data.session) router.replace(nextPath());
-        else {
+        if (signupError) fail(authErrorMessage(signupError), signupErrorFields(signupError.message));
+        else if (data.session) router.replace(nextPath("/inscricao"));
+        else if (data.user?.identities?.length === 0) {
+          // O Supabase finge sucesso quando o e-mail já tem conta confirmada.
+          setMode("signin");
+          fail(EXISTING_ACCOUNT_MESSAGE, ["email"]);
+        } else {
           setDone(true);
-          setNotice("Conta criada. Confirme seu e-mail antes de entrar.");
+          setUnconfirmedEmail(email);
+          setNotice(confirmationSentMessage(email));
           setMode("signin");
         }
         return;
       }
 
       const { error: signinError } = await client.auth.signInWithPassword({ email, password });
-      if (signinError) fail("E-mail ou senha inválidos.", ["email", "password"]);
-      else router.replace(nextPath());
+      if (signinError) {
+        setUnconfirmedEmail(isEmailNotConfirmed(signinError) ? email : "");
+        fail(authErrorMessage(signinError), ["email", "password"]);
+      } else router.replace(nextPath());
     } finally {
       setLoading(false);
     }
@@ -232,6 +267,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         onTogglePassword={() => setShowPassword((current) => !current)}
         onModeChange={changeMode}
         onSubmit={submit}
+        onResend={unconfirmedEmail ? () => void resendConfirmation() : undefined}
       />
     </main>
   );
