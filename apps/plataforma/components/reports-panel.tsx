@@ -76,9 +76,9 @@ async function loadCompleteReport(
   let offset = 0;
 
   while (true) {
-    let query = client
-      .from(table)
-      .select("*")
+    // Pilotos têm dados pessoais: a exportação sai das fichas que a conta pode ver.
+    const source = table === "drivers" ? client.rpc("drivers_full").select("*") : client.from(table).select("*");
+    let query = source
       .order("created_at", { ascending: true })
       .order("id", { ascending: true })
       .range(offset, offset + PAGE_SIZE - 1);

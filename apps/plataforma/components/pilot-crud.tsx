@@ -26,6 +26,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { DRIVER_PUBLIC_COLUMNS, mergeDriverDetails } from "../lib/driver-access";
 
 type PilotRecord = Record<string, unknown> & { id: string };
 type SeasonOption = { id: string; name: string };
@@ -279,13 +280,14 @@ export function PilotCrud({
     setLoading(true);
     setError("");
     try {
-      const [driversResult, seasonsResult, categoriesResult] = await Promise.all([
+      const [driversResult, detailsResult, seasonsResult, categoriesResult] = await Promise.all([
         client
           .from("drivers")
-          .select("*")
+          .select(DRIVER_PUBLIC_COLUMNS)
           .is("deleted_at", null)
           .order("full_name", { ascending: true })
           .limit(1000),
+        client.rpc("drivers_full").is("deleted_at", null).limit(1000),
         client
           .from("seasons")
           .select("id,name")
@@ -297,12 +299,17 @@ export function PilotCrud({
           .is("deleted_at", null)
           .order("name", { ascending: true }),
       ]);
-      if (driversResult.error || seasonsResult.error || categoriesResult.error) {
-        setError(
-          errorMessage(driversResult.error ?? seasonsResult.error ?? categoriesResult.error),
-        );
+      // Sem a ficha completa o formulário abriria com campos vazios: não mostra a lista pela metade.
+      const failure = driversResult.error ?? detailsResult.error ?? seasonsResult.error ?? categoriesResult.error;
+      if (failure) {
+        setError(errorMessage(failure));
       } else {
-        setRecords((driversResult.data ?? []) as PilotRecord[]);
+        setRecords(
+          mergeDriverDetails(
+            (driversResult.data ?? []) as unknown as PilotRecord[],
+            (detailsResult.data ?? []) as unknown as PilotRecord[],
+          ),
+        );
         setSeasons((seasonsResult.data ?? []) as SeasonOption[]);
         setCategories((categoriesResult.data ?? []) as CategoryOption[]);
       }
