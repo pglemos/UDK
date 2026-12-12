@@ -1,0 +1,9044 @@
+{
+ "date": "2026-12-12",
+ "source": "Kartódromo de Betim / ORBITS / data/timing/sessions",
+ "sources": [
+  {
+   "filename": "2026-12-12-6d06edd1.json",
+   "role": "tomada"
+  },
+  {
+   "filename": "2026-12-12-307e8c41.json",
+   "role": "corrida"
+  }
+ ],
+ "elapsed_time": "wallMs da passagem menos startedAt; total_time_ms é a última passagem mais a penalidade; lap_time_ms preserva o tempo do decoder",
+ "track": "Traçado 1 Invertido Chicane",
+ "started_at": "2026-12-12T14:58:07.720Z",
+ "notes": [
+  "Punições conforme lançadas pela Direção de Prova na cronometragem (cinco bandeiras pretas e uma preta e branca).",
+  "Melhor volta da prova foi de Vitor Hugo (1:05.983), desclassificado; o bônus fica com o melhor classificado.",
+  "Tomada: Flavio Câmara sem registro no próprio nome; o kart 112, sem piloto identificado, ficou de fora."
+ ],
+ "qualifying": {
+  "started_at": "2026-12-12T14:40:19.141Z",
+  "entries": [
+   {
+    "slug": "guilherme-faria",
+    "position": 1,
+    "kart": 128,
+    "best": 66481,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 70507,
+      "elapsed": 99961,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 66481,
+      "elapsed": 166441,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 227944,
+      "elapsed": 394341,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "saulo-vieira",
+    "position": 2,
+    "kart": 106,
+    "best": 66516,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72899,
+      "elapsed": 94302,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 66516,
+      "elapsed": 160821,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 222534,
+      "elapsed": 383303,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "anderson-silveira",
+    "position": 3,
+    "kart": 114,
+    "best": 66613,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 70304,
+      "elapsed": 97961,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 66613,
+      "elapsed": 164585,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 234796,
+      "elapsed": 399320,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "vitor-hugo",
+    "position": 4,
+    "kart": 115,
+    "best": 66665,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 70389,
+      "elapsed": 98182,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 66665,
+      "elapsed": 164841,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 248469,
+      "elapsed": 413300,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "arthur-henrique",
+    "position": 5,
+    "kart": 130,
+    "best": 67081,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 69844,
+      "elapsed": 93461,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67081,
+      "elapsed": 160541,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 310033,
+      "elapsed": 470739,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "bernardo-ferreira-duarte",
+    "position": 6,
+    "kart": 145,
+    "best": 67084,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 70307,
+      "elapsed": 93588,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67084,
+      "elapsed": 160661,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 312690,
+      "elapsed": 473319,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "lucas-rabelo",
+    "position": 7,
+    "kart": 127,
+    "best": 67118,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72034,
+      "elapsed": 93231,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67118,
+      "elapsed": 160241,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 333290,
+      "elapsed": 493484,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "lucas-guimaraes",
+    "position": 8,
+    "kart": 122,
+    "best": 67151,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 70627,
+      "elapsed": 93294,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67151,
+      "elapsed": 160441,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 344532,
+      "elapsed": 504902,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "marcelo-augusto",
+    "position": 9,
+    "kart": 110,
+    "best": 67176,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 69583,
+      "elapsed": 80423,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67176,
+      "elapsed": 147604,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 366648,
+      "elapsed": 514161,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "pablo-fonseca",
+    "position": 10,
+    "kart": 124,
+    "best": 67298,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72546,
+      "elapsed": 90726,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67298,
+      "elapsed": 158021,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 355462,
+      "elapsed": 513401,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "marcos-felipe",
+    "position": 11,
+    "kart": 140,
+    "best": 67357,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72631,
+      "elapsed": 90502,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67357,
+      "elapsed": 157863,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 362563,
+      "elapsed": 520360,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "rafael-soares",
+    "position": 12,
+    "kart": 139,
+    "best": 67399,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72800,
+      "elapsed": 98621,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67399,
+      "elapsed": 166021,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 356490,
+      "elapsed": 522440,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "raphael-werner",
+    "position": 13,
+    "kart": 108,
+    "best": 67471,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72528,
+      "elapsed": 91007,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67471,
+      "elapsed": 158342,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 365937,
+      "elapsed": 524200,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "renato-oliveira",
+    "position": 14,
+    "kart": 150,
+    "best": 67744,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 71775,
+      "elapsed": 88383,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67744,
+      "elapsed": 156122,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 213869,
+      "elapsed": 369984,
+      "valid": true
+     },
+     {
+      "n": 4,
+      "ms": 204083,
+      "elapsed": 574021,
+      "valid": true
+     },
+     {
+      "n": 5,
+      "ms": 43681,
+      "elapsed": 617831,
+      "valid": false
+     }
+    ]
+   },
+   {
+    "slug": "braulio-bonoto",
+    "position": 15,
+    "kart": 162,
+    "best": 67775,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 71414,
+      "elapsed": 88763,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67775,
+      "elapsed": 156544,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 427238,
+      "elapsed": 583720,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "marcelo-marques",
+    "position": 16,
+    "kart": 116,
+    "best": 67829,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 73030,
+      "elapsed": 89182,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67829,
+      "elapsed": 157002,
+      "valid": true
+     },
+     {
+      "n": 3,
+      "ms": 430921,
+      "elapsed": 587873,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "rafael-teodoro",
+    "position": 17,
+    "kart": 148,
+    "best": 67921,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 71055,
+      "elapsed": 100701,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67921,
+      "elapsed": 168620,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "enzo-camara",
+    "position": 18,
+    "kart": 126,
+    "best": 67951,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 69792,
+      "elapsed": 75564,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67951,
+      "elapsed": 143503,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "gegela",
+    "position": 19,
+    "kart": 104,
+    "best": 68019,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 68841,
+      "elapsed": 77624,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68019,
+      "elapsed": 145643,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "pedro-guilherme",
+    "position": 20,
+    "kart": 141,
+    "best": 68079,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 69897,
+      "elapsed": 77324,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68079,
+      "elapsed": 145405,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "andre-felisberto",
+    "position": 21,
+    "kart": 151,
+    "best": 68093,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 69191,
+      "elapsed": 75224,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68093,
+      "elapsed": 143323,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "toninho-da-prata",
+    "position": 22,
+    "kart": 132,
+    "best": 68168,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 70385,
+      "elapsed": 77023,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68168,
+      "elapsed": 145204,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "gabriel-fernandes",
+    "position": 23,
+    "kart": 129,
+    "best": 68218,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 71442,
+      "elapsed": 84504,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68218,
+      "elapsed": 152722,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "wesley-cardoso",
+    "position": 24,
+    "kart": 118,
+    "best": 68362,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 72366,
+      "elapsed": 91692,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68362,
+      "elapsed": 160041,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "lucca-dambros",
+    "position": 25,
+    "kart": 144,
+    "best": 68724,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 71428,
+      "elapsed": 85363,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 68724,
+      "elapsed": 154082,
+      "valid": true
+     }
+    ]
+   },
+   {
+    "slug": "agenor-jr",
+    "position": 26,
+    "kart": 105,
+    "best": 67852,
+    "laps": [
+     {
+      "n": 1,
+      "ms": 71742,
+      "elapsed": 88103,
+      "valid": true
+     },
+     {
+      "n": 2,
+      "ms": 67852,
+      "elapsed": 155962,
+      "valid": true
+     }
+    ]
+   }
+  ]
+ },
+ "entries": [
+  {
+   "slug": "marcelo-augusto",
+   "category": "insanos",
+   "position": 1,
+   "status": "classified",
+   "kart_number": 110,
+   "laps": 48,
+   "total_time_ms": 3696277,
+   "best_lap_ms": 66513,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 150,
+   "sporting_note": null,
+   "external_competitor_id": "2175",
+   "pit_stops_ms": [
+    300988,
+    301819
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67823,
+     "elapsed_ms": 68618,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67138,
+     "elapsed_ms": 135758,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67091,
+     "elapsed_ms": 202863,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67467,
+     "elapsed_ms": 270323,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 67670,
+     "elapsed_ms": 337982,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67775,
+     "elapsed_ms": 405760,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 67870,
+     "elapsed_ms": 473718,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68111,
+     "elapsed_ms": 541739,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67694,
+     "elapsed_ms": 609441,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68353,
+     "elapsed_ms": 677796,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68122,
+     "elapsed_ms": 745922,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67720,
+     "elapsed_ms": 813641,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67308,
+     "elapsed_ms": 880950,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67188,
+     "elapsed_ms": 948149,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 66885,
+     "elapsed_ms": 1015019,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 66983,
+     "elapsed_ms": 1081998,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67277,
+     "elapsed_ms": 1149277,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 66989,
+     "elapsed_ms": 1216256,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 66901,
+     "elapsed_ms": 1283162,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 66678,
+     "elapsed_ms": 1349843,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 66746,
+     "elapsed_ms": 1416599,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 66764,
+     "elapsed_ms": 1483363,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 68557,
+     "elapsed_ms": 1551918,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67266,
+     "elapsed_ms": 1619178,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 66807,
+     "elapsed_ms": 1686218,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 66612,
+     "elapsed_ms": 1752605,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 66513,
+     "elapsed_ms": 1819094,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 66748,
+     "elapsed_ms": 1885861,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67082,
+     "elapsed_ms": 1952940,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67132,
+     "elapsed_ms": 2020059,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 300988,
+     "elapsed_ms": 2321086,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 301819,
+     "elapsed_ms": 2622877,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68186,
+     "elapsed_ms": 2691057,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67622,
+     "elapsed_ms": 2758676,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67308,
+     "elapsed_ms": 2825994,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67081,
+     "elapsed_ms": 2893074,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67357,
+     "elapsed_ms": 2960433,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 66992,
+     "elapsed_ms": 3027419,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67456,
+     "elapsed_ms": 3094879,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 66826,
+     "elapsed_ms": 3161730,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 66984,
+     "elapsed_ms": 3228696,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 66876,
+     "elapsed_ms": 3295555,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 66824,
+     "elapsed_ms": 3362394,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66683,
+     "elapsed_ms": 3429073,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 66788,
+     "elapsed_ms": 3495852,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66835,
+     "elapsed_ms": 3562700,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 66572,
+     "elapsed_ms": 3629277,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67010,
+     "elapsed_ms": 3696277,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "andre-felisberto",
+   "category": "insanos",
+   "position": 2,
+   "status": "classified",
+   "kart_number": 151,
+   "laps": 48,
+   "total_time_ms": 3696557,
+   "best_lap_ms": 66456,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 145,
+   "sporting_note": null,
+   "external_competitor_id": "37992",
+   "pit_stops_ms": [
+    304153,
+    303199
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67145,
+     "elapsed_ms": 71798,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67103,
+     "elapsed_ms": 138897,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 66806,
+     "elapsed_ms": 205704,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 66934,
+     "elapsed_ms": 272642,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 67563,
+     "elapsed_ms": 340218,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67491,
+     "elapsed_ms": 407700,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 67474,
+     "elapsed_ms": 475164,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67504,
+     "elapsed_ms": 542678,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67258,
+     "elapsed_ms": 609938,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67681,
+     "elapsed_ms": 677617,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67760,
+     "elapsed_ms": 745382,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67541,
+     "elapsed_ms": 812921,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67678,
+     "elapsed_ms": 880605,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67182,
+     "elapsed_ms": 947779,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67092,
+     "elapsed_ms": 1014858,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 66577,
+     "elapsed_ms": 1081437,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67030,
+     "elapsed_ms": 1148477,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67028,
+     "elapsed_ms": 1215496,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67023,
+     "elapsed_ms": 1282522,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 66950,
+     "elapsed_ms": 1349481,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 66942,
+     "elapsed_ms": 1416420,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 66679,
+     "elapsed_ms": 1483147,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 66468,
+     "elapsed_ms": 1549558,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 66736,
+     "elapsed_ms": 1616298,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 66834,
+     "elapsed_ms": 1683137,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 66768,
+     "elapsed_ms": 1749896,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 66456,
+     "elapsed_ms": 1816355,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 66936,
+     "elapsed_ms": 1883301,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67296,
+     "elapsed_ms": 1950908,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67221,
+     "elapsed_ms": 2017819,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67008,
+     "elapsed_ms": 2084819,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 66843,
+     "elapsed_ms": 2151658,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 304153,
+     "elapsed_ms": 2455797,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 303199,
+     "elapsed_ms": 2758996,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67376,
+     "elapsed_ms": 2826374,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 66909,
+     "elapsed_ms": 2893294,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 66929,
+     "elapsed_ms": 2960215,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67080,
+     "elapsed_ms": 3027299,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67457,
+     "elapsed_ms": 3094758,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 66834,
+     "elapsed_ms": 3161599,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 66968,
+     "elapsed_ms": 3228556,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 66886,
+     "elapsed_ms": 3295461,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 66818,
+     "elapsed_ms": 3362274,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66675,
+     "elapsed_ms": 3428933,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 66771,
+     "elapsed_ms": 3495712,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66825,
+     "elapsed_ms": 3562539,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 66619,
+     "elapsed_ms": 3629157,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67399,
+     "elapsed_ms": 3696557,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "anderson-silveira",
+   "category": "insanos",
+   "position": 3,
+   "status": "classified",
+   "kart_number": 114,
+   "laps": 48,
+   "total_time_ms": 3705179,
+   "best_lap_ms": 66310,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": true,
+   "expected_points": 152,
+   "sporting_note": "Melhor parada de box: 5:00.073 (+10 pontos).",
+   "external_competitor_id": "84",
+   "pit_stops_ms": [
+    301466,
+    300073
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 69057,
+     "elapsed_ms": 69198,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 66979,
+     "elapsed_ms": 136177,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67043,
+     "elapsed_ms": 203543,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67294,
+     "elapsed_ms": 270523,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 67347,
+     "elapsed_ms": 337882,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67721,
+     "elapsed_ms": 405600,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 67902,
+     "elapsed_ms": 473710,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68406,
+     "elapsed_ms": 541899,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67786,
+     "elapsed_ms": 609680,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67812,
+     "elapsed_ms": 677496,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68209,
+     "elapsed_ms": 745702,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68138,
+     "elapsed_ms": 813841,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67513,
+     "elapsed_ms": 881364,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67260,
+     "elapsed_ms": 948620,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 66892,
+     "elapsed_ms": 1015498,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67262,
+     "elapsed_ms": 1082758,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67184,
+     "elapsed_ms": 1149957,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67440,
+     "elapsed_ms": 1217397,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67154,
+     "elapsed_ms": 1284543,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 66983,
+     "elapsed_ms": 1351541,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67387,
+     "elapsed_ms": 1419227,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67416,
+     "elapsed_ms": 1486339,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67094,
+     "elapsed_ms": 1553438,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67554,
+     "elapsed_ms": 1620977,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67021,
+     "elapsed_ms": 1687996,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67007,
+     "elapsed_ms": 1755015,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 66761,
+     "elapsed_ms": 1821781,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67643,
+     "elapsed_ms": 1889421,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 68085,
+     "elapsed_ms": 1957502,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68409,
+     "elapsed_ms": 2025898,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67684,
+     "elapsed_ms": 2093598,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 301466,
+     "elapsed_ms": 2395057,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68792,
+     "elapsed_ms": 2463856,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68413,
+     "elapsed_ms": 2532251,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 300073,
+     "elapsed_ms": 2832334,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 70081,
+     "elapsed_ms": 2902420,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 66846,
+     "elapsed_ms": 2969259,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67120,
+     "elapsed_ms": 3036378,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67045,
+     "elapsed_ms": 3103466,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67584,
+     "elapsed_ms": 3171015,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 66837,
+     "elapsed_ms": 3237855,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67152,
+     "elapsed_ms": 3304994,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67103,
+     "elapsed_ms": 3372093,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66500,
+     "elapsed_ms": 3438606,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 66310,
+     "elapsed_ms": 3504919,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66821,
+     "elapsed_ms": 3571738,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 66509,
+     "elapsed_ms": 3638237,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 66936,
+     "elapsed_ms": 3705179,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "lucas-guimaraes",
+   "category": "insanos",
+   "position": 4,
+   "status": "classified",
+   "kart_number": 122,
+   "laps": 48,
+   "total_time_ms": 3705436,
+   "best_lap_ms": 66335,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 140,
+   "sporting_note": null,
+   "external_competitor_id": "57627",
+   "pit_stops_ms": [
+    304248,
+    302131
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68439,
+     "elapsed_ms": 70819,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 66917,
+     "elapsed_ms": 137737,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67529,
+     "elapsed_ms": 205263,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67776,
+     "elapsed_ms": 273042,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 67948,
+     "elapsed_ms": 340981,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67972,
+     "elapsed_ms": 408960,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 67898,
+     "elapsed_ms": 476859,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67882,
+     "elapsed_ms": 544762,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67645,
+     "elapsed_ms": 612388,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67749,
+     "elapsed_ms": 680144,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67722,
+     "elapsed_ms": 747862,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67497,
+     "elapsed_ms": 815578,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67647,
+     "elapsed_ms": 883000,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67411,
+     "elapsed_ms": 950400,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67149,
+     "elapsed_ms": 1017558,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67116,
+     "elapsed_ms": 1084677,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67024,
+     "elapsed_ms": 1151697,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67169,
+     "elapsed_ms": 1218855,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 66966,
+     "elapsed_ms": 1285842,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67200,
+     "elapsed_ms": 1353041,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68046,
+     "elapsed_ms": 1421080,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67693,
+     "elapsed_ms": 1488758,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67002,
+     "elapsed_ms": 1555778,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67102,
+     "elapsed_ms": 1622877,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67813,
+     "elapsed_ms": 1690684,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67797,
+     "elapsed_ms": 1758477,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 304248,
+     "elapsed_ms": 2062742,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 302131,
+     "elapsed_ms": 2364860,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67435,
+     "elapsed_ms": 2432299,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 66836,
+     "elapsed_ms": 2499139,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67238,
+     "elapsed_ms": 2566377,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67117,
+     "elapsed_ms": 2633496,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67091,
+     "elapsed_ms": 2700602,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67349,
+     "elapsed_ms": 2767935,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 66949,
+     "elapsed_ms": 2834874,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67247,
+     "elapsed_ms": 2902120,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 66964,
+     "elapsed_ms": 2969099,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 66984,
+     "elapsed_ms": 3036078,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67614,
+     "elapsed_ms": 3103703,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67033,
+     "elapsed_ms": 3170715,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 66960,
+     "elapsed_ms": 3237679,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67362,
+     "elapsed_ms": 3305040,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67254,
+     "elapsed_ms": 3372293,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66782,
+     "elapsed_ms": 3439072,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 66359,
+     "elapsed_ms": 3505438,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66867,
+     "elapsed_ms": 3572298,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 66335,
+     "elapsed_ms": 3638636,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 66793,
+     "elapsed_ms": 3705436,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "lucas-rabelo",
+   "category": "insanos",
+   "position": 5,
+   "status": "classified",
+   "kart_number": 127,
+   "laps": 48,
+   "total_time_ms": 3709795,
+   "best_lap_ms": 66923,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 138,
+   "sporting_note": null,
+   "external_competitor_id": "41630",
+   "pit_stops_ms": [
+    303505,
+    300947
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68298,
+     "elapsed_ms": 69979,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67298,
+     "elapsed_ms": 137277,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67595,
+     "elapsed_ms": 204884,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67895,
+     "elapsed_ms": 272782,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 67908,
+     "elapsed_ms": 340682,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68143,
+     "elapsed_ms": 408822,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68215,
+     "elapsed_ms": 477039,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67921,
+     "elapsed_ms": 544958,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67895,
+     "elapsed_ms": 612857,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67688,
+     "elapsed_ms": 680543,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67422,
+     "elapsed_ms": 747971,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67954,
+     "elapsed_ms": 815921,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67236,
+     "elapsed_ms": 883175,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67497,
+     "elapsed_ms": 950660,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67174,
+     "elapsed_ms": 1017838,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 66970,
+     "elapsed_ms": 1084797,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67139,
+     "elapsed_ms": 1151937,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67055,
+     "elapsed_ms": 1218995,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67081,
+     "elapsed_ms": 1286082,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67077,
+     "elapsed_ms": 1353161,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67395,
+     "elapsed_ms": 1420539,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67939,
+     "elapsed_ms": 1488482,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 66969,
+     "elapsed_ms": 1555458,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67292,
+     "elapsed_ms": 1622737,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67308,
+     "elapsed_ms": 1690061,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68682,
+     "elapsed_ms": 1758735,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 303505,
+     "elapsed_ms": 2062242,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 300947,
+     "elapsed_ms": 2363181,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 68294,
+     "elapsed_ms": 2431480,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67121,
+     "elapsed_ms": 2498599,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67650,
+     "elapsed_ms": 2566257,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67122,
+     "elapsed_ms": 2633376,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67089,
+     "elapsed_ms": 2700456,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67336,
+     "elapsed_ms": 2767795,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 66923,
+     "elapsed_ms": 2834714,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67262,
+     "elapsed_ms": 2901980,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 66983,
+     "elapsed_ms": 2968958,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 66990,
+     "elapsed_ms": 3035960,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67344,
+     "elapsed_ms": 3103297,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67276,
+     "elapsed_ms": 3170579,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 66990,
+     "elapsed_ms": 3237555,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67073,
+     "elapsed_ms": 3304635,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67275,
+     "elapsed_ms": 3371914,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67625,
+     "elapsed_ms": 3439532,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67351,
+     "elapsed_ms": 3506898,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67164,
+     "elapsed_ms": 3574057,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67380,
+     "elapsed_ms": 3641436,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 68356,
+     "elapsed_ms": 3709795,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "saulo-vieira",
+   "category": "insanos",
+   "position": 6,
+   "status": "classified",
+   "kart_number": 106,
+   "laps": 48,
+   "total_time_ms": 3715755,
+   "best_lap_ms": 66876,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 137,
+   "sporting_note": null,
+   "external_competitor_id": "38562",
+   "pit_stops_ms": [
+    300166,
+    300199
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68986,
+     "elapsed_ms": 68998,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67472,
+     "elapsed_ms": 136457,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67719,
+     "elapsed_ms": 204183,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68201,
+     "elapsed_ms": 272382,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68722,
+     "elapsed_ms": 341103,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68088,
+     "elapsed_ms": 409207,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68132,
+     "elapsed_ms": 477319,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67896,
+     "elapsed_ms": 545218,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67757,
+     "elapsed_ms": 612977,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67697,
+     "elapsed_ms": 680683,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68024,
+     "elapsed_ms": 748707,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67894,
+     "elapsed_ms": 816601,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67914,
+     "elapsed_ms": 884500,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68072,
+     "elapsed_ms": 952579,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67858,
+     "elapsed_ms": 1020438,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67945,
+     "elapsed_ms": 1088377,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 300166,
+     "elapsed_ms": 1388537,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 69033,
+     "elapsed_ms": 1457574,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 66986,
+     "elapsed_ms": 1524561,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67226,
+     "elapsed_ms": 1591801,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67354,
+     "elapsed_ms": 1659372,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67230,
+     "elapsed_ms": 1726379,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67180,
+     "elapsed_ms": 1793558,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67423,
+     "elapsed_ms": 1860977,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67589,
+     "elapsed_ms": 1928576,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67558,
+     "elapsed_ms": 1996134,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67476,
+     "elapsed_ms": 2063601,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68125,
+     "elapsed_ms": 2131740,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67909,
+     "elapsed_ms": 2199638,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67582,
+     "elapsed_ms": 2267218,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67788,
+     "elapsed_ms": 2335017,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67854,
+     "elapsed_ms": 2402856,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67624,
+     "elapsed_ms": 2470475,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67663,
+     "elapsed_ms": 2538150,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67710,
+     "elapsed_ms": 2605859,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67857,
+     "elapsed_ms": 2673719,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 300199,
+     "elapsed_ms": 2973918,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 69050,
+     "elapsed_ms": 3042957,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67073,
+     "elapsed_ms": 3110038,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67232,
+     "elapsed_ms": 3177274,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67359,
+     "elapsed_ms": 3244614,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67210,
+     "elapsed_ms": 3311833,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 66894,
+     "elapsed_ms": 3378732,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66876,
+     "elapsed_ms": 3445618,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67450,
+     "elapsed_ms": 3513058,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67148,
+     "elapsed_ms": 3580342,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67987,
+     "elapsed_ms": 3648195,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67563,
+     "elapsed_ms": 3715755,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "arthur-henrique",
+   "category": "rapidos",
+   "position": 7,
+   "status": "classified",
+   "kart_number": 130,
+   "laps": 48,
+   "total_time_ms": 3720554,
+   "best_lap_ms": 66855,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 136,
+   "sporting_note": null,
+   "external_competitor_id": "115408",
+   "pit_stops_ms": [
+    305909,
+    304578
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68530,
+     "elapsed_ms": 71238,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68844,
+     "elapsed_ms": 140104,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67363,
+     "elapsed_ms": 207463,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67759,
+     "elapsed_ms": 275222,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68788,
+     "elapsed_ms": 344001,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68335,
+     "elapsed_ms": 412342,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68501,
+     "elapsed_ms": 480839,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67926,
+     "elapsed_ms": 548758,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67832,
+     "elapsed_ms": 616596,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67418,
+     "elapsed_ms": 684022,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67615,
+     "elapsed_ms": 751622,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67771,
+     "elapsed_ms": 819400,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67544,
+     "elapsed_ms": 886940,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67562,
+     "elapsed_ms": 954519,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67166,
+     "elapsed_ms": 1021678,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 66975,
+     "elapsed_ms": 1089004,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67582,
+     "elapsed_ms": 1156216,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67415,
+     "elapsed_ms": 1223642,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67390,
+     "elapsed_ms": 1291041,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 66934,
+     "elapsed_ms": 1357961,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67306,
+     "elapsed_ms": 1425289,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67309,
+     "elapsed_ms": 1492578,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67325,
+     "elapsed_ms": 1559897,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67303,
+     "elapsed_ms": 1627216,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67416,
+     "elapsed_ms": 1694617,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 66949,
+     "elapsed_ms": 1761582,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 66924,
+     "elapsed_ms": 1828502,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67602,
+     "elapsed_ms": 1896100,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67599,
+     "elapsed_ms": 1963699,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67938,
+     "elapsed_ms": 2031638,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67784,
+     "elapsed_ms": 2099417,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68089,
+     "elapsed_ms": 2167515,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 305909,
+     "elapsed_ms": 2473416,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 304578,
+     "elapsed_ms": 2777994,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68101,
+     "elapsed_ms": 2846100,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67518,
+     "elapsed_ms": 2913621,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67080,
+     "elapsed_ms": 2980698,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67145,
+     "elapsed_ms": 3047836,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67457,
+     "elapsed_ms": 3115295,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67432,
+     "elapsed_ms": 3182734,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67567,
+     "elapsed_ms": 3250296,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67076,
+     "elapsed_ms": 3317372,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67660,
+     "elapsed_ms": 3385039,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67022,
+     "elapsed_ms": 3452058,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 66855,
+     "elapsed_ms": 3518918,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67348,
+     "elapsed_ms": 3586379,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67358,
+     "elapsed_ms": 3653623,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 66938,
+     "elapsed_ms": 3720554,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "bernardo-ferreira-duarte",
+   "category": "rapidos",
+   "position": 8,
+   "status": "classified",
+   "kart_number": 145,
+   "laps": 48,
+   "total_time_ms": 3722934,
+   "best_lap_ms": 66924,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 135,
+   "sporting_note": null,
+   "external_competitor_id": "115409",
+   "pit_stops_ms": [
+    308722,
+    302126
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 70799,
+     "elapsed_ms": 71078,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67699,
+     "elapsed_ms": 138777,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 68173,
+     "elapsed_ms": 206943,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68134,
+     "elapsed_ms": 275082,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68689,
+     "elapsed_ms": 343761,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68369,
+     "elapsed_ms": 412140,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68987,
+     "elapsed_ms": 481119,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67762,
+     "elapsed_ms": 548878,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67828,
+     "elapsed_ms": 616716,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67428,
+     "elapsed_ms": 684143,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67615,
+     "elapsed_ms": 751762,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67759,
+     "elapsed_ms": 819521,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67549,
+     "elapsed_ms": 887062,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67573,
+     "elapsed_ms": 954639,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67160,
+     "elapsed_ms": 1021797,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67109,
+     "elapsed_ms": 1089013,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67440,
+     "elapsed_ms": 1156336,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67425,
+     "elapsed_ms": 1223782,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67405,
+     "elapsed_ms": 1291181,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 66924,
+     "elapsed_ms": 1358101,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67294,
+     "elapsed_ms": 1425414,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67432,
+     "elapsed_ms": 1492818,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67228,
+     "elapsed_ms": 1560059,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67296,
+     "elapsed_ms": 1627336,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67407,
+     "elapsed_ms": 1694755,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 66941,
+     "elapsed_ms": 1761702,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 66929,
+     "elapsed_ms": 1828621,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67599,
+     "elapsed_ms": 1896220,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67609,
+     "elapsed_ms": 1963838,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67928,
+     "elapsed_ms": 2031758,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67873,
+     "elapsed_ms": 2099637,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68041,
+     "elapsed_ms": 2167675,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 308722,
+     "elapsed_ms": 2476394,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 302126,
+     "elapsed_ms": 2778513,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67857,
+     "elapsed_ms": 2846379,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67350,
+     "elapsed_ms": 2913739,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67101,
+     "elapsed_ms": 2980854,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67616,
+     "elapsed_ms": 3048436,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67414,
+     "elapsed_ms": 3115856,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67496,
+     "elapsed_ms": 3183354,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67676,
+     "elapsed_ms": 3251033,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67521,
+     "elapsed_ms": 3318552,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67773,
+     "elapsed_ms": 3386318,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67157,
+     "elapsed_ms": 3453478,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67573,
+     "elapsed_ms": 3521056,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67440,
+     "elapsed_ms": 3588496,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67039,
+     "elapsed_ms": 3655534,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67408,
+     "elapsed_ms": 3722934,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "enzo-camara",
+   "category": "insanos",
+   "position": 9,
+   "status": "classified",
+   "kart_number": 126,
+   "laps": 48,
+   "total_time_ms": 3723366,
+   "best_lap_ms": 66280,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": true,
+   "best_pit": false,
+   "expected_points": 135,
+   "sporting_note": "Melhor volta entre os classificados: 1:06.280 (+1 ponto).",
+   "external_competitor_id": "114242",
+   "pit_stops_ms": [
+    302492,
+    302426
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67760,
+     "elapsed_ms": 71278,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68939,
+     "elapsed_ms": 140224,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67355,
+     "elapsed_ms": 207583,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67851,
+     "elapsed_ms": 275422,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68716,
+     "elapsed_ms": 344141,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68461,
+     "elapsed_ms": 412604,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69204,
+     "elapsed_ms": 481799,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68029,
+     "elapsed_ms": 549839,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67845,
+     "elapsed_ms": 617676,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68095,
+     "elapsed_ms": 685783,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68628,
+     "elapsed_ms": 754401,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68501,
+     "elapsed_ms": 822900,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 68275,
+     "elapsed_ms": 891179,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67843,
+     "elapsed_ms": 959018,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67540,
+     "elapsed_ms": 1026557,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67444,
+     "elapsed_ms": 1093996,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67917,
+     "elapsed_ms": 1161922,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67325,
+     "elapsed_ms": 1229243,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67709,
+     "elapsed_ms": 1296960,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 302492,
+     "elapsed_ms": 1599440,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68225,
+     "elapsed_ms": 1667678,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67334,
+     "elapsed_ms": 1735002,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67174,
+     "elapsed_ms": 1802177,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67347,
+     "elapsed_ms": 1869516,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67347,
+     "elapsed_ms": 1936875,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67547,
+     "elapsed_ms": 2004598,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67172,
+     "elapsed_ms": 2071600,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67851,
+     "elapsed_ms": 2139440,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67416,
+     "elapsed_ms": 2206857,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67452,
+     "elapsed_ms": 2274317,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67363,
+     "elapsed_ms": 2341677,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67560,
+     "elapsed_ms": 2409235,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67498,
+     "elapsed_ms": 2476734,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 69405,
+     "elapsed_ms": 2546141,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67639,
+     "elapsed_ms": 2613779,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67462,
+     "elapsed_ms": 2681238,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67470,
+     "elapsed_ms": 2748717,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67477,
+     "elapsed_ms": 2816176,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 302426,
+     "elapsed_ms": 3118615,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67796,
+     "elapsed_ms": 3186413,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67395,
+     "elapsed_ms": 3253829,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67345,
+     "elapsed_ms": 3321157,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67651,
+     "elapsed_ms": 3388799,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66572,
+     "elapsed_ms": 3455378,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67079,
+     "elapsed_ms": 3522457,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66924,
+     "elapsed_ms": 3589376,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 66280,
+     "elapsed_ms": 3655654,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67705,
+     "elapsed_ms": 3723366,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "gegela",
+   "category": "insanos",
+   "position": 10,
+   "status": "classified",
+   "kart_number": 104,
+   "laps": 48,
+   "total_time_ms": 3729914,
+   "best_lap_ms": 66693,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 133,
+   "sporting_note": null,
+   "external_competitor_id": "30099",
+   "pit_stops_ms": [
+    301495,
+    300900
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68317,
+     "elapsed_ms": 71978,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68665,
+     "elapsed_ms": 140644,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67910,
+     "elapsed_ms": 208765,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68309,
+     "elapsed_ms": 276862,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68403,
+     "elapsed_ms": 345260,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69438,
+     "elapsed_ms": 414700,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69242,
+     "elapsed_ms": 483938,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68594,
+     "elapsed_ms": 552537,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68705,
+     "elapsed_ms": 621244,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68893,
+     "elapsed_ms": 690142,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68661,
+     "elapsed_ms": 758858,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68648,
+     "elapsed_ms": 827439,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 68864,
+     "elapsed_ms": 896299,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 301495,
+     "elapsed_ms": 1197799,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68664,
+     "elapsed_ms": 1266457,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67518,
+     "elapsed_ms": 1333976,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67482,
+     "elapsed_ms": 1401462,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67671,
+     "elapsed_ms": 1469141,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67604,
+     "elapsed_ms": 1536740,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67415,
+     "elapsed_ms": 1604159,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67369,
+     "elapsed_ms": 1671518,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67378,
+     "elapsed_ms": 1738898,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67019,
+     "elapsed_ms": 1805916,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67457,
+     "elapsed_ms": 1873375,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67645,
+     "elapsed_ms": 1941021,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67439,
+     "elapsed_ms": 2008476,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67770,
+     "elapsed_ms": 2076240,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68284,
+     "elapsed_ms": 2144518,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67809,
+     "elapsed_ms": 2212317,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68098,
+     "elapsed_ms": 2280416,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67676,
+     "elapsed_ms": 2348095,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68091,
+     "elapsed_ms": 2416194,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67784,
+     "elapsed_ms": 2483981,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68127,
+     "elapsed_ms": 2552100,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67683,
+     "elapsed_ms": 2619778,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67667,
+     "elapsed_ms": 2687457,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67721,
+     "elapsed_ms": 2755191,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67771,
+     "elapsed_ms": 2822935,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 300900,
+     "elapsed_ms": 3123835,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68289,
+     "elapsed_ms": 3192133,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67111,
+     "elapsed_ms": 3259232,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67055,
+     "elapsed_ms": 3326298,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 68520,
+     "elapsed_ms": 3394820,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66984,
+     "elapsed_ms": 3461805,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67025,
+     "elapsed_ms": 3528816,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66693,
+     "elapsed_ms": 3595515,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67430,
+     "elapsed_ms": 3662953,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 66975,
+     "elapsed_ms": 3729914,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "renato-oliveira",
+   "category": "insanos",
+   "position": 11,
+   "status": "classified",
+   "kart_number": 150,
+   "laps": 48,
+   "total_time_ms": 3731513,
+   "best_lap_ms": 66945,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 132,
+   "sporting_note": null,
+   "external_competitor_id": "114340",
+   "pit_stops_ms": [
+    300869,
+    302317
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67076,
+     "elapsed_ms": 77018,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67001,
+     "elapsed_ms": 144023,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 68933,
+     "elapsed_ms": 212961,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67742,
+     "elapsed_ms": 280702,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68742,
+     "elapsed_ms": 349440,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67547,
+     "elapsed_ms": 416979,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68523,
+     "elapsed_ms": 485499,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68436,
+     "elapsed_ms": 553937,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68255,
+     "elapsed_ms": 622203,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68072,
+     "elapsed_ms": 690283,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67725,
+     "elapsed_ms": 758001,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67410,
+     "elapsed_ms": 825400,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67435,
+     "elapsed_ms": 892839,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67263,
+     "elapsed_ms": 960098,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67080,
+     "elapsed_ms": 1027177,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 66945,
+     "elapsed_ms": 1094136,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67261,
+     "elapsed_ms": 1161382,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67251,
+     "elapsed_ms": 1228642,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67637,
+     "elapsed_ms": 1296280,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67699,
+     "elapsed_ms": 1364155,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67485,
+     "elapsed_ms": 1431458,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68052,
+     "elapsed_ms": 1499517,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67852,
+     "elapsed_ms": 1567356,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67525,
+     "elapsed_ms": 1635810,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67532,
+     "elapsed_ms": 1702421,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67629,
+     "elapsed_ms": 1770061,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67105,
+     "elapsed_ms": 1837159,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 66985,
+     "elapsed_ms": 1904139,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67245,
+     "elapsed_ms": 1971378,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67527,
+     "elapsed_ms": 2038917,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67340,
+     "elapsed_ms": 2106256,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67294,
+     "elapsed_ms": 2173535,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67838,
+     "elapsed_ms": 2241381,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 300869,
+     "elapsed_ms": 2542261,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 302317,
+     "elapsed_ms": 2844955,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 68924,
+     "elapsed_ms": 2913498,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67949,
+     "elapsed_ms": 2981438,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67504,
+     "elapsed_ms": 3048956,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67754,
+     "elapsed_ms": 3116710,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67921,
+     "elapsed_ms": 3184614,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 69045,
+     "elapsed_ms": 3253673,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67350,
+     "elapsed_ms": 3321012,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 68399,
+     "elapsed_ms": 3389418,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 68573,
+     "elapsed_ms": 3457997,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 68630,
+     "elapsed_ms": 3526616,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68201,
+     "elapsed_ms": 3594815,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67940,
+     "elapsed_ms": 3662753,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 68764,
+     "elapsed_ms": 3731513,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "agenor-jr",
+   "category": "insanos",
+   "position": 12,
+   "status": "classified",
+   "kart_number": 105,
+   "laps": 48,
+   "total_time_ms": 3734193,
+   "best_lap_ms": 66968,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 131,
+   "sporting_note": null,
+   "external_competitor_id": "5388",
+   "pit_stops_ms": [
+    307936,
+    303145
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67865,
+     "elapsed_ms": 74077,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67982,
+     "elapsed_ms": 142064,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67382,
+     "elapsed_ms": 209530,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67938,
+     "elapsed_ms": 277382,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68020,
+     "elapsed_ms": 345401,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68832,
+     "elapsed_ms": 414259,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68106,
+     "elapsed_ms": 482342,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67864,
+     "elapsed_ms": 550198,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67800,
+     "elapsed_ms": 617996,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68089,
+     "elapsed_ms": 686083,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68494,
+     "elapsed_ms": 754581,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68501,
+     "elapsed_ms": 823080,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67933,
+     "elapsed_ms": 891020,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67738,
+     "elapsed_ms": 958758,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67677,
+     "elapsed_ms": 1026417,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67459,
+     "elapsed_ms": 1093876,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67376,
+     "elapsed_ms": 1161262,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67183,
+     "elapsed_ms": 1228442,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67570,
+     "elapsed_ms": 1296022,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67782,
+     "elapsed_ms": 1363799,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67484,
+     "elapsed_ms": 1431278,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68011,
+     "elapsed_ms": 1499297,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67930,
+     "elapsed_ms": 1567217,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67495,
+     "elapsed_ms": 1634716,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67505,
+     "elapsed_ms": 1702222,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67666,
+     "elapsed_ms": 1769900,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67394,
+     "elapsed_ms": 1837280,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67693,
+     "elapsed_ms": 1904979,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67859,
+     "elapsed_ms": 1972838,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68224,
+     "elapsed_ms": 2041057,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68147,
+     "elapsed_ms": 2109196,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68067,
+     "elapsed_ms": 2177274,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 307936,
+     "elapsed_ms": 2485233,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 303145,
+     "elapsed_ms": 2788359,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68265,
+     "elapsed_ms": 2856618,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67418,
+     "elapsed_ms": 2924037,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67940,
+     "elapsed_ms": 2991976,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67682,
+     "elapsed_ms": 3059655,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67790,
+     "elapsed_ms": 3127454,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67499,
+     "elapsed_ms": 3194953,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67454,
+     "elapsed_ms": 3262399,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67601,
+     "elapsed_ms": 3329998,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67355,
+     "elapsed_ms": 3397356,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67477,
+     "elapsed_ms": 3464836,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67155,
+     "elapsed_ms": 3531995,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66968,
+     "elapsed_ms": 3598955,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67299,
+     "elapsed_ms": 3666253,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67936,
+     "elapsed_ms": 3734193,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "marcos-felipe",
+   "category": "rapidos",
+   "position": 13,
+   "status": "classified",
+   "kart_number": 140,
+   "laps": 48,
+   "total_time_ms": 3739432,
+   "best_lap_ms": 66681,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 130,
+   "sporting_note": null,
+   "external_competitor_id": "104541",
+   "pit_stops_ms": [
+    302710,
+    302660
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68148,
+     "elapsed_ms": 78817,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68311,
+     "elapsed_ms": 147143,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 68735,
+     "elapsed_ms": 215862,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68685,
+     "elapsed_ms": 284560,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69396,
+     "elapsed_ms": 353940,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69401,
+     "elapsed_ms": 423361,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 77355,
+     "elapsed_ms": 500703,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 69784,
+     "elapsed_ms": 570482,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 302710,
+     "elapsed_ms": 873201,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 69098,
+     "elapsed_ms": 942300,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67112,
+     "elapsed_ms": 1009422,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 66931,
+     "elapsed_ms": 1076338,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 66865,
+     "elapsed_ms": 1143198,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67144,
+     "elapsed_ms": 1210357,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67155,
+     "elapsed_ms": 1277496,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 66885,
+     "elapsed_ms": 1344402,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 66974,
+     "elapsed_ms": 1411360,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67405,
+     "elapsed_ms": 1478780,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 66777,
+     "elapsed_ms": 1545592,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67809,
+     "elapsed_ms": 1613358,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67085,
+     "elapsed_ms": 1680437,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 66681,
+     "elapsed_ms": 1747116,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67211,
+     "elapsed_ms": 1814335,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67684,
+     "elapsed_ms": 1882023,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67699,
+     "elapsed_ms": 1949720,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 66996,
+     "elapsed_ms": 2016719,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67134,
+     "elapsed_ms": 2083839,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67225,
+     "elapsed_ms": 2151058,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67235,
+     "elapsed_ms": 2218296,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 66879,
+     "elapsed_ms": 2285176,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67295,
+     "elapsed_ms": 2352475,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67119,
+     "elapsed_ms": 2419594,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 66869,
+     "elapsed_ms": 2486460,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67632,
+     "elapsed_ms": 2554099,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67742,
+     "elapsed_ms": 2621837,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67566,
+     "elapsed_ms": 2689397,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 66954,
+     "elapsed_ms": 2756356,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 66878,
+     "elapsed_ms": 2823235,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 302660,
+     "elapsed_ms": 3125894,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68817,
+     "elapsed_ms": 3194713,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67976,
+     "elapsed_ms": 3262699,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67853,
+     "elapsed_ms": 3330537,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67877,
+     "elapsed_ms": 3398417,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67832,
+     "elapsed_ms": 3466259,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 68172,
+     "elapsed_ms": 3534415,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68286,
+     "elapsed_ms": 3602714,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67911,
+     "elapsed_ms": 3670612,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 68812,
+     "elapsed_ms": 3739432,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "gabriel-fernandes",
+   "category": "rapidos",
+   "position": 14,
+   "status": "classified",
+   "kart_number": 129,
+   "laps": 48,
+   "total_time_ms": 3757096,
+   "best_lap_ms": 67366,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 129,
+   "sporting_note": null,
+   "external_competitor_id": "27143",
+   "pit_stops_ms": [
+    301958,
+    303549
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68364,
+     "elapsed_ms": 76057,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67656,
+     "elapsed_ms": 143704,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 69949,
+     "elapsed_ms": 213662,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 69425,
+     "elapsed_ms": 283082,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69848,
+     "elapsed_ms": 352940,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69410,
+     "elapsed_ms": 422338,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 67639,
+     "elapsed_ms": 489977,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67981,
+     "elapsed_ms": 557956,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67593,
+     "elapsed_ms": 625562,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68007,
+     "elapsed_ms": 693561,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68662,
+     "elapsed_ms": 762221,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 301958,
+     "elapsed_ms": 1064179,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 71142,
+     "elapsed_ms": 1135318,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68057,
+     "elapsed_ms": 1203377,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68042,
+     "elapsed_ms": 1271425,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 68104,
+     "elapsed_ms": 1339515,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 68270,
+     "elapsed_ms": 1407801,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 69470,
+     "elapsed_ms": 1477260,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67869,
+     "elapsed_ms": 1545139,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68019,
+     "elapsed_ms": 1613158,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68176,
+     "elapsed_ms": 1681317,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67805,
+     "elapsed_ms": 1749415,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67887,
+     "elapsed_ms": 1817015,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67803,
+     "elapsed_ms": 1884821,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68644,
+     "elapsed_ms": 1953480,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68141,
+     "elapsed_ms": 2021619,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67881,
+     "elapsed_ms": 2089501,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 303549,
+     "elapsed_ms": 2393038,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 68858,
+     "elapsed_ms": 2461896,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68482,
+     "elapsed_ms": 2530452,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68625,
+     "elapsed_ms": 2598994,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68711,
+     "elapsed_ms": 2667720,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68360,
+     "elapsed_ms": 2736078,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68402,
+     "elapsed_ms": 2804485,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68357,
+     "elapsed_ms": 2872836,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 68300,
+     "elapsed_ms": 2942457,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 68258,
+     "elapsed_ms": 3009394,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 68747,
+     "elapsed_ms": 3078133,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 68638,
+     "elapsed_ms": 3146778,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68651,
+     "elapsed_ms": 3215417,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68398,
+     "elapsed_ms": 3283817,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67771,
+     "elapsed_ms": 3351595,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67679,
+     "elapsed_ms": 3419274,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67631,
+     "elapsed_ms": 3486894,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67668,
+     "elapsed_ms": 3554573,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67546,
+     "elapsed_ms": 3622118,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67366,
+     "elapsed_ms": 3689498,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67618,
+     "elapsed_ms": 3757096,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "raphael-werner",
+   "category": "rapidos",
+   "position": 15,
+   "status": "classified",
+   "kart_number": 108,
+   "laps": 48,
+   "total_time_ms": 3758156,
+   "best_lap_ms": 67011,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 128,
+   "sporting_note": null,
+   "external_competitor_id": "39054",
+   "pit_stops_ms": [
+    311103,
+    304443
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68337,
+     "elapsed_ms": 70418,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67938,
+     "elapsed_ms": 138358,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67927,
+     "elapsed_ms": 206305,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68021,
+     "elapsed_ms": 274322,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69222,
+     "elapsed_ms": 343541,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68409,
+     "elapsed_ms": 411940,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69688,
+     "elapsed_ms": 481639,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68071,
+     "elapsed_ms": 549698,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67863,
+     "elapsed_ms": 617556,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68067,
+     "elapsed_ms": 685642,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68567,
+     "elapsed_ms": 754201,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 69435,
+     "elapsed_ms": 823640,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67932,
+     "elapsed_ms": 891561,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67982,
+     "elapsed_ms": 959558,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68176,
+     "elapsed_ms": 1027717,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 68077,
+     "elapsed_ms": 1095796,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 311103,
+     "elapsed_ms": 1406901,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 69805,
+     "elapsed_ms": 1476720,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67497,
+     "elapsed_ms": 1544199,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67011,
+     "elapsed_ms": 1611218,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67827,
+     "elapsed_ms": 1679037,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67743,
+     "elapsed_ms": 1746776,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67403,
+     "elapsed_ms": 1814198,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67638,
+     "elapsed_ms": 1881842,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68630,
+     "elapsed_ms": 1950766,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68498,
+     "elapsed_ms": 2018959,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68131,
+     "elapsed_ms": 2087078,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 304443,
+     "elapsed_ms": 2391517,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 69680,
+     "elapsed_ms": 2461216,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68786,
+     "elapsed_ms": 2529995,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68433,
+     "elapsed_ms": 2598434,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68828,
+     "elapsed_ms": 2667269,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68432,
+     "elapsed_ms": 2735699,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68422,
+     "elapsed_ms": 2804117,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68218,
+     "elapsed_ms": 2872337,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 68205,
+     "elapsed_ms": 2940535,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 68551,
+     "elapsed_ms": 3009074,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 68799,
+     "elapsed_ms": 3077873,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 68636,
+     "elapsed_ms": 3146518,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68642,
+     "elapsed_ms": 3215157,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 69098,
+     "elapsed_ms": 3284256,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 68502,
+     "elapsed_ms": 3352755,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67918,
+     "elapsed_ms": 3420674,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67451,
+     "elapsed_ms": 3488134,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67410,
+     "elapsed_ms": 3555532,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67488,
+     "elapsed_ms": 3623039,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67463,
+     "elapsed_ms": 3690498,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67673,
+     "elapsed_ms": 3758156,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "braulio-bonoto",
+   "category": "rapidos",
+   "position": 16,
+   "status": "classified",
+   "kart_number": 162,
+   "laps": 48,
+   "total_time_ms": 3762719,
+   "best_lap_ms": 67328,
+   "penalty_ms": 5000,
+   "penalty_points": 10,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 117,
+   "sporting_note": "PEN +5 s: Kart 162 causou o incidente frente ao kart 132, na curva Rodomec, volta 12. Bandeira preta e branca: -10 pontos (Art. 22); +5 s já incluídos no tempo oficial.",
+   "external_competitor_id": "15569",
+   "pit_stops_ms": [
+    302918,
+    300441
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 69744,
+     "elapsed_ms": 74618,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68099,
+     "elapsed_ms": 142723,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 68114,
+     "elapsed_ms": 210823,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67796,
+     "elapsed_ms": 278633,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69003,
+     "elapsed_ms": 347620,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69095,
+     "elapsed_ms": 416720,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69206,
+     "elapsed_ms": 485918,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68381,
+     "elapsed_ms": 554297,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68071,
+     "elapsed_ms": 622383,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68526,
+     "elapsed_ms": 690902,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 69464,
+     "elapsed_ms": 760361,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68348,
+     "elapsed_ms": 828719,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 68429,
+     "elapsed_ms": 897139,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68438,
+     "elapsed_ms": 965578,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68852,
+     "elapsed_ms": 1034436,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 302918,
+     "elapsed_ms": 1337355,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 300441,
+     "elapsed_ms": 1637795,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 69357,
+     "elapsed_ms": 1707161,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 68299,
+     "elapsed_ms": 1775460,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68202,
+     "elapsed_ms": 1843659,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68429,
+     "elapsed_ms": 1912079,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68222,
+     "elapsed_ms": 1980296,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 68571,
+     "elapsed_ms": 2048876,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 68944,
+     "elapsed_ms": 2117814,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68679,
+     "elapsed_ms": 2186500,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68936,
+     "elapsed_ms": 2255439,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68887,
+     "elapsed_ms": 2324318,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68574,
+     "elapsed_ms": 2392897,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 68551,
+     "elapsed_ms": 2461436,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68740,
+     "elapsed_ms": 2530175,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68596,
+     "elapsed_ms": 2598774,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68691,
+     "elapsed_ms": 2667480,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68354,
+     "elapsed_ms": 2735819,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68406,
+     "elapsed_ms": 2804237,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68220,
+     "elapsed_ms": 2872458,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 68250,
+     "elapsed_ms": 2942342,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 68507,
+     "elapsed_ms": 3009194,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 68549,
+     "elapsed_ms": 3077753,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 69142,
+     "elapsed_ms": 3146898,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68834,
+     "elapsed_ms": 3215738,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68680,
+     "elapsed_ms": 3284428,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67799,
+     "elapsed_ms": 3352215,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67803,
+     "elapsed_ms": 3420014,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67692,
+     "elapsed_ms": 3487694,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67613,
+     "elapsed_ms": 3555313,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67485,
+     "elapsed_ms": 3622798,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67328,
+     "elapsed_ms": 3690139,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67575,
+     "elapsed_ms": 3757719,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "wesley-cardoso",
+   "category": "rapidos",
+   "position": 17,
+   "status": "classified",
+   "kart_number": 118,
+   "laps": 47,
+   "total_time_ms": 3717955,
+   "best_lap_ms": 67210,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 126,
+   "sporting_note": null,
+   "external_competitor_id": "80520",
+   "pit_stops_ms": [
+    309703,
+    301636
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 69253,
+     "elapsed_ms": 75087,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68382,
+     "elapsed_ms": 143540,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 69296,
+     "elapsed_ms": 212762,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 69865,
+     "elapsed_ms": 282641,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 70014,
+     "elapsed_ms": 352640,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 70278,
+     "elapsed_ms": 422918,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69443,
+     "elapsed_ms": 492357,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 70270,
+     "elapsed_ms": 562643,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 70049,
+     "elapsed_ms": 632682,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 69743,
+     "elapsed_ms": 702421,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 309703,
+     "elapsed_ms": 1012138,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 70927,
+     "elapsed_ms": 1083059,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67394,
+     "elapsed_ms": 1150457,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67210,
+     "elapsed_ms": 1217655,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67302,
+     "elapsed_ms": 1284962,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 68958,
+     "elapsed_ms": 1353921,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 301636,
+     "elapsed_ms": 1655560,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 69256,
+     "elapsed_ms": 1724819,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 69071,
+     "elapsed_ms": 1793878,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68369,
+     "elapsed_ms": 1862257,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68744,
+     "elapsed_ms": 1930996,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 69345,
+     "elapsed_ms": 2000334,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 69924,
+     "elapsed_ms": 2070260,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 69591,
+     "elapsed_ms": 2139859,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67965,
+     "elapsed_ms": 2207817,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68346,
+     "elapsed_ms": 2276177,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68705,
+     "elapsed_ms": 2344876,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68935,
+     "elapsed_ms": 2413819,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 69798,
+     "elapsed_ms": 2483601,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 69208,
+     "elapsed_ms": 2552819,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68881,
+     "elapsed_ms": 2621697,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 69879,
+     "elapsed_ms": 2691576,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 69176,
+     "elapsed_ms": 2760756,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68193,
+     "elapsed_ms": 2828934,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68663,
+     "elapsed_ms": 2897594,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 69133,
+     "elapsed_ms": 2966739,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 68850,
+     "elapsed_ms": 3035609,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 68394,
+     "elapsed_ms": 3104188,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67667,
+     "elapsed_ms": 3171655,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68127,
+     "elapsed_ms": 3239775,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68596,
+     "elapsed_ms": 3308373,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 68734,
+     "elapsed_ms": 3377115,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 68196,
+     "elapsed_ms": 3445299,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 68419,
+     "elapsed_ms": 3513718,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67887,
+     "elapsed_ms": 3581627,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68312,
+     "elapsed_ms": 3649915,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 68044,
+     "elapsed_ms": 3717955,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "marcelo-marques",
+   "category": "rapidos",
+   "position": 18,
+   "status": "classified",
+   "kart_number": 116,
+   "laps": 47,
+   "total_time_ms": 3723254,
+   "best_lap_ms": 68008,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 125,
+   "sporting_note": null,
+   "external_competitor_id": "112770",
+   "pit_stops_ms": [
+    302927,
+    302214
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 71243,
+     "elapsed_ms": 76717,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68008,
+     "elapsed_ms": 144724,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 69174,
+     "elapsed_ms": 213902,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 69682,
+     "elapsed_ms": 283582,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69570,
+     "elapsed_ms": 353139,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 70328,
+     "elapsed_ms": 423484,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69397,
+     "elapsed_ms": 492877,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 69718,
+     "elapsed_ms": 562583,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68995,
+     "elapsed_ms": 631582,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68734,
+     "elapsed_ms": 700321,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68855,
+     "elapsed_ms": 769180,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 69347,
+     "elapsed_ms": 838520,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 69265,
+     "elapsed_ms": 907777,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68106,
+     "elapsed_ms": 975876,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68717,
+     "elapsed_ms": 1044602,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 68888,
+     "elapsed_ms": 1113501,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 68339,
+     "elapsed_ms": 1181840,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 302927,
+     "elapsed_ms": 1484759,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 69210,
+     "elapsed_ms": 1553978,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 73112,
+     "elapsed_ms": 1627076,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 69156,
+     "elapsed_ms": 1696235,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 69128,
+     "elapsed_ms": 1765361,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 68385,
+     "elapsed_ms": 1833760,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 68885,
+     "elapsed_ms": 1902639,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 69994,
+     "elapsed_ms": 1972640,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 69142,
+     "elapsed_ms": 2041777,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68413,
+     "elapsed_ms": 2110176,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68574,
+     "elapsed_ms": 2178754,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 68457,
+     "elapsed_ms": 2247221,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68534,
+     "elapsed_ms": 2315759,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68750,
+     "elapsed_ms": 2384498,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68658,
+     "elapsed_ms": 2453157,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68769,
+     "elapsed_ms": 2521916,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 69077,
+     "elapsed_ms": 2590995,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68903,
+     "elapsed_ms": 2659893,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 69265,
+     "elapsed_ms": 2729179,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 302214,
+     "elapsed_ms": 3031379,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 70237,
+     "elapsed_ms": 3101639,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 71149,
+     "elapsed_ms": 3172775,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 69162,
+     "elapsed_ms": 3241935,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68622,
+     "elapsed_ms": 3310553,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 68910,
+     "elapsed_ms": 3379452,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 68966,
+     "elapsed_ms": 3448438,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 68923,
+     "elapsed_ms": 3517357,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 68624,
+     "elapsed_ms": 3585976,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68827,
+     "elapsed_ms": 3654794,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 68455,
+     "elapsed_ms": 3723254,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "guilherme-faria",
+   "category": "rapidos",
+   "position": 19,
+   "status": "classified",
+   "kart_number": 128,
+   "laps": 47,
+   "total_time_ms": 3728153,
+   "best_lap_ms": 67335,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": true,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 125,
+   "sporting_note": "Pole geral da Super Pole: 1:06.481 (+1 ponto).",
+   "external_competitor_id": "124449",
+   "pit_stops_ms": [
+    301384,
+    301432
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67966,
+     "elapsed_ms": 70938,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67529,
+     "elapsed_ms": 138477,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67989,
+     "elapsed_ms": 206479,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68010,
+     "elapsed_ms": 274482,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69387,
+     "elapsed_ms": 343861,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 123714,
+     "elapsed_ms": 467580,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 301384,
+     "elapsed_ms": 768960,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 69795,
+     "elapsed_ms": 838758,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68465,
+     "elapsed_ms": 907217,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67473,
+     "elapsed_ms": 974696,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67780,
+     "elapsed_ms": 1042482,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68004,
+     "elapsed_ms": 1110482,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 301432,
+     "elapsed_ms": 1411920,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 70126,
+     "elapsed_ms": 1482039,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 69753,
+     "elapsed_ms": 1551800,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 71534,
+     "elapsed_ms": 1623317,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 68183,
+     "elapsed_ms": 1691516,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67900,
+     "elapsed_ms": 1759395,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67521,
+     "elapsed_ms": 1826941,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68029,
+     "elapsed_ms": 1894960,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67987,
+     "elapsed_ms": 1962938,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68174,
+     "elapsed_ms": 2031118,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 68892,
+     "elapsed_ms": 2100017,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67821,
+     "elapsed_ms": 2167835,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68037,
+     "elapsed_ms": 2235874,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68026,
+     "elapsed_ms": 2303901,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67864,
+     "elapsed_ms": 2371759,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68008,
+     "elapsed_ms": 2439899,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67912,
+     "elapsed_ms": 2507677,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68743,
+     "elapsed_ms": 2576440,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68890,
+     "elapsed_ms": 2645314,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67929,
+     "elapsed_ms": 2713234,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67519,
+     "elapsed_ms": 2780753,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67651,
+     "elapsed_ms": 2848420,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67762,
+     "elapsed_ms": 2916178,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67465,
+     "elapsed_ms": 2983637,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67860,
+     "elapsed_ms": 3051500,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 68121,
+     "elapsed_ms": 3119615,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67335,
+     "elapsed_ms": 3186953,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67581,
+     "elapsed_ms": 3254534,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67574,
+     "elapsed_ms": 3322118,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67467,
+     "elapsed_ms": 3389579,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67854,
+     "elapsed_ms": 3457437,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67860,
+     "elapsed_ms": 3525296,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67642,
+     "elapsed_ms": 3592935,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67490,
+     "elapsed_ms": 3660414,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67727,
+     "elapsed_ms": 3728153,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "flavio-camara",
+   "category": "insanos",
+   "position": 20,
+   "status": "classified",
+   "kart_number": 112,
+   "laps": 47,
+   "total_time_ms": 3747941,
+   "best_lap_ms": 67262,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 123,
+   "sporting_note": null,
+   "external_competitor_id": "113826",
+   "pit_stops_ms": [
+    335413,
+    349924
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 70584,
+     "elapsed_ms": 76257,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 67638,
+     "elapsed_ms": 143903,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 69532,
+     "elapsed_ms": 213443,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 69445,
+     "elapsed_ms": 282881,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69316,
+     "elapsed_ms": 352200,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67918,
+     "elapsed_ms": 420099,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68045,
+     "elapsed_ms": 488158,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67745,
+     "elapsed_ms": 555897,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67603,
+     "elapsed_ms": 623503,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67593,
+     "elapsed_ms": 691102,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 69082,
+     "elapsed_ms": 760181,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67859,
+     "elapsed_ms": 828040,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67818,
+     "elapsed_ms": 895859,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67963,
+     "elapsed_ms": 963817,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68034,
+     "elapsed_ms": 1031858,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67408,
+     "elapsed_ms": 1099256,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67410,
+     "elapsed_ms": 1166681,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67477,
+     "elapsed_ms": 1234161,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67768,
+     "elapsed_ms": 1301920,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67591,
+     "elapsed_ms": 1369499,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67828,
+     "elapsed_ms": 1437337,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67625,
+     "elapsed_ms": 1504956,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67651,
+     "elapsed_ms": 1572616,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67346,
+     "elapsed_ms": 1639955,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67458,
+     "elapsed_ms": 1707421,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67676,
+     "elapsed_ms": 1775080,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67435,
+     "elapsed_ms": 1842519,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68266,
+     "elapsed_ms": 1910798,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67529,
+     "elapsed_ms": 1978564,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67964,
+     "elapsed_ms": 2046276,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67697,
+     "elapsed_ms": 2113975,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67736,
+     "elapsed_ms": 2181721,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67895,
+     "elapsed_ms": 2250061,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67985,
+     "elapsed_ms": 2317599,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68527,
+     "elapsed_ms": 2386118,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 335413,
+     "elapsed_ms": 2721520,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 349924,
+     "elapsed_ms": 3071454,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 68957,
+     "elapsed_ms": 3140413,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67262,
+     "elapsed_ms": 3207679,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67473,
+     "elapsed_ms": 3275157,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67403,
+     "elapsed_ms": 3342556,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67579,
+     "elapsed_ms": 3410135,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67400,
+     "elapsed_ms": 3477535,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67623,
+     "elapsed_ms": 3545154,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67354,
+     "elapsed_ms": 3612514,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67625,
+     "elapsed_ms": 3680131,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67795,
+     "elapsed_ms": 3747941,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "rafael-teodoro",
+   "category": "rapidos",
+   "position": 21,
+   "status": "classified",
+   "kart_number": 148,
+   "laps": 46,
+   "total_time_ms": 3716335,
+   "best_lap_ms": 67934,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 122,
+   "sporting_note": null,
+   "external_competitor_id": "114780",
+   "pit_stops_ms": [
+    362780,
+    303191
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 69304,
+     "elapsed_ms": 72617,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68848,
+     "elapsed_ms": 141464,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 68172,
+     "elapsed_ms": 209731,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68694,
+     "elapsed_ms": 278595,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 81623,
+     "elapsed_ms": 359939,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69809,
+     "elapsed_ms": 429757,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69351,
+     "elapsed_ms": 499096,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 69310,
+     "elapsed_ms": 568422,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68487,
+     "elapsed_ms": 636901,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68608,
+     "elapsed_ms": 705520,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68481,
+     "elapsed_ms": 773999,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68571,
+     "elapsed_ms": 842558,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 69128,
+     "elapsed_ms": 911697,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68191,
+     "elapsed_ms": 979876,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68588,
+     "elapsed_ms": 1048482,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 362780,
+     "elapsed_ms": 1411240,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 70106,
+     "elapsed_ms": 1481359,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 70904,
+     "elapsed_ms": 1552258,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 69442,
+     "elapsed_ms": 1621697,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 69450,
+     "elapsed_ms": 1691156,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67954,
+     "elapsed_ms": 1759095,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68528,
+     "elapsed_ms": 1827646,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 69149,
+     "elapsed_ms": 1896780,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 68749,
+     "elapsed_ms": 1965538,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68877,
+     "elapsed_ms": 2034605,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 69782,
+     "elapsed_ms": 2104196,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68463,
+     "elapsed_ms": 2172655,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 69000,
+     "elapsed_ms": 2241661,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 69425,
+     "elapsed_ms": 2311080,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68393,
+     "elapsed_ms": 2379735,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68522,
+     "elapsed_ms": 2447998,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 69326,
+     "elapsed_ms": 2517317,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 69266,
+     "elapsed_ms": 2586576,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 69787,
+     "elapsed_ms": 2656373,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 69384,
+     "elapsed_ms": 2725761,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 69284,
+     "elapsed_ms": 2795038,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 303191,
+     "elapsed_ms": 3098237,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 69346,
+     "elapsed_ms": 3167586,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 68457,
+     "elapsed_ms": 3236035,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 69148,
+     "elapsed_ms": 3305174,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68639,
+     "elapsed_ms": 3373813,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 69577,
+     "elapsed_ms": 3443403,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67934,
+     "elapsed_ms": 3511338,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 68170,
+     "elapsed_ms": 3579497,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 68537,
+     "elapsed_ms": 3648035,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68290,
+     "elapsed_ms": 3716335,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "lucca-dambros",
+   "category": "rapidos",
+   "position": 22,
+   "status": "classified",
+   "kart_number": 144,
+   "laps": 46,
+   "total_time_ms": 3732533,
+   "best_lap_ms": 67901,
+   "penalty_ms": 0,
+   "penalty_points": 0,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": 121,
+   "sporting_note": null,
+   "external_competitor_id": "114968",
+   "pit_stops_ms": [
+    310986,
+    300098
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68301,
+     "elapsed_ms": 75277,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68975,
+     "elapsed_ms": 144264,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 69371,
+     "elapsed_ms": 213622,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 70421,
+     "elapsed_ms": 284061,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69295,
+     "elapsed_ms": 353340,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69865,
+     "elapsed_ms": 423199,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 75418,
+     "elapsed_ms": 498617,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 70248,
+     "elapsed_ms": 568882,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68557,
+     "elapsed_ms": 637441,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68682,
+     "elapsed_ms": 706120,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68051,
+     "elapsed_ms": 774159,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68627,
+     "elapsed_ms": 842798,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 68067,
+     "elapsed_ms": 910857,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68064,
+     "elapsed_ms": 978916,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67901,
+     "elapsed_ms": 1046822,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 310986,
+     "elapsed_ms": 1357820,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 71125,
+     "elapsed_ms": 1428938,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 68374,
+     "elapsed_ms": 1497319,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 68204,
+     "elapsed_ms": 1565516,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68168,
+     "elapsed_ms": 1633680,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67938,
+     "elapsed_ms": 1701622,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67907,
+     "elapsed_ms": 1769541,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 142205,
+     "elapsed_ms": 1911738,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 300098,
+     "elapsed_ms": 2211817,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 71112,
+     "elapsed_ms": 2282936,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 69930,
+     "elapsed_ms": 2352875,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68402,
+     "elapsed_ms": 2421281,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68584,
+     "elapsed_ms": 2489860,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 71494,
+     "elapsed_ms": 2561358,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68887,
+     "elapsed_ms": 2630236,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68772,
+     "elapsed_ms": 2699016,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 70219,
+     "elapsed_ms": 2769234,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68167,
+     "elapsed_ms": 2837393,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68929,
+     "elapsed_ms": 2906340,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 68469,
+     "elapsed_ms": 2974798,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 69055,
+     "elapsed_ms": 3043857,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 68428,
+     "elapsed_ms": 3112276,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 69344,
+     "elapsed_ms": 3181614,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 69123,
+     "elapsed_ms": 3250764,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 69842,
+     "elapsed_ms": 3320593,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68078,
+     "elapsed_ms": 3388658,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 69895,
+     "elapsed_ms": 3458557,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 68353,
+     "elapsed_ms": 3526928,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 68088,
+     "elapsed_ms": 3594996,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 68700,
+     "elapsed_ms": 3663693,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68835,
+     "elapsed_ms": 3732533,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "pablo-fonseca",
+   "category": "insanos",
+   "position": 23,
+   "status": "disqualified",
+   "kart_number": 124,
+   "laps": 51,
+   "total_time_ms": 3706476,
+   "best_lap_ms": 66744,
+   "penalty_ms": 0,
+   "penalty_points": 20,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": -20,
+   "sporting_note": "Bandeira preta: segunda parada obrigatória não realizada (Art. 13). Desclassificação da etapa e -20 pontos (Art. 22).",
+   "external_competitor_id": "79049",
+   "pit_stops_ms": [
+    302418
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 69113,
+     "elapsed_ms": 74378,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68147,
+     "elapsed_ms": 142544,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67736,
+     "elapsed_ms": 210283,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 67906,
+     "elapsed_ms": 278587,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 69255,
+     "elapsed_ms": 347441,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69424,
+     "elapsed_ms": 416865,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68531,
+     "elapsed_ms": 485378,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 68223,
+     "elapsed_ms": 553617,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68469,
+     "elapsed_ms": 622083,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67843,
+     "elapsed_ms": 689922,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68470,
+     "elapsed_ms": 758849,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68370,
+     "elapsed_ms": 826759,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 68663,
+     "elapsed_ms": 895427,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68197,
+     "elapsed_ms": 963618,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68445,
+     "elapsed_ms": 1032056,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67494,
+     "elapsed_ms": 1099556,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67435,
+     "elapsed_ms": 1167002,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67627,
+     "elapsed_ms": 1234621,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 302418,
+     "elapsed_ms": 1537040,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67827,
+     "elapsed_ms": 1604879,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67198,
+     "elapsed_ms": 1672060,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 66950,
+     "elapsed_ms": 1739017,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67177,
+     "elapsed_ms": 1806196,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67408,
+     "elapsed_ms": 1873595,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67594,
+     "elapsed_ms": 1941202,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 67746,
+     "elapsed_ms": 2008941,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67423,
+     "elapsed_ms": 2076360,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67934,
+     "elapsed_ms": 2144298,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67873,
+     "elapsed_ms": 2212177,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68022,
+     "elapsed_ms": 2280197,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67747,
+     "elapsed_ms": 2347935,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67830,
+     "elapsed_ms": 2415775,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68026,
+     "elapsed_ms": 2483801,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68171,
+     "elapsed_ms": 2551959,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67691,
+     "elapsed_ms": 2619658,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67670,
+     "elapsed_ms": 2687337,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67719,
+     "elapsed_ms": 2755036,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67731,
+     "elapsed_ms": 2822775,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67630,
+     "elapsed_ms": 2890414,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 68049,
+     "elapsed_ms": 2958454,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68144,
+     "elapsed_ms": 3026599,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 68432,
+     "elapsed_ms": 3095038,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67672,
+     "elapsed_ms": 3162697,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 71387,
+     "elapsed_ms": 3234095,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67914,
+     "elapsed_ms": 3301996,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67755,
+     "elapsed_ms": 3370223,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67280,
+     "elapsed_ms": 3437032,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67748,
+     "elapsed_ms": 3504799,
+     "valid": true
+    },
+    {
+     "number": 49,
+     "time_ms": 67712,
+     "elapsed_ms": 3572498,
+     "valid": true
+    },
+    {
+     "number": 50,
+     "time_ms": 66744,
+     "elapsed_ms": 3639236,
+     "valid": true
+    },
+    {
+     "number": 51,
+     "time_ms": 67228,
+     "elapsed_ms": 3706476,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "vitor-hugo",
+   "category": "insanos",
+   "position": 24,
+   "status": "disqualified",
+   "kart_number": 115,
+   "laps": 48,
+   "total_time_ms": 3697696,
+   "best_lap_ms": 65983,
+   "penalty_ms": 0,
+   "penalty_points": 20,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": -20,
+   "sporting_note": "Bandeira preta: parada de box abaixo do mínimo de 5:00.000 (4:59.345) (Art. 13). Desclassificação da etapa e -20 pontos (Art. 22).",
+   "external_competitor_id": "100842",
+   "pit_stops_ms": [
+    299345,
+    304706
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67583,
+     "elapsed_ms": 71397,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68091,
+     "elapsed_ms": 139504,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67139,
+     "elapsed_ms": 206644,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68354,
+     "elapsed_ms": 275002,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 67947,
+     "elapsed_ms": 342941,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 67626,
+     "elapsed_ms": 410560,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 67518,
+     "elapsed_ms": 478081,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 67480,
+     "elapsed_ms": 545558,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67585,
+     "elapsed_ms": 613137,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67659,
+     "elapsed_ms": 680803,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67629,
+     "elapsed_ms": 748442,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67610,
+     "elapsed_ms": 816041,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67269,
+     "elapsed_ms": 883366,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67497,
+     "elapsed_ms": 950820,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67135,
+     "elapsed_ms": 1017939,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67098,
+     "elapsed_ms": 1085037,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67071,
+     "elapsed_ms": 1152121,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67025,
+     "elapsed_ms": 1219135,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67050,
+     "elapsed_ms": 1286202,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67104,
+     "elapsed_ms": 1353301,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67529,
+     "elapsed_ms": 1420820,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67363,
+     "elapsed_ms": 1488178,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67079,
+     "elapsed_ms": 1555258,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67129,
+     "elapsed_ms": 1622398,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67303,
+     "elapsed_ms": 1689709,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 66664,
+     "elapsed_ms": 1756395,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 66852,
+     "elapsed_ms": 1823222,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67219,
+     "elapsed_ms": 1890442,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67273,
+     "elapsed_ms": 1957699,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67789,
+     "elapsed_ms": 2025499,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67119,
+     "elapsed_ms": 2092618,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67246,
+     "elapsed_ms": 2159856,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67641,
+     "elapsed_ms": 2227498,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 299345,
+     "elapsed_ms": 2526836,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 304706,
+     "elapsed_ms": 2831554,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67397,
+     "elapsed_ms": 2898933,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67186,
+     "elapsed_ms": 2966139,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 66932,
+     "elapsed_ms": 3033058,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 66925,
+     "elapsed_ms": 3100331,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 66654,
+     "elapsed_ms": 3166636,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 66915,
+     "elapsed_ms": 3233556,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 66653,
+     "elapsed_ms": 3300215,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 66349,
+     "elapsed_ms": 3366553,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 66240,
+     "elapsed_ms": 3432797,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 66294,
+     "elapsed_ms": 3499094,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 66293,
+     "elapsed_ms": 3565398,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 65983,
+     "elapsed_ms": 3631377,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 66327,
+     "elapsed_ms": 3697696,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "rafael-soares",
+   "category": "insanos",
+   "position": 25,
+   "status": "disqualified",
+   "kart_number": 139,
+   "laps": 48,
+   "total_time_ms": 3723834,
+   "best_lap_ms": 66735,
+   "penalty_ms": 0,
+   "penalty_points": 20,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": -20,
+   "sporting_note": "Bandeira preta: parada de box abaixo do mínimo de 5:00.000 (4:58.017) (Art. 13). Desclassificação da etapa e -20 pontos (Art. 22).",
+   "external_competitor_id": "68346",
+   "pit_stops_ms": [
+    298017,
+    307436
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68319,
+     "elapsed_ms": 74818,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68093,
+     "elapsed_ms": 142924,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 68041,
+     "elapsed_ms": 210963,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68778,
+     "elapsed_ms": 279742,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 298017,
+     "elapsed_ms": 577741,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 307436,
+     "elapsed_ms": 885180,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 68218,
+     "elapsed_ms": 953401,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 66735,
+     "elapsed_ms": 1020138,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 67224,
+     "elapsed_ms": 1087357,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 67495,
+     "elapsed_ms": 1154856,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 67352,
+     "elapsed_ms": 1222202,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 67713,
+     "elapsed_ms": 1289921,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67762,
+     "elapsed_ms": 1357681,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 67434,
+     "elapsed_ms": 1425118,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67990,
+     "elapsed_ms": 1493098,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 68222,
+     "elapsed_ms": 1561337,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 67724,
+     "elapsed_ms": 1629355,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 67382,
+     "elapsed_ms": 1696449,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 67382,
+     "elapsed_ms": 1763821,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 67231,
+     "elapsed_ms": 1831042,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 67634,
+     "elapsed_ms": 1898680,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 67954,
+     "elapsed_ms": 1966648,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67533,
+     "elapsed_ms": 2034596,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67469,
+     "elapsed_ms": 2101637,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 67763,
+     "elapsed_ms": 2169395,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68369,
+     "elapsed_ms": 2237773,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 67764,
+     "elapsed_ms": 2305540,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67935,
+     "elapsed_ms": 2373459,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67811,
+     "elapsed_ms": 2441282,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67844,
+     "elapsed_ms": 2509118,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67965,
+     "elapsed_ms": 2577085,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68085,
+     "elapsed_ms": 2645174,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 67884,
+     "elapsed_ms": 2713054,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67544,
+     "elapsed_ms": 2780593,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67601,
+     "elapsed_ms": 2848199,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67613,
+     "elapsed_ms": 2915818,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67396,
+     "elapsed_ms": 2983218,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 67597,
+     "elapsed_ms": 3050816,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67463,
+     "elapsed_ms": 3118275,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67555,
+     "elapsed_ms": 3185813,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67396,
+     "elapsed_ms": 3253215,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67233,
+     "elapsed_ms": 3320453,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 67285,
+     "elapsed_ms": 3387742,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67423,
+     "elapsed_ms": 3455159,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67037,
+     "elapsed_ms": 3522197,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67050,
+     "elapsed_ms": 3589256,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67144,
+     "elapsed_ms": 3656394,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67442,
+     "elapsed_ms": 3723834,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "toninho-da-prata",
+   "category": "rapidos",
+   "position": 26,
+   "status": "disqualified",
+   "kart_number": 132,
+   "laps": 48,
+   "total_time_ms": 3733773,
+   "best_lap_ms": 66672,
+   "penalty_ms": 0,
+   "penalty_points": 20,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": -20,
+   "sporting_note": "Bandeira preta: parada de box abaixo do mínimo de 5:00.000 (4:59.817 e 4:53.165) (Art. 13). Desclassificação da etapa e -20 pontos (Art. 22).",
+   "external_competitor_id": "3113",
+   "pit_stops_ms": [
+    299817,
+    293165
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 68307,
+     "elapsed_ms": 72737,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 68423,
+     "elapsed_ms": 141164,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67920,
+     "elapsed_ms": 209084,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68103,
+     "elapsed_ms": 277182,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 68600,
+     "elapsed_ms": 345781,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 68800,
+     "elapsed_ms": 414584,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 69606,
+     "elapsed_ms": 484178,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 69104,
+     "elapsed_ms": 553277,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 68578,
+     "elapsed_ms": 621863,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68904,
+     "elapsed_ms": 690762,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 71303,
+     "elapsed_ms": 762082,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68930,
+     "elapsed_ms": 830999,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 69005,
+     "elapsed_ms": 900018,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68464,
+     "elapsed_ms": 968477,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 68163,
+     "elapsed_ms": 1036640,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 68175,
+     "elapsed_ms": 1104822,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 68632,
+     "elapsed_ms": 1173440,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 68159,
+     "elapsed_ms": 1241600,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 68469,
+     "elapsed_ms": 1310079,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68539,
+     "elapsed_ms": 1378619,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68512,
+     "elapsed_ms": 1447116,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68583,
+     "elapsed_ms": 1515695,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 68314,
+     "elapsed_ms": 1584021,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 68439,
+     "elapsed_ms": 1652460,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68384,
+     "elapsed_ms": 1720844,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 68627,
+     "elapsed_ms": 1789478,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 299817,
+     "elapsed_ms": 2089278,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 68023,
+     "elapsed_ms": 2157317,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 67008,
+     "elapsed_ms": 2224315,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 67254,
+     "elapsed_ms": 2291575,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 67407,
+     "elapsed_ms": 2358974,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 67063,
+     "elapsed_ms": 2426040,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 66832,
+     "elapsed_ms": 2492880,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 67517,
+     "elapsed_ms": 2560398,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67591,
+     "elapsed_ms": 2627977,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 67207,
+     "elapsed_ms": 2695176,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 67283,
+     "elapsed_ms": 2762476,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 66672,
+     "elapsed_ms": 2829134,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67989,
+     "elapsed_ms": 2897135,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 293165,
+     "elapsed_ms": 3190293,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 68213,
+     "elapsed_ms": 3258512,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67653,
+     "elapsed_ms": 3326158,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 68432,
+     "elapsed_ms": 3394599,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67785,
+     "elapsed_ms": 3462383,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67656,
+     "elapsed_ms": 3530037,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 68008,
+     "elapsed_ms": 3598034,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67865,
+     "elapsed_ms": 3665913,
+     "valid": true
+    },
+    {
+     "number": 48,
+     "time_ms": 67863,
+     "elapsed_ms": 3733773,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "slug": "pedro-guilherme",
+   "category": "rapidos",
+   "position": 27,
+   "status": "disqualified",
+   "kart_number": 141,
+   "laps": 47,
+   "total_time_ms": 3760756,
+   "best_lap_ms": 66976,
+   "penalty_ms": 0,
+   "penalty_points": 20,
+   "pole": false,
+   "fastest_lap": false,
+   "best_pit": false,
+   "expected_points": -20,
+   "sporting_note": "Bandeira preta: parada de box abaixo do mínimo de 5:00.000 (4:56.525) (Art. 13). Desclassificação da etapa e -20 pontos (Art. 22).",
+   "external_competitor_id": "1",
+   "pit_stops_ms": [
+    374242,
+    296525
+   ],
+   "lap_times": [
+    {
+     "number": 1,
+     "time_ms": 67752,
+     "elapsed_ms": 72857,
+     "valid": true
+    },
+    {
+     "number": 2,
+     "time_ms": 70394,
+     "elapsed_ms": 143532,
+     "valid": true
+    },
+    {
+     "number": 3,
+     "time_ms": 67838,
+     "elapsed_ms": 211103,
+     "valid": true
+    },
+    {
+     "number": 4,
+     "time_ms": 68063,
+     "elapsed_ms": 279162,
+     "valid": true
+    },
+    {
+     "number": 5,
+     "time_ms": 78431,
+     "elapsed_ms": 357579,
+     "valid": true
+    },
+    {
+     "number": 6,
+     "time_ms": 69214,
+     "elapsed_ms": 426798,
+     "valid": true
+    },
+    {
+     "number": 7,
+     "time_ms": 70929,
+     "elapsed_ms": 497717,
+     "valid": true
+    },
+    {
+     "number": 8,
+     "time_ms": 69290,
+     "elapsed_ms": 567022,
+     "valid": true
+    },
+    {
+     "number": 9,
+     "time_ms": 69281,
+     "elapsed_ms": 636301,
+     "valid": true
+    },
+    {
+     "number": 10,
+     "time_ms": 68318,
+     "elapsed_ms": 704620,
+     "valid": true
+    },
+    {
+     "number": 11,
+     "time_ms": 68486,
+     "elapsed_ms": 773099,
+     "valid": true
+    },
+    {
+     "number": 12,
+     "time_ms": 68876,
+     "elapsed_ms": 841978,
+     "valid": true
+    },
+    {
+     "number": 13,
+     "time_ms": 67883,
+     "elapsed_ms": 909859,
+     "valid": true
+    },
+    {
+     "number": 14,
+     "time_ms": 68549,
+     "elapsed_ms": 978396,
+     "valid": true
+    },
+    {
+     "number": 15,
+     "time_ms": 67931,
+     "elapsed_ms": 1046342,
+     "valid": true
+    },
+    {
+     "number": 16,
+     "time_ms": 67884,
+     "elapsed_ms": 1114221,
+     "valid": true
+    },
+    {
+     "number": 17,
+     "time_ms": 68008,
+     "elapsed_ms": 1182240,
+     "valid": true
+    },
+    {
+     "number": 18,
+     "time_ms": 68432,
+     "elapsed_ms": 1250659,
+     "valid": true
+    },
+    {
+     "number": 19,
+     "time_ms": 68463,
+     "elapsed_ms": 1319118,
+     "valid": true
+    },
+    {
+     "number": 20,
+     "time_ms": 68378,
+     "elapsed_ms": 1387497,
+     "valid": true
+    },
+    {
+     "number": 21,
+     "time_ms": 68484,
+     "elapsed_ms": 1455975,
+     "valid": true
+    },
+    {
+     "number": 22,
+     "time_ms": 68420,
+     "elapsed_ms": 1524401,
+     "valid": true
+    },
+    {
+     "number": 23,
+     "time_ms": 67976,
+     "elapsed_ms": 1592381,
+     "valid": true
+    },
+    {
+     "number": 24,
+     "time_ms": 67775,
+     "elapsed_ms": 1660161,
+     "valid": true
+    },
+    {
+     "number": 25,
+     "time_ms": 68675,
+     "elapsed_ms": 1728839,
+     "valid": true
+    },
+    {
+     "number": 26,
+     "time_ms": 374242,
+     "elapsed_ms": 2103077,
+     "valid": true
+    },
+    {
+     "number": 27,
+     "time_ms": 68976,
+     "elapsed_ms": 2172055,
+     "valid": true
+    },
+    {
+     "number": 28,
+     "time_ms": 67997,
+     "elapsed_ms": 2240053,
+     "valid": true
+    },
+    {
+     "number": 29,
+     "time_ms": 68032,
+     "elapsed_ms": 2308080,
+     "valid": true
+    },
+    {
+     "number": 30,
+     "time_ms": 68257,
+     "elapsed_ms": 2376339,
+     "valid": true
+    },
+    {
+     "number": 31,
+     "time_ms": 68144,
+     "elapsed_ms": 2444897,
+     "valid": true
+    },
+    {
+     "number": 32,
+     "time_ms": 68635,
+     "elapsed_ms": 2513117,
+     "valid": true
+    },
+    {
+     "number": 33,
+     "time_ms": 68258,
+     "elapsed_ms": 2581376,
+     "valid": true
+    },
+    {
+     "number": 34,
+     "time_ms": 68403,
+     "elapsed_ms": 2649774,
+     "valid": true
+    },
+    {
+     "number": 35,
+     "time_ms": 67930,
+     "elapsed_ms": 2717693,
+     "valid": true
+    },
+    {
+     "number": 36,
+     "time_ms": 68220,
+     "elapsed_ms": 2785919,
+     "valid": true
+    },
+    {
+     "number": 37,
+     "time_ms": 296525,
+     "elapsed_ms": 3082440,
+     "valid": true
+    },
+    {
+     "number": 38,
+     "time_ms": 71198,
+     "elapsed_ms": 3153658,
+     "valid": true
+    },
+    {
+     "number": 39,
+     "time_ms": 67942,
+     "elapsed_ms": 3221597,
+     "valid": true
+    },
+    {
+     "number": 40,
+     "time_ms": 67388,
+     "elapsed_ms": 3288976,
+     "valid": true
+    },
+    {
+     "number": 41,
+     "time_ms": 67264,
+     "elapsed_ms": 3356234,
+     "valid": true
+    },
+    {
+     "number": 42,
+     "time_ms": 67565,
+     "elapsed_ms": 3423827,
+     "valid": true
+    },
+    {
+     "number": 43,
+     "time_ms": 66976,
+     "elapsed_ms": 3490773,
+     "valid": true
+    },
+    {
+     "number": 44,
+     "time_ms": 67623,
+     "elapsed_ms": 3558412,
+     "valid": true
+    },
+    {
+     "number": 45,
+     "time_ms": 67451,
+     "elapsed_ms": 3625860,
+     "valid": true
+    },
+    {
+     "number": 46,
+     "time_ms": 67483,
+     "elapsed_ms": 3693337,
+     "valid": true
+    },
+    {
+     "number": 47,
+     "time_ms": 67406,
+     "elapsed_ms": 3760756,
+     "valid": true
+    }
+   ]
+  }
+ ]
+}

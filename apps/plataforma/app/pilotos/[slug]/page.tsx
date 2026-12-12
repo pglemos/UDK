@@ -224,7 +224,7 @@ export default async function DriverProfilePage({
                 {history.map((entry, index) => (
                   <Reveal key={entry.id} delay={index * 45}>
                     <article>
-                      <span>P{entry.position}</span>
+                      <span>{entry.status.toLowerCase() === "disqualified" ? "DSQ" : `P${entry.position}`}</span>
                       <div>
                         <h3>{localizeRaceText(entry.stageTitle) || "Sessão oficial"}</h3>
                         <p>

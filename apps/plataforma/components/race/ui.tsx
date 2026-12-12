@@ -81,6 +81,7 @@ const statusLabels: Record<string, string> = {
   rejected: "Rejeitado",
   nc: "Não classificado",
   not_classified: "Não classificado",
+  disqualified: "Desclassificado",
 };
 
 const formatLabels: Record<string, string> = {

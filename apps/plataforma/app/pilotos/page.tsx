@@ -106,6 +106,7 @@ export default async function DriversPage({
               <h2>Documentos oficiais</h2>
               <div className="tg-official-pdf-links" aria-label="PDFs oficiais por corrida">
                 {[
+                  { href: officialResultPdf.etapa5Endurance, label: "5ª etapa · Final Endurance" },
                   { href: officialResultPdf.etapa4Corrida1, label: "4ª etapa · Corrida 1" },
                   { href: officialResultPdf.etapa4Corrida2, label: "4ª etapa · Corrida 2" },
                   { href: officialResultPdf.etapa3Corrida1, label: "3ª etapa · Corrida 1" },
@@ -125,21 +126,21 @@ export default async function DriversPage({
                   href={officialResultPdf.endurance}
                   download
                 >
-                  Resultado Endurance <Download aria-hidden="true" />
+                  1ª etapa · Endurance <Download aria-hidden="true" />
                 </a>
                 <a
                   className="race-button race-button-outline is-light"
                   href={officialResultPdf.corrida1}
                   download
                 >
-                  Resultado Corrida 1 <Download aria-hidden="true" />
+                  2ª etapa · Corrida 1 <Download aria-hidden="true" />
                 </a>
                 <a
                   className="race-button race-button-outline is-light"
                   href={officialResultPdf.corrida2}
                   download
                 >
-                  Resultado Corrida 2 <Download aria-hidden="true" />
+                  2ª etapa · Corrida 2 <Download aria-hidden="true" />
                 </a>
               </div>
             </section>

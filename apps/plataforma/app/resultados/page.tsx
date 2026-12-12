@@ -46,8 +46,12 @@ type RaceBundle = {
   sporting: Map<string, SportingBreakdown>;
 };
 
+function isDisqualified(entry: PublicResultEntry): boolean {
+  return entry.status.toLowerCase() === "disqualified";
+}
+
 function isNotClassified(entry: PublicResultEntry): boolean {
-  return entry.status.toLowerCase() === "nc" || entry.position <= 0 || entry.position >= 999;
+  return isDisqualified(entry) || entry.status.toLowerCase() === "nc" || entry.position <= 0 || entry.position >= 999;
 }
 
 function categoryName(slug: string, fallback: string): string {
@@ -99,7 +103,7 @@ export default async function ResultsPage() {
     label: resultHeadingLabel(result),
     shortLabel:
       resultSessionLabel(result) === "Endurance"
-        ? "Endurance"
+        ? `${resultStageLabel(result).replace("ª etapa", "ª")} · Endurance`
         : `${resultStageLabel(result).replace("ª etapa", "ª")} · ${resultSessionLabel(result).replace("Corrida ", "C")}`,
     date: formatShortDateLabel(result.startsAt),
     pdfHref: officialResultPdfForResult(result.sessionName, result.title),
@@ -118,6 +122,7 @@ export default async function ResultsPage() {
         fastestLap: entry.fastestLap,
         penaltyPoints: sporting.get(entry.id)?.penaltyPoints ?? 0,
         notClassified: isNotClassified(entry),
+        disqualified: isDisqualified(entry),
       };
       cellsByDriver.set(entry.driverSlug, cells);
     }
@@ -147,7 +152,7 @@ export default async function ResultsPage() {
   const register: ReportRegisterRow[] = [...bundles].reverse().map(({ result, entries }) => {
     const winner = entries.find((entry) => entry.position === 1 && !isNotClassified(entry));
     const best = [...entries]
-      .filter((entry) => entry.bestLapMs)
+      .filter((entry) => entry.bestLapMs && !isDisqualified(entry))
       .sort((a, b) => (a.bestLapMs ?? Infinity) - (b.bestLapMs ?? Infinity))[0];
     return {
       id: result.id,
@@ -178,7 +183,7 @@ export default async function ResultsPage() {
       const notClassified = isNotClassified(entry);
       return {
         id: entry.id,
-        position: notClassified ? "NC" : String(entry.position).padStart(2, "0"),
+        position: isDisqualified(entry) ? "DSQ" : notClassified ? "NC" : String(entry.position).padStart(2, "0"),
         notClassified,
         driver: entry.driverName,
         slug: entry.driverSlug,
@@ -325,6 +330,10 @@ export default async function ResultsPage() {
                       A posição e os pontos de cada prova são os da classificação geral (Art. 18): 1º 50, 2º 45, 3º 42,
                       4º 40, 5º 38 e daí um ponto a menos por posição. Pole e melhor volta valem +1 (Art. 19); bandeira
                       preta e branca soma 5 s ao tempo e tira 10 pontos (Art. 22).
+                    </p>
+                    <p>
+                      Na Endurance: 1º 150, 2º 145, 3º 142, 4º 140, 5º 138 e daí um ponto a menos por posição até o 30º;
+                      a melhor parada de box vale +10. DSQ significa desclassificado: bandeira preta tira 20 pontos (Art. 22).
                     </p>
                     <p>
                       Melhor volta é o menor tempo de uma volta, não o tempo total da corrida. NC significa não

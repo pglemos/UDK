@@ -22,6 +22,7 @@ export type ReportCell = {
   fastestLap: boolean;
   penaltyPoints: number;
   notClassified: boolean;
+  disqualified?: boolean;
 };
 
 export type ReportRow = {
@@ -57,6 +58,7 @@ export function ResultsReportMatrixKey() {
         ["MV", "melhor volta +1"],
         ["-10", "preta e branca"],
         ["NC", "não classificado"],
+        ["-20", "preta (desclassificado)"],
         ["-", "não correu"],
       ].map(([mark, label]) => (
         <span key={mark}>
@@ -311,7 +313,7 @@ function cellMarks(cell: ReportCell): string[] {
 
 function cellDescription(cell: ReportCell | undefined, race: ReportRace): string {
   if (!cell) return `Não correu ${race.label} (${race.date})`;
-  const position = cell.notClassified ? "não classificado" : `${cell.position}º geral`;
+  const position = cell.disqualified ? "desclassificado" : cell.notClassified ? "não classificado" : `${cell.position}º geral`;
   const extras = [
     cell.pole ? "pole +1" : null,
     cell.fastestLap ? "melhor volta +1" : null,

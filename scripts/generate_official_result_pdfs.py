@@ -42,6 +42,12 @@ class ResultSpec:
 
 RESULTS = (
     ResultSpec(
+        "Resultado oficial - 5a etapa - Endurance - Geral",
+        "udk-2026-5a-etapa-endurance-geral.pdf",
+        "5a etapa - Final Endurance",
+        "endurance",
+    ),
+    ResultSpec(
         "Resultado oficial - 4a etapa - Corrida 1 - Geral",
         "udk-2026-4a-etapa-corrida-1-geral.pdf",
         "4a etapa - Corrida 1",
@@ -215,7 +221,7 @@ def build_table(entries: list[dict[str, object]], styles: dict[str, ParagraphSty
         position = int(number(entry.get("position"), 0))
         position_label = str(position) if position > 0 else "-"
         if status in {"nc", "dnf", "disqualified"}:
-            position_label = f"{position_label} / NC"
+            position_label = "DSQ" if status == "disqualified" else f"{position_label} / NC"
         rows.append(
             [
                 position_label,

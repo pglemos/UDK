@@ -25,6 +25,15 @@ describe("official result PDFs", () => {
     expect(officialResultPdfForResult("Super Pole", "3ª etapa")).toBeNull();
   });
 
+  it("separates the final Endurance from the first one", () => {
+    expect(
+      officialResultPdfForResult("Endurance 1h", "Resultado oficial - 5a etapa - Endurance - Geral"),
+    ).toBe(officialResultPdf.etapa5Endurance);
+    expect(
+      officialResultPdfForResult("Endurance 1h", "Resultado oficial - 1a etapa - Endurance - Geral"),
+    ).toBe(officialResultPdf.endurance);
+  });
+
   it("maps the fourth stage PDFs", () => {
     expect(
       officialResultPdfForResult(

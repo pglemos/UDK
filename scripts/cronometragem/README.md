@@ -6,6 +6,7 @@ Ferramentas que leem a cronometragem do Kartódromo de Betim (servidor ORBITS, v
 | --- | --- |
 | `soma-etapa.mjs` | Soma das 2 corridas de uma etapa, separada por categoria (Art. 18, 19 e 22). `--hoje` acha as sessões "ULTRAS DO KART I/II" do dia. |
 | `acha-bateria.mjs` | Acha a tomada e a corrida da bateria 2 pelo conteúdo das sessões (não pelo nome). |
+| `publica-endurance-final.py` | Gera o JSON e a migração da Final Endurance (5ª etapa) a partir dos arquivos da sessão: paradas, bônus, punições e volta a volta. |
 | `passagens-decoder.mjs` | Relatório de todas as passagens brutas do decoder a partir de um horário (HTML → PDF). |
 | `recalculo-decoder.mjs` | Recalcula tomada e corrida só com as passagens brutas do decoder. |
 

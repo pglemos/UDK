@@ -403,6 +403,7 @@ export default async function StandingsPage({
                 aria-label="PDFs oficiais por corrida"
               >
                 {[
+                  { href: officialResultPdf.etapa5Endurance, label: "5ª etapa · Final Endurance" },
                   { href: officialResultPdf.etapa4Corrida1, label: "4ª etapa · Corrida 1" },
                   { href: officialResultPdf.etapa4Corrida2, label: "4ª etapa · Corrida 2" },
                   { href: officialResultPdf.etapa3Corrida1, label: "3ª etapa · Corrida 1" },
@@ -423,36 +424,36 @@ export default async function StandingsPage({
                 ))}
                 <a
                   className="race-button race-button-outline is-light tg-pdf-link"
-                  aria-label="Endurance · PDF oficial (baixar)"
+                  aria-label="1ª etapa · Endurance · PDF oficial (baixar)"
                   href={officialResultPdf.endurance}
                   download
                 >
                   <span>
-                    <strong>Endurance</strong>
+                    <strong>1ª etapa · Endurance</strong>
                     <small>PDF oficial</small>
                   </span>
                   <Download aria-hidden="true" />
                 </a>
                 <a
                   className="race-button race-button-outline is-light tg-pdf-link"
-                  aria-label="Corrida 1 · PDF oficial (baixar)"
+                  aria-label="2ª etapa · Corrida 1 · PDF oficial (baixar)"
                   href={officialResultPdf.corrida1}
                   download
                 >
                   <span>
-                    <strong>Corrida 1</strong>
+                    <strong>2ª etapa · Corrida 1</strong>
                     <small>PDF oficial</small>
                   </span>
                   <Download aria-hidden="true" />
                 </a>
                 <a
                   className="race-button race-button-outline is-light tg-pdf-link"
-                  aria-label="Corrida 2 · PDF oficial (baixar)"
+                  aria-label="2ª etapa · Corrida 2 · PDF oficial (baixar)"
                   href={officialResultPdf.corrida2}
                   download
                 >
                   <span>
-                    <strong>Corrida 2</strong>
+                    <strong>2ª etapa · Corrida 2</strong>
                     <small>PDF oficial</small>
                   </span>
                   <Download aria-hidden="true" />

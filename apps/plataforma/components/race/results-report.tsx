@@ -247,7 +247,7 @@ export function ResultsReportRace({
         <div className="udkr-race-tools">
           <p>
             Posição e pontos pela classificação geral da prova (Art. 18). Melhor volta = menor tempo de uma
-            volta · ajustes = bônus e punições · NC = não classificado.
+            volta · ajustes = bônus e punições · NC = não classificado · DSQ = desclassificado.
             {race.statusNote ? ` ${race.statusNote}` : ""}
           </p>
           {race.pdfHref ? (

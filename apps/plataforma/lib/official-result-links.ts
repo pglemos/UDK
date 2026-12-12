@@ -1,4 +1,5 @@
 export const officialResultPdf = {
+  etapa5Endurance: "/resultados/udk-2026-5a-etapa-endurance-geral.pdf",
   endurance: "/resultados/udk-2026-1a-etapa-endurance-geral.pdf",
   corrida1: "/resultados/udk-2026-2a-etapa-corrida-1-geral.pdf",
   corrida2: "/resultados/udk-2026-2a-etapa-corrida-2-geral.pdf",
@@ -12,7 +13,8 @@ export type OfficialResultKey = keyof typeof officialResultPdf;
 
 export function officialResultPdfForResult(sessionName: string, title = ""): string | null {
   const source = `${sessionName} ${title}`.toLocaleLowerCase("pt-BR");
-  if (source.includes("endurance")) return officialResultPdf.endurance;
+  if (source.includes("endurance"))
+    return /5[ªa]?\s*etapa/.test(source) ? officialResultPdf.etapa5Endurance : officialResultPdf.endurance;
   if (/4[ªa]?\s*etapa/.test(source)) {
     if (source.includes("corrida 1")) return officialResultPdf.etapa4Corrida1;
     if (source.includes("corrida 2")) return officialResultPdf.etapa4Corrida2;

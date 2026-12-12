@@ -95,6 +95,7 @@ export async function loadRaceReport(client: SupabaseClient, resultId: string): 
       .eq("result_id", resultId)
       .is("deleted_at", null)
       .order("lap_number")
+      .order("id") // desempate: sem ele a paginação repete e perde voltas em provas com mais de 1000
       .range(offset, offset + 999);
     if (lapsError) throw lapsError;
     for (const lap of laps ?? []) {
@@ -188,6 +189,10 @@ function headerHtml(report: RaceReport, kind: "RESULTADO OFICIAL" | "VOLTA A VOL
   <div class="rule"><span class="pill">Classificação por <b>${criterion}</b></span><div class="issued">Emitido em ${esc(new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }))}</div></div></header>`;
 }
 
+function positionLabel(entry: RaceReport["entries"][number]): string {
+  return entry.status === "disqualified" ? "DC" : String(entry.position);
+}
+
 function bestOf(laps: Lap[]): { ms: number; n: number } | null {
   const valid = laps.filter((lap) => lap.valid && lap.ms > 0);
   if (!valid.length) return null;
@@ -218,7 +223,7 @@ export function resultHtml(report: RaceReport, logoUrl: string): string {
       const prevDown = prev ? prev.lapCount - entry.lapCount : 0;
       const difPrev = index === 0 ? "–" : prevDown > 0 ? `+${prevDown} volta${prevDown > 1 ? "s" : ""}` : entry.totalMs && prev?.totalMs ? gap(entry.totalMs - prev.totalMs) : "–";
       const marks = [entry.pole ? "pole" : "", entry.fastest ? "MV" : "", entry.penaltyMs ? `+${entry.penaltyMs / 1000}s` : "", entry.penaltyPoints ? `−${entry.penaltyPoints}` : ""].filter(Boolean).join(" ");
-      return `<tr><td class="pos">${entry.position}</td><td><span class="kart">${esc(entry.kart ?? "–")}</span></td><td class="name">${esc(entry.name)}<div class="cat">${esc(entry.category)}</div></td>
+      return `<tr><td class="pos">${positionLabel(entry)}</td><td><span class="kart">${esc(entry.kart ?? "–")}</span></td><td class="name">${esc(entry.name)}<div class="cat">${esc(entry.category)}</div></td>
         <td class="r">${entry.lapCount}</td><td class="r">${lapTime(entry.totalMs)}</td><td class="r">${difLeader}</td><td class="r">${difPrev}</td>
         <td class="r">${bestCell}</td><td class="r">${best?.n ?? "–"}</td><td class="r">${esc(marks || "–")}</td><td class="r"><b>${entry.points}</b></td></tr>`;
     })
@@ -261,7 +266,7 @@ export function lapsHtml(report: RaceReport, logoUrl: string, onlyEntryId?: stri
             <td class="r">${own && lap.valid ? gap(lap.ms - own.ms) : "–"}</td><td class="r">${catBest && lap.valid ? gap(lap.ms - catBest) : "–"}</td><td class="r">${lapTime(lap.elapsed)}</td><td>${lap.valid ? "–" : "anulada"}</td></tr>`;
         })
         .join("");
-      return `<section class="comp"><div class="comp-head">Competidor: <b>${esc(entry.name)}</b> &nbsp;|&nbsp; Kart: <b>#${esc(entry.kart ?? "–")}</b> &nbsp;|&nbsp; Categoria: <b>${esc(entry.category.toUpperCase())}</b> &nbsp;|&nbsp; Posição: <b>${entry.position}º</b></div>
+      return `<section class="comp"><div class="comp-head">Competidor: <b>${esc(entry.name)}</b> &nbsp;|&nbsp; Kart: <b>#${esc(entry.kart ?? "–")}</b> &nbsp;|&nbsp; Categoria: <b>${esc(entry.category.toUpperCase())}</b> &nbsp;|&nbsp; Posição: <b>${entry.status === "disqualified" ? "DC" : `${entry.position}º`}</b></div>
         <table><thead><tr><th class="c">#</th><th class="c">VLT</th><th class="r">TV</th><th class="r">DMV</th><th class="r">DLCAT</th><th class="r">TT</th><th>Penalidades</th></tr></thead>
         <tbody>${rows || '<tr><td colspan="7">Nenhuma volta registrada.</td></tr>'}</tbody></table></section>`;
     })
