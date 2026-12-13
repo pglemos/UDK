@@ -11,12 +11,17 @@ INK, NAVY, NAVY_2, CYAN, CYAN_DEEP = "#14242d", "#081116", "#152731", "#28cce5",
 MUTED, LINE, PAPER = "#526772", "#d6e0e5", "#f0f5f7"
 FONT = "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
-def layout(*, preheader, eyebrow, title, intro, cta, steps, note, hero="udk-hero.jpg"):
+def layout(*, preheader, eyebrow, title, intro, cta, steps, note, hero="udk-hero.jpg", link="{{ .ConfirmationURL }}", code=None):
     steps_html = "".join(
         f'''<tr><td valign="top" width="36" style="padding:0 0 14px 0;">
 <div style="width:28px;height:28px;border-radius:50%;background:{CYAN};color:{NAVY};font:700 14px/28px {FONT};text-align:center;">{i}</div></td>
 <td valign="top" style="padding:3px 0 14px 12px;font:400 15px/1.5 {FONT};color:{INK};">{s}</td></tr>'''
         for i, s in enumerate(steps, 1))
+    code_html = "" if code is None else f'''
+<tr><td class="px" style="padding:18px 40px 4px 40px;">
+<p style="margin:0 0 8px;font:700 15px/1.3 {FONT};color:{INK};">Ou digite este código no site</p>
+<div style="display:inline-block;padding:14px 22px;border:1px dashed {CYAN_DEEP};border-radius:6px;font:800 30px/1 {FONT};letter-spacing:.18em;color:{INK};">{code}</div>
+</td></tr>'''
     return f'''<!doctype html>
 <html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -61,9 +66,9 @@ a{{color:{CYAN_DEEP}}}
 <tr><td class="px btn" style="padding:22px 40px 8px 40px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td style="border-radius:6px;background:{CYAN};">
-<a href="{{{{ .ConfirmationURL }}}}" style="display:inline-block;padding:16px 30px;font:700 16px/1 {FONT};color:{NAVY};text-decoration:none;border-radius:6px;">{cta} &rarr;</a>
+<a href="{link}" style="display:inline-block;padding:16px 30px;font:700 16px/1 {FONT};color:{NAVY};text-decoration:none;border-radius:6px;">{cta} &rarr;</a>
 </td></tr></table>
-</td></tr>
+</td></tr>{code_html}
 
 <!-- passo a passo -->
 <tr><td class="px" style="padding:26px 40px 6px 40px;">
@@ -76,7 +81,7 @@ a{{color:{CYAN_DEEP}}}
 <div style="border-top:1px solid {LINE};padding-top:18px;font:400 13px/1.55 {FONT};color:{MUTED};">
 {note}<br><br>
 Se o botão não abrir, copie e cole este endereço no navegador:<br>
-<a href="{{{{ .ConfirmationURL }}}}" style="color:{CYAN_DEEP};word-break:break-all;">{{{{ .ConfirmationURL }}}}</a>
+<a href="{link}" style="color:{CYAN_DEEP};word-break:break-all;">{link}</a>
 </div>
 </td></tr>
 
@@ -119,8 +124,10 @@ templates = {
     title="Vamos criar uma nova senha",
     intro=f"<p style=\"margin:0 0 12px;\">{GREETING}</p><p style=\"margin:0;\">Recebemos um pedido para redefinir a senha da conta <b>{{{{ .Email }}}}</b> no site do Ultras do Kart. Use o botão abaixo para escolher uma nova senha.</p>",
     cta="Criar nova senha",
-    steps=["Clique em <b>Criar nova senha</b>.", "Digite a nova senha duas vezes e salve.", "Entre de novo no site com a senha nova."],
-    note="Se não foi você que pediu, ignore este e-mail: sua senha atual continua valendo. O link vale por tempo limitado e funciona uma única vez."),
+    steps=["Toque em <b>Criar nova senha</b>, ou digite o código na tela do site que você deixou aberta.", "Digite a nova senha duas vezes e salve.", "Pronto: você já entra na sua conta."],
+    note="Se não foi você que pediu, ignore este e-mail: sua senha atual continua valendo. O botão e o código valem por 1 hora e só podem ser usados uma vez.",
+    link="{{ .SiteURL }}/nova-senha?token_hash={{ .TokenHash }}",
+    code="{{ .Token }}"),
   "confirmation": dict(
     subject="Confirme seu e-mail no Ultras do Kart",
     preheader="Falta só confirmar o e-mail para ativar seu cadastro no UDK.",

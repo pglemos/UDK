@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import {
   authErrorMessage,
   confirmationSentMessage,
@@ -9,6 +9,7 @@ import {
   isEmailNotConfirmed,
 } from "../lib/auth-messages";
 import { passwordRecoveryRedirect, safeNextPath, type AuthMode } from "../lib/auth-mode";
+import { isExpiredLinkHash, recoveryTokenFromSearch, setNewPassword } from "../lib/password-recovery";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { AuthCard, type AuthFieldName, type AuthValues } from "./auth/auth-card";
 import { AuthStage } from "./auth/auth-stage";
@@ -47,6 +48,14 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
   const [notice, setNotice] = useState("");
   /** E-mail esperando confirmação: mostra o botão de reenviar. */
   const [unconfirmedEmail, setUnconfirmedEmail] = useState("");
+  /** Oferece criar senha nova quando o login falha ou a conta já existe. */
+  const [offerReset, setOfferReset] = useState(false);
+  const [code, setCode] = useState("");
+  /** Troca de senha pelo código do e-mail (mostra e-mail e código). */
+  const [codeFlow, setCodeFlow] = useState(false);
+  const tokenHash = useRef<string | null>(null);
+  const invite = useRef(false);
+  const verifying = useRef(false);
 
   const setters: Record<AuthFieldName, (value: string) => void> = {
     fullName: setFullName,
@@ -54,8 +63,9 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     email: setEmail,
     password: setPassword,
     passwordConfirmation: setPasswordConfirmation,
+    code: setCode,
   };
-  const values: AuthValues = { fullName, sportName, email, password, passwordConfirmation };
+  const values: AuthValues = { fullName, sportName, email, password, passwordConfirmation, code };
 
   useEffect(() => {
     const client = supabase();
@@ -65,7 +75,20 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     const hash = window.location.hash;
     const invited = hash.includes("type=invite");
     const recoveryRequested = initialMode === "recovery" || hash.includes("type=recovery") || invited;
-    if (invited) setNotice("Convite confirmado. Crie sua senha para entrar no painel do UDK.");
+    if (invited) {
+      invite.current = true;
+      setNotice("Convite confirmado. Crie sua senha para entrar no painel do UDK.");
+    }
+
+    const fromEmail = initialMode === "recovery" ? recoveryTokenFromSearch(window.location.search) : null;
+    if (fromEmail) {
+      tokenHash.current = fromEmail;
+      setNotice("Digite a nova senha duas vezes e salve.");
+    }
+    if (initialMode === "recovery" && isExpiredLinkHash(hash)) {
+      setMode("reset");
+      setError("Esse link já foi usado ou venceu. Informe seu e-mail para receber outro.");
+    }
 
     if (new URLSearchParams(window.location.search).get("senha") === "alterada") {
       setNotice("Senha alterada. Entre novamente com a nova senha.");
@@ -77,15 +100,23 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         setMode("recovery");
         return;
       }
-      if (!data.session && recoveryRequested && initialMode === "recovery" && !hash.includes("access_token")) {
+      if (
+        !data.session &&
+        recoveryRequested &&
+        initialMode === "recovery" &&
+        !fromEmail &&
+        !hash.includes("access_token") &&
+        !isExpiredLinkHash(hash)
+      ) {
         setNotice("Abra esta página pelo link do e-mail (convite ou nova senha) para criar sua senha.");
       }
-      if (data.session) router.replace(nextPath());
+      if (data.session && !fromEmail) router.replace(nextPath());
     });
 
     const { data: subscription } = client.auth.onAuthStateChange((event) => {
       if (!active) return;
-      if (event === "PASSWORD_RECOVERY") {
+      // Durante o envio do formulário quem conduz é o submit; navegar aqui perderia o estado.
+      if (event === "PASSWORD_RECOVERY" && !verifying.current) {
         setMode("recovery");
         setError("");
         setNotice("Link validado. Defina uma nova senha para concluir a recuperação.");
@@ -122,6 +153,15 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     setDone(false);
     setShakeFields([]);
     setUnconfirmedEmail("");
+    setOfferReset(false);
+    setCode("");
+    setCodeFlow(false);
+    tokenHash.current = null;
+  }
+
+  function openCodeForm() {
+    changeMode("recovery");
+    setCodeFlow(true);
   }
 
   async function resendConfirmation() {
@@ -143,6 +183,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
     setError("");
     setNotice("");
     setDone(false);
+    setOfferReset(false);
 
     const client = supabase();
     if (!client) {
@@ -159,14 +200,36 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
           return;
         }
 
-        const { error: updateError } = await client.auth.updateUser({ password });
-        if (updateError) {
-          fail(authErrorMessage(updateError), ["password"]);
+        const proof = tokenHash.current
+          ? { tokenHash: tokenHash.current }
+          : codeFlow
+            ? { email, code }
+            : null;
+        verifying.current = true;
+        const result = await setNewPassword(client.auth, password, proof);
+
+        if (result.ok) {
+          router.replace(invite.current ? "/painel" : nextPath("/inscricao"));
           return;
         }
-
-        await client.auth.signOut();
-        router.replace("/login?senha=alterada");
+        if (result.stage === "proof") {
+          if (codeFlow) {
+            fail("Código errado ou vencido. Confira o último e-mail que chegou ou peça outro.", ["code"]);
+          } else {
+            changeMode("reset");
+            setError("Esse link já foi usado ou venceu. Informe seu e-mail para receber outro.");
+          }
+          return;
+        }
+        // A prova já foi aceita: daqui em diante só falta uma senha que o banco aceite.
+        tokenHash.current = null;
+        setCodeFlow(false);
+        if (/session/i.test(result.error.message)) {
+          changeMode("reset");
+          setError("Peça um novo código para criar a senha.");
+          return;
+        }
+        fail(authErrorMessage(result.error), ["password"]);
         return;
       }
 
@@ -177,8 +240,8 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         });
         if (resetError) fail(authErrorMessage(resetError), ["email"]);
         else {
-          setDone(true);
-          setNotice("Se esse e-mail tiver conta, o link chega em instantes. Olhe também a caixa de Spam.");
+          openCodeForm();
+          setNotice(`Se ${email} tiver conta, o código chega em instantes (olhe também o Spam). Digite o código e a senha nova.`);
         }
         return;
       }
@@ -196,11 +259,15 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
           },
         });
 
-        if (signupError) fail(authErrorMessage(signupError), signupErrorFields(signupError.message));
+        if (signupError) {
+          setOfferReset(authErrorMessage(signupError) === EXISTING_ACCOUNT_MESSAGE);
+          fail(authErrorMessage(signupError), signupErrorFields(signupError.message));
+        }
         else if (data.session) router.replace(nextPath("/inscricao"));
         else if (data.user?.identities?.length === 0) {
           // O Supabase finge sucesso quando o e-mail já tem conta confirmada.
           setMode("signin");
+          setOfferReset(true);
           fail(EXISTING_ACCOUNT_MESSAGE, ["email"]);
         } else {
           setDone(true);
@@ -214,9 +281,11 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
       const { error: signinError } = await client.auth.signInWithPassword({ email, password });
       if (signinError) {
         setUnconfirmedEmail(isEmailNotConfirmed(signinError) ? email : "");
+        setOfferReset(!isEmailNotConfirmed(signinError));
         fail(authErrorMessage(signinError), ["email", "password"]);
       } else router.replace(nextPath());
     } finally {
+      verifying.current = false;
       setLoading(false);
     }
   }
@@ -236,7 +305,7 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
       : mode === "signup"
         ? "Criar conta"
         : mode === "reset"
-          ? "Enviar link"
+          ? "Enviar código"
           : "Salvar nova senha";
   const description =
     mode === "signin"
@@ -244,8 +313,10 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
       : mode === "signup"
         ? "Crie sua conta para se inscrever no campeonato."
         : mode === "reset"
-          ? "Enviaremos um link seguro para o e-mail cadastrado."
-          : "Defina uma nova senha com pelo menos oito caracteres.";
+          ? "Enviaremos um código para o e-mail cadastrado."
+          : codeFlow
+            ? "Digite o código que chegou no seu e-mail e a nova senha."
+            : "Defina uma nova senha com pelo menos oito caracteres.";
 
   return (
     <main className="udk-auth">
@@ -268,6 +339,9 @@ export function AuthScreen({ initialMode }: { initialMode: AuthMode }) {
         onModeChange={changeMode}
         onSubmit={submit}
         onResend={unconfirmedEmail ? () => void resendConfirmation() : undefined}
+        onForgot={offerReset ? () => changeMode("reset") : undefined}
+        onHaveCode={mode === "reset" ? openCodeForm : undefined}
+        codeFlow={codeFlow}
       />
     </main>
   );

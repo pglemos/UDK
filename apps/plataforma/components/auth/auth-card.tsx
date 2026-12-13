@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, CheckCircle2, CircleAlert, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { ArrowLeft, CheckCircle2, CircleAlert, Eye, EyeOff, KeyRound, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import type { AuthMode } from "../../lib/auth-mode";
 import { useSpringRig } from "../registration/use-spring-tilt";
@@ -8,7 +8,7 @@ import { AuthField, StrengthMeter } from "./auth-fields";
 import { AuthSubmit } from "./auth-submit";
 import { useMediaQuery, useReducedMotion } from "./use-reduced-motion";
 
-export type AuthFieldName = "fullName" | "sportName" | "email" | "password" | "passwordConfirmation";
+export type AuthFieldName = "fullName" | "sportName" | "email" | "password" | "passwordConfirmation" | "code";
 export type AuthValues = Record<AuthFieldName, string>;
 
 type AuthCardProps = {
@@ -30,6 +30,11 @@ type AuthCardProps = {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   /** Presente quando há um e-mail esperando confirmação. */
   onResend?: (() => void) | undefined;
+  /** Presente quando vale oferecer a criação de uma senha nova. */
+  onForgot?: (() => void) | undefined;
+  onHaveCode?: (() => void) | undefined;
+  /** Troca de senha pelo código: pede e-mail e código além da senha. */
+  codeFlow?: boolean;
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -75,6 +80,9 @@ export function AuthCard({
   onModeChange,
   onSubmit,
   onResend,
+  onForgot,
+  onHaveCode,
+  codeFlow = false,
 }: AuthCardProps) {
   const reduced = useReducedMotion();
   // Celular e toque: sem inclinação nem balanço, o cartão fica reto no fluxo.
@@ -96,7 +104,8 @@ export function AuthCard({
     setCapsLock(event.getModifierState("CapsLock"));
 
   const showsSignupFields = mode === "signup";
-  const showsEmail = mode !== "recovery";
+  const showsCode = mode === "recovery" && codeFlow;
+  const showsEmail = mode !== "recovery" || codeFlow;
   const showsPassword = mode !== "reset";
   const showsConfirmation = mode === "recovery";
   const showsStrength = mode === "signup" || mode === "recovery";
@@ -171,6 +180,11 @@ export function AuthCard({
                 Reenviar e-mail de confirmação
               </button>
             ) : null}
+            {onForgot ? (
+              <button type="button" className="udk-auth-link udk-auth-resend" onClick={onForgot}>
+                Criar uma nova senha
+              </button>
+            ) : null}
 
             <div className="udk-auth-fields">
               {showsSignupFields ? (
@@ -207,6 +221,20 @@ export function AuthCard({
                   required
                   valid={EMAIL_PATTERN.test(values.email)}
                   shake={shakeFields.includes("email")}
+                />
+              ) : null}
+
+              {showsCode ? (
+                <AuthField
+                  label="Código do e-mail"
+                  icon={<KeyRound />}
+                  value={values.code}
+                  onChange={(value) => onFieldChange("code", value)}
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  required
+                  valid={values.code.replace(/\D/g, "").length >= 6}
+                  shake={shakeFields.includes("code")}
                 />
               ) : null}
 
@@ -272,6 +300,11 @@ export function AuthCard({
               {mode === "signin" ? (
                 <button type="button" className="udk-auth-link" onClick={() => onModeChange("reset")}>
                   Esqueci a senha
+                </button>
+              ) : null}
+              {onHaveCode ? (
+                <button type="button" className="udk-auth-link" onClick={onHaveCode}>
+                  Já tenho o código
                 </button>
               ) : null}
               {mode === "reset" || mode === "recovery" ? (

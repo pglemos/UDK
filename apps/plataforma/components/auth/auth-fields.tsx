@@ -10,6 +10,7 @@ type AuthFieldProps = {
   value: string;
   onChange: (value: string) => void;
   autoComplete: string;
+  inputMode?: "numeric";
   type?: "text" | "email" | "password";
   required?: boolean;
   minLength?: number;
@@ -26,6 +27,7 @@ export function AuthField({
   value,
   onChange,
   autoComplete,
+  inputMode,
   type = "text",
   required,
   minLength,
@@ -50,6 +52,7 @@ export function AuthField({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           autoComplete={autoComplete}
+          inputMode={inputMode}
           required={required}
           minLength={minLength}
           onKeyDown={onKeyState}
