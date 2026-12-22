@@ -24,6 +24,65 @@ export const finalGallery = {
     photo("2026-final/07", 1333, 2000, "Karts 144 e 129 contornam a curva"),
     photo("2026-final/14", 1333, 2000, "Kart 124 diante do painel de tempos"),
     photo("2026-final/05", 1333, 2000, "Karts 104 e 132 passam em frente ao prédio do kartódromo"),
+    photo("2026-final-extra/4826", 1066, 1600, "Piloto do kart 114 na pista"),
+    photo("2026-final-extra/4830", 1066, 1600, "Piloto do kart 115 na pista"),
+    photo("2026-final-extra/4842", 1066, 1600, "Piloto do kart 127 na pista"),
+    photo("2026-final-extra/4846", 1066, 1600, "Piloto do kart 122 na pista"),
+    photo("2026-final-extra/4858", 1066, 1600, "Piloto do kart 140 na pista"),
+    photo("2026-final-extra/4867", 1066, 1600, "Piloto do kart 108 na pista"),
+    photo("2026-final-extra/4872", 1066, 1600, "Pilotos se preparam antes da largada"),
+    photo("2026-final-extra/4876", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/4880", 1066, 1600, "Pilotos se preparam antes da largada"),
+    photo("2026-final-extra/4884", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/4888", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/4892", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/4896", 1066, 1600, "Pilotos se preparam antes da largada"),
+    photo("2026-final-extra/4908", 1066, 1600, "Pilotos se preparam antes da largada"),
+    photo("2026-final-extra/4914", 1066, 1600, "Karts alinhados para a largada"),
+    photo("2026-final-extra/4918", 1066, 1600, "Karts alinhados para a largada"),
+    photo("2026-final-extra/4930", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/4950", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/4954", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/4966", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/4986", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5008", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5061", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5089", 1066, 1600, "Piloto do kart 150 na pista"),
+    photo("2026-final-extra/5101", 1066, 1600, "Piloto do kart 128 na pista"),
+    photo("2026-final-extra/5105", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5113", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5125", 1066, 1600, "Piloto do kart 112 na pista"),
+    photo("2026-final-extra/5129", 1066, 1600, "Piloto do kart 116 na pista"),
+    photo("2026-final-extra/5171", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5191", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5235", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5259", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5263", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5279", 1066, 1600, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5283", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5315", 1066, 1600, "Karts contornam a curva no Kartódromo de Betim"),
+    photo("2026-final-extra/5326", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5338", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5346", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5354", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5366", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5391", 1066, 1600, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5400", 1066, 1600, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5410", 1066, 1600, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5423", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/5428", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/5432", 1066, 1600, "Piloto concentrado antes de entrar na pista"),
+    photo("2026-final-extra/5474", 1600, 1066, "Piloto do kart 105 na pista"),
+    photo("2026-final-extra/5478", 1600, 1066, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5486", 1600, 1066, "Piloto do kart 115 na pista"),
+    photo("2026-final-extra/5490", 1600, 1066, "Pelotão disputa posição na pista"),
+    photo("2026-final-extra/5526", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5530", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5547", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5552", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5587", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5591", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
+    photo("2026-final-extra/5595", 1600, 1066, "Kart em velocidade, com o fundo borrado pelo movimento"),
   ],
 };
 
@@ -81,7 +140,20 @@ export const secondStageGallery = {
   ],
 };
 
-export const galleries = [finalGallery, secondStageGallery];
+export const championsGallery = {
+  slug: "campeoes",
+  title: "Campeões de 2026",
+  date: "2026-12-12",
+  dateLabel: "12 de dezembro de 2026",
+  photos: [
+    photo("2026-campeoes/podio-insanos", 1500, 2000, "Pódio da categoria Insanos, com o troféu de campeão no lugar mais alto"),
+    photo("2026-campeoes/andre-felisberto", 1500, 2000, "André Felisberto com o troféu de campeão da categoria Insanos"),
+    photo("2026-campeoes/arthur-1", 1500, 2000, "Arthur com o troféu de campeão da categoria Rápidos"),
+    photo("2026-campeoes/arthur-2", 1500, 2000, "Arthur sorri sentado no pódio com o troféu"),
+  ],
+};
+
+export const galleries = [championsGallery, finalGallery, secondStageGallery];
 
 function video(id: string, title: string) {
   const base = `/media/official/galeria/videos/${id}`;
@@ -89,6 +161,10 @@ function video(id: string, title: string) {
 }
 
 export const galleryVideos = [
+  video("final-endurance", "Final Endurance: os melhores momentos"),
+  video("premiacao", "A premiação da final"),
+  video("entrevista-campeoes", "Entrevista com os campeões"),
+  video("depoimento-andre", "André Felisberto, campeão da Insanos"),
   video("resumo", "Resumo da corrida"),
   video("corrida-noturna", "Corrida noturna de 8 de setembro"),
   video("etapa-resultado", "Etapa e os cinco primeiros"),
