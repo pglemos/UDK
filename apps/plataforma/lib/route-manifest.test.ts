@@ -11,6 +11,7 @@ describe("single application route manifest", () => {
       "/pilotos",
       "/pilotos/[slug]",
       "/regulamento",
+      "/fotos",
       "/noticias",
       "/patrocinadores",
       "/inscricao",

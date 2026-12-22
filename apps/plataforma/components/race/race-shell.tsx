@@ -8,6 +8,7 @@ const footerNavigation = [
   ["/classificacao", "Classificação"],
   ["/resultados", "Resultados"],
   ["/pilotos", "Pilotos"],
+  ["/fotos", "Fotos"],
   ["/noticias", "Notícias"],
   ["/regulamento", "Regulamento"],
 ] as const;
@@ -30,7 +31,7 @@ export function RaceShell({
         {showFooterCallout ? (
           <div className="cinema-footer-callout">
             <div className="race-container">
-              <h2>Inscrições 2026</h2>
+              <h2>Inscrições 2027</h2>
               <Link className="race-button race-button-primary" href="/inscricao">
                 Inscreva-se <ArrowUpRight aria-hidden="true" />
               </Link>

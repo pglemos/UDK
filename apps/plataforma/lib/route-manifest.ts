@@ -6,6 +6,7 @@ export const PUBLIC_ROUTES = [
   "/pilotos",
   "/pilotos/[slug]",
   "/regulamento",
+  "/fotos",
   "/noticias",
   "/patrocinadores",
   "/inscricao",

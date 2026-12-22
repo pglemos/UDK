@@ -6,6 +6,7 @@ import { HomeRaceOpening } from "../components/race/home-race-opening";
 import { EditorialEmpty, EditorialHeading } from "../components/race/editorial-primitives";
 import { RaceShell } from "../components/race/race-shell";
 import { getPublicContentBundle } from "../lib/public-content";
+import { finalGallery } from "../lib/gallery";
 import { fallbackFederations } from "../lib/public-content-fallbacks";
 import { getNextUpcomingStage, getPublicData, getStageAction } from "../lib/public-data";
 import { newsVisual } from "../lib/visual-assets";
@@ -51,7 +52,7 @@ export default async function HomePage() {
                   <span>ULTRAS</span>
                   <span>DO KART</span>
                 </h1>
-                <p>Campeonato 2026 no Kartódromo de Betim.</p>
+                <p>Inscrições 2027 abertas. Kartódromo de Betim.</p>
                 <div className="udk-home-actions">
                   <Link href="/inscricao" className="race-button race-button-primary">
                     Inscreva-se <ArrowRight aria-hidden="true" />
@@ -61,7 +62,7 @@ export default async function HomePage() {
                   </Link>
                 </div>
                 <div className="udk-home-location">
-                  <span>Temporada 2026</span>
+                  <span>Temporada 2027</span>
                   <span>Betim, MG</span>
                 </div>
               </div>
@@ -105,12 +106,45 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <section className="udk-home-photos" aria-labelledby="fotos-da-final">
+          <div className="race-container">
+            <header>
+              <div>
+                <h2 id="fotos-da-final">{finalGallery.title}</h2>
+                <p>
+                  Última etapa de 2026, em{" "}
+                  <time dateTime={finalGallery.date}>{finalGallery.dateLabel}</time>.
+                </p>
+              </div>
+              <Link href="/fotos" className="race-button race-button-primary">
+                Ver as {finalGallery.photos.length} fotos <ArrowRight aria-hidden="true" />
+              </Link>
+            </header>
+            <div className="udk-home-photos-strip">
+              {finalGallery.photos.slice(0, 3).map((photo) => (
+                <Link href="/fotos" key={photo.src}>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes={
+                      photo.width > photo.height
+                        ? "(max-width: 760px) 100vw, 56vw"
+                        : "(max-width: 760px) 50vw, 24vw"
+                    }
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="udk-season-board" aria-label="Resumo da temporada">
           <div className="race-container udk-season-board-grid">
             <section className="cinema-ranking">
               <EditorialHeading
                 index=""
-                title="Classificação"
+                title="Classificação 2026"
                 action={{ href: "/classificacao", label: "Ver completa" }}
               />
               {topDrivers.length ? (

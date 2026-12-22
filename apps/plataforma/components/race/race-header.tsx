@@ -13,6 +13,7 @@ const navigation = [
   { href: "/classificacao", label: "Classificação", index: "02" },
   { href: "/resultados", label: "Resultados", index: "03" },
   { href: "/pilotos", label: "Pilotos", index: "04" },
+  { href: "/fotos", label: "Fotos", index: "05" },
   { href: "/noticias", label: "Notícias", index: "05" },
   { href: "/regulamento", label: "Regulamento", index: "06" },
   { href: "/patrocinadores", label: "Patrocinadores", index: "07" },
@@ -172,7 +173,7 @@ export function RaceHeader() {
         </Link>
 
         <nav className="race-nav" aria-label="Navegação principal">
-          {navigation.slice(0, 5).map(({ href, label }) => (
+          {navigation.slice(0, 6).map(({ href, label }) => (
             <Link
               key={href}
               href={href}
@@ -229,7 +230,7 @@ export function RaceHeader() {
           />
           <div className="cinema-menu-caption">
             <strong>{previewItem.label}</strong>
-            <small>UDK • Temporada 2026</small>
+            <small>UDK • Temporada 2027</small>
           </div>
         </div>
 
@@ -281,7 +282,7 @@ export function RaceHeader() {
             Inscreva-se
           </Link>
         </div>
-        <p>UDK 2026 • Kartódromo Internacional de Betim</p>
+        <p>UDK 2027 • Kartódromo Internacional de Betim</p>
       </div>
     </>
   );

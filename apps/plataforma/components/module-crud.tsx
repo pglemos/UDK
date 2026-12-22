@@ -26,6 +26,7 @@ import {
   type OfflineQueueOwner,
 } from "../lib/offline-queue";
 import { dateTimeLocalToIso, isoToDateTimeLocal } from "../lib/datetime";
+import { centsToInput, inputToCents } from "../lib/currency";
 
 type RecordRow = Record<string, unknown> & { id: string };
 type RelationOption = { value: string; label: string; pai?: string; fill?: Record<string, unknown> };
@@ -140,6 +141,7 @@ function editValues(config: ModuleConfig, record: RecordRow): Record<string, unk
       if (field.kind === "datetime" || field.kind === "date") {
         return [field.key, normalizeDateValue(value, field.kind)];
       }
+      if (field.kind === "currency") return [field.key, centsToInput(value)];
       return [field.key, value ?? (field.kind === "checkbox" ? false : "")];
     }),
   );
@@ -157,7 +159,8 @@ function buildPayload(
       if (!field.required) payload[field.key] = null;
       continue;
     }
-    if (field.kind === "number" || field.kind === "currency") payload[field.key] = Number(raw);
+    if (field.kind === "number") payload[field.key] = Number(raw);
+    else if (field.kind === "currency") payload[field.key] = inputToCents(raw);
     else if (field.kind === "json") payload[field.key] = JSON.parse(String(raw));
     else if (field.kind === "datetime") payload[field.key] = dateTimeLocalToIso(String(raw));
     else payload[field.key] = raw;
@@ -1260,7 +1263,7 @@ export function ModuleCrud({ client, config, owner }: ModuleCrudProps) {
                                 ? "datetime-local"
                                 : field.kind
                           }
-                          step={field.kind === "currency" ? "1" : undefined}
+                          step={field.kind === "currency" ? "0.01" : undefined}
                           placeholder={field.placeholder}
                           value={String(value ?? "")}
                           list={field.suggestions ? `sugestoes-${field.key}` : undefined}
