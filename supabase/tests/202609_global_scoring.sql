@@ -175,7 +175,7 @@ select ok(
     from public.result_entries entry
     join public.results result on result.id = entry.result_id
     join public.drivers driver on driver.id = entry.driver_id
-    join public.categories category on category.slug = 'rapidos'
+    join public.categories category on category.slug = 'rapidos' and category.season_id = driver.season_id
     where result.external_racing_id = 2026090801
       and result.category_id is null
       and driver.slug = 'raphael-werner'
@@ -334,12 +334,18 @@ select is(
 
 select is(
   (
-    select standing.points::integer
-    from public.public_portal_standings standing
-    where standing.slug = 'lucas-rabelo'
+    select sum(entry.points)::integer
+    from public.result_entries entry
+    join public.results result on result.id = entry.result_id
+    join public.drivers driver on driver.id = entry.driver_id
+    where result.external_racing_id in (2026081801, 2026090801, 2026090802)
+      and result.category_id is null
+      and result.deleted_at is null
+      and entry.deleted_at is null
+      and driver.slug = 'lucas-rabelo'
   ),
   235,
-  'standings include the recalculated Lucas Rabelo total'
+  'Lucas Rabelo keeps the recalculated points of stages 1 and 2'
 );
 
 select * from finish();

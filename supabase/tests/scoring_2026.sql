@@ -147,10 +147,9 @@ select has_column('public', 'public_portal_standings', 'gross_points', 'public s
 select has_column('public', 'public_portal_standings', 'discarded_points', 'public standings expose discarded points');
 
 select ok(
-  position('event_count - 6' in pg_get_functiondef('public.recalculate_standings(uuid,uuid)'::regprocedure)) > 0
-  and position('least(2' in pg_get_functiondef('public.recalculate_standings(uuid,uuid)'::regprocedure)) > 0
+  position('worst_rank > case when endurance_absence then 0 else 2' in pg_get_functiondef('public.recalculate_standings(uuid,uuid)'::regprocedure)) > 0
   and position('coalesce(entry.points, 0)' in lower(pg_get_functiondef('public.recalculate_standings(uuid,uuid)'::regprocedure))) > 0,
-  'standings function applies progressive best-six-of-eight discards including zero-point absences'
+  'standings function discards the two worst regular races (Art. 20), never the Endurance'
 );
 
 select has_trigger(
