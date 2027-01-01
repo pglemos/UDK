@@ -11,13 +11,22 @@ export function ModuleCrudByKey({
   owner,
   moduleKey,
   readOnly,
+  createHref,
 }: {
   client: SupabaseClient;
   owner: OfflineQueueOwner;
   moduleKey: string;
   readOnly: boolean;
+  createHref: string | undefined;
 }) {
   const config = getModuleConfig(moduleKey);
   if (!config) return null;
-  return <ModuleCrud client={client} owner={owner} config={{ ...config, readOnly: config.readOnly || readOnly }} />;
+  return (
+    <ModuleCrud
+      client={client}
+      owner={owner}
+      config={{ ...config, readOnly: config.readOnly || readOnly }}
+      createHref={createHref}
+    />
+  );
 }

@@ -4313,6 +4313,10 @@ race index and expandable panels. */
     flex: 1;
     padding-inline: 12px;
   }
+  .shell .module-toolbar > .module-create-link {
+    flex-basis: 100%;
+    justify-content: center;
+  }
   .shell .data-card-head small {
     max-width: 45%;
     font-size: 0.75rem;

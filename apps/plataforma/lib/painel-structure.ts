@@ -235,6 +235,12 @@ export const roleAccess: Record<Role, string[]> = {
   ],
 };
 
+/** Para participantes, novas inscrições começam no site público. */
+export function publicRegistrationHref(module: string, roles: readonly Role[]): string | undefined {
+  if (module !== "inscricoes" || roles.includes("admin") || roles.includes("organization")) return;
+  if (roles.includes("driver") || roles.includes("guardian")) return "/inscricao";
+}
+
 /** Quem edita cada módulo. */
 export const writableModulesByRole: Record<Role, string[]> = {
   admin: allModuleKeys,
