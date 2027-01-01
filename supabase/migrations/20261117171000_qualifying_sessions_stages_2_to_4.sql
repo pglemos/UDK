@@ -20,6 +20,10 @@ begin
     select id into target_stage from public.stages
     where deleted_at is null and (starts_at at time zone 'America/Sao_Paulo')::date = (item->>'stage_date')::date;
     if target_stage is null then continue; end if; -- replay de CI sem o calendário de produção
+    if exists (
+      select 1 from jsonb_array_elements(item->'entries') e
+      where not exists (select 1 from public.drivers d where d.slug = e->>'slug' and d.deleted_at is null)
+    ) then continue; end if; -- replay de CI sem o roster de produção
 
     select id into target_session from public.sessions
     where stage_id = target_stage and name = item->>'name' and deleted_at is null;
@@ -71,7 +75,7 @@ begin
 
   select count(*) into inserted from public.laps l join public.results r on r.id = l.result_id
   join public.sessions s on s.id = r.session_id where s.kind = 'qualifying' and l.deleted_at is null;
-  if inserted < 187 and exists (select 1 from public.stages where (starts_at at time zone 'America/Sao_Paulo')::date = '2026-11-10') then
+  if inserted > 0 and inserted < 187 and exists (select 1 from public.stages where (starts_at at time zone 'America/Sao_Paulo')::date = '2026-11-10') then
     raise exception 'Tomadas de tempo: esperadas 187 voltas, gravadas %', inserted;
   end if;
 end

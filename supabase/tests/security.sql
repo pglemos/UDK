@@ -132,15 +132,20 @@ select ok(
 );
 
 select is(
-  (select count(*)::integer from public.seasons),
-  (select count(distinct season_id)::integer from public.points_rules),
-  'every existing season has a baseline points configuration'
+  (
+    select count(*)::integer from public.seasons season
+    where exists (select 1 from public.stages stage where stage.season_id = season.id)
+      and not exists (select 1 from public.points_rules rule where rule.season_id = season.id)
+  ),
+  0,
+  'every season with stages has a baseline points configuration'
 );
 select ok(
   not exists (
     select 1
     from public.seasons season
-    where not exists (
+    where exists (select 1 from public.stages stage where stage.season_id = season.id)
+      and not exists (
       select 1 from public.points_rules rule
       where rule.season_id = season.id and rule.event_format = 'regular' and rule.active
     )

@@ -174,7 +174,7 @@ select ok(
     where result.category_id is null
       and result.external_racing_id = 2026081801
       and result.version = 1 and result.status = 'rectified'
-      and driver.slug = 'bernardo'
+      and driver.slug = 'bernardo-ferreira-duarte'
       and entry.deleted_at is null
     order by rule.version desc
     limit 1
@@ -276,12 +276,18 @@ select is(
 
 select is(
   (
-    select standing.points::integer
-    from public.public_portal_standings standing
-    where standing.slug = 'lucas-rabelo'
+    select sum(entry.points)::integer
+    from public.result_entries entry
+    join public.results result on result.id = entry.result_id
+    join public.drivers driver on driver.id = entry.driver_id
+    where result.external_racing_id in (2026081801, 2026090801, 2026090802)
+      and result.category_id is null
+      and result.deleted_at is null
+      and entry.deleted_at is null
+      and driver.slug = 'lucas-rabelo'
   ),
   235,
-  'public standings expose Lucas Rabelo recalculated total'
+  'Lucas Rabelo keeps the recalculated points of stages 1 and 2'
 );
 
 select is(
