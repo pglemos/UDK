@@ -4,6 +4,7 @@ import {
   allModuleKeys,
   moduleHref,
   panelSections,
+  publicRegistrationHref,
   resolveRoute,
   roleAccess,
   roleOrder,
@@ -59,6 +60,17 @@ describe("estrutura do painel", () => {
   it("endereços antigos deixaram de existir", () => {
     for (const old of ["inscricoes", "aceites", "sessoes", "endurance", "stints", "permissoes", "entradas-resultado"])
       expect(resolveRoute([old])).toBeNull();
+  });
+
+  it("direciona pilotos e responsáveis ao site para novas inscrições", () => {
+    expect(publicRegistrationHref("inscricoes", ["driver"])).toBe("/inscricao");
+    expect(publicRegistrationHref("inscricoes", ["guardian"])).toBe("/inscricao");
+    expect(publicRegistrationHref("inscricoes", ["driver", "guardian"])).toBe("/inscricao");
+    expect(publicRegistrationHref("inscricoes", ["organization"])).toBeUndefined();
+    expect(publicRegistrationHref("inscricoes", ["driver", "organization"])).toBeUndefined();
+    expect(publicRegistrationHref("inscricoes", ["guardian", "admin"])).toBeUndefined();
+    expect(publicRegistrationHref("inscricoes", ["finance"])).toBeUndefined();
+    expect(publicRegistrationHref("documentos", ["driver"])).toBeUndefined();
   });
 
   it("quem edita também vê, e todo módulo citado existe", () => {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SortHeader } from "./painel/shared";
 import { confirmAction } from "../lib/confirm-action";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -37,6 +38,7 @@ type ModuleCrudProps = {
   client: SupabaseClient;
   config: ModuleConfig;
   owner: OfflineQueueOwner;
+  createHref: string | undefined;
 };
 
 const PAGE_SIZE = 500;
@@ -267,7 +269,8 @@ function emptyNoun(label: string): string {
   return emptyNouns[label] ?? label.toLowerCase();
 }
 
-export function ModuleCrud({ client, config, owner }: ModuleCrudProps) {
+export function ModuleCrud({ client, config, owner, createHref }: ModuleCrudProps) {
+  const canCreate = !config.readOnly && !createHref;
   const [records, setRecords] = useState<RecordRow[]>([]);
   const [relationOptions, setRelationOptions] = useState<Record<string, RelationOption[]>>({});
   const [values, setValues] = useState<Record<string, unknown>>(() => initialValues(config));
@@ -900,14 +903,19 @@ export function ModuleCrud({ client, config, owner }: ModuleCrudProps) {
           <RefreshCw size={17} className={loading ? "spin" : ""} />
           Atualizar
         </button>
-        {!config.readOnly ? (
+        {createHref ? (
+          <Link className="button-primary module-create-link" href={createHref}>
+            Inscrever-se pelo site
+          </Link>
+        ) : null}
+        {canCreate ? (
           <button className="button-primary" type="button" onClick={openCreate} aria-keyshortcuts="N" title="Atalho: N">
             <Plus size={18} />
             {newLabel(config.singular)}
           </button>
         ) : null}
         <span className="pv-kbd-hint" aria-hidden="true">
-          <kbd>/</kbd> busca{config.readOnly ? "" : <> · <kbd>N</kbd> novo</>}
+          <kbd>/</kbd> busca{canCreate ? <> · <kbd>N</kbd> novo</> : null}
         </span>
       </div>
 
@@ -976,9 +984,11 @@ export function ModuleCrud({ client, config, owner }: ModuleCrudProps) {
               <h2>Ainda não há {emptyNoun(config.label)}</h2>
               <p>
                 {config.emptyHint ??
-                  (config.readOnly
-                  ? "Os registros aparecem aqui assim que forem feitos."
-                  : `Use “${newLabel(config.singular)}” para cadastrar o primeiro.`)}
+                  (createHref
+                    ? "Use “Inscrever-se pelo site” para se inscrever na temporada."
+                    : config.readOnly
+                      ? "Os registros aparecem aqui assim que forem feitos."
+                      : `Use “${newLabel(config.singular)}” para cadastrar o primeiro.`)}
               </p>
             </div>
           )

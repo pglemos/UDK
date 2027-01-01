@@ -36,6 +36,7 @@ import {
 } from "../../../lib/access-control";
 import {
   panelSections,
+  publicRegistrationHref,
   resolveRoute,
   roleAccess,
   roleLabels,
@@ -371,7 +372,15 @@ export default function OperationsPage({ params }: { params: Promise<{ slug?: st
 
   function crud(module: string): ReactNode {
     if (!hasModuleConfig(module) || !offlineOwner || !client) return null;
-    return <ModuleCrudByKey client={client} owner={offlineOwner} moduleKey={module} readOnly={!writableKeys.has(module)} />;
+    return (
+      <ModuleCrudByKey
+        client={client}
+        owner={offlineOwner}
+        moduleKey={module}
+        readOnly={!writableKeys.has(module)}
+        createHref={publicRegistrationHref(module, roles)}
+      />
+    );
   }
 
   function embedded(module: string, title: string, description: string): ReactNode {
@@ -442,9 +451,7 @@ export default function OperationsPage({ params }: { params: Promise<{ slug?: st
       case "papeis":
         return <RolesMatrix />;
       default:
-        return hasModuleConfig(activeModule) && offlineOwner ? (
-          <ModuleCrudByKey client={client} owner={offlineOwner} moduleKey={activeModule} readOnly={!canMutate} />
-        ) : null;
+        return crud(activeModule);
     }
   }
 
